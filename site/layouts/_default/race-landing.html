@@ -24,7 +24,7 @@ em.i{font-style:italic;color:var(--olivo)}
 .head p{max-width:380px;color:var(--suave);margin:0}
 
 /* NAV */
-.race-nav{position:sticky;top:calc(var(--parish-header-height) + 8px);z-index:45;margin:8px auto 0;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(251,247,239,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px -18px rgba(34,56,42,.5);transition:background .3s}
+.race-nav{position:sticky;top:8px;z-index:45;margin:8px auto 0;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(251,247,239,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px -18px rgba(34,56,42,.5);transition:background .3s}
 .brand{display:flex;flex:none;align-items:center;gap:10px;text-decoration:none}
 .brand img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
 .brand b{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--bosque);font-weight:700;line-height:1}
@@ -1073,9 +1073,7 @@ h1 span:nth-child(2)>i{font-style:italic;color:var(--olivo)}
 .modo-cero .contador{opacity:1!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body.reveal .race-page .rv{opacity:1;transform:none}.hero h1 span>i{transform:none}}
 
-.race-page{--parish-header-height:73px}
-@media (min-width:1024px){.race-page{--parish-header-height:85px}}
-.race-page section[id],.race-page .hero,.race-page .recorrido{scroll-margin-top:calc(var(--parish-header-height) + 88px)}
+.race-page section[id],.race-page .hero,.race-page .recorrido{scroll-margin-top:88px}
 #faq{padding-top:20px}
 #race-error:not([hidden]){display:block}
 #inscripcion [hidden]{display:none!important}
@@ -1091,6 +1089,8 @@ body:has(.rc-ov[open]){overflow:hidden}
 .delay-6{--d:6}
 </style>
 {{ end }}
+
+{{ define "header" }}{{ "" }}{{ end }}
 
 {{ define "main" }}
 <div class="race-page">

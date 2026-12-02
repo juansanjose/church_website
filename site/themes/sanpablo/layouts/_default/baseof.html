@@ -27,6 +27,7 @@
 <body class="{{ if .IsHome }}home-view{{ else }}inner-view{{ end }}">
   <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
+  {{ block "header" . }}
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-brand" href="{{ "/" | relURL }}" aria-label="Inicio — {{ .Site.Title }}">
@@ -54,6 +55,7 @@
       </nav>
     </div>
   </header>
+  {{ end }}
 
   <main id="main-content" class="main-content">
     {{ block "main" . }}{{ end }}
