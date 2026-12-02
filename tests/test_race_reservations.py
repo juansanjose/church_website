@@ -42,7 +42,8 @@ class ReservationsTest(unittest.TestCase):
         self.assertEqual(str(email["To"]), "sanpablodelacruz.madrid@gmail.com")
         self.assertEqual(reservation["total_cents"], 3500)
         self.assertIn("CARRERA-0001 | María García López | 35,00 €", str(email["Subject"]))
-        self.assertIn("Referencia / concepto de pago: CARRERA-0001", email.get_content())
+        self.assertIn("Referencia de la reserva: CARRERA-0001", email.get_content())
+        self.assertIn("Concepto de pago: Carrera María García López", email.get_content())
         self.assertIn("Niños: 1 × 5,00 € = 5,00 €", email.get_content())
 
     def test_under_threes_are_free(self):

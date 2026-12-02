@@ -40,6 +40,10 @@ def reference(order):
     return f"CARRERA-{order['id']:04d}"
 
 
+def payment_concept(order):
+    return f"Carrera {order['nombre']} {order['apellidos']}"
+
+
 def parse_order(data):
     if not isinstance(data, dict) or data.get("website"):
         raise InvalidOrder("Revisa los datos de la reserva.")
@@ -157,7 +161,8 @@ def make_message(order, sender):
     lines = [
         "RESERVA DE DORSALES",
         "",
-        f"Referencia / concepto de pago: {ref}",
+        f"Referencia de la reserva: {ref}",
+        f"Concepto de pago: {payment_concept(order) if not free else 'Sin pago'}",
         f"Estado al recibir la reserva: {'Sin pago' if free else 'Pendiente de pago'}",
         "",
         f"Nombre y apellidos: {name}",
@@ -271,6 +276,7 @@ class ReservationHandler(BaseHTTPRequestHandler):
         self.server.notification.set()
         self.reply(status, {
             "reference": reference(saved),
+            "payment_concept": payment_concept(saved),
             "total_cents": saved["total_cents"],
             "dorsal_cero": saved["donation_cents"] > 0 and not any(saved[field] for field, _, _ in CATEGORIES),
         })

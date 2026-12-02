@@ -84,8 +84,8 @@ The form uses the supplied prices and ages: adults 26 and older €15, ages 15�
 ages 4–14 €5, and ages 0–3 free. Each optional Dorsal 0 adds €15 and can be reserved
 on its own or alongside participant bibs. Payment details
 are in `site/data/carrera.toml` and the supplied pickup schedule is on the thank-you page.
-If the bank's Bizum donation flow has a concept field, the participant enters the reservation
-reference there. A bank transfer supports the same reference, which is also in the staff email.
+The payment concept for Bizum or a bank transfer is `Carrera` followed by the name and surnames
+entered on the form. The staff email includes that concept and the internal reservation reference.
 Review the privacy notice for the selected SMTP provider before launch.
 
 Set the repository Actions secret `CHURCH_RACE_ENV` using the credentials of an authorized
@@ -111,7 +111,7 @@ sender reaches the parish inbox. Configure Gmail filters for that sender:
 - Free reservations have a subject containing `[Carrera]` and `Sin pago`. Apply
   `Carrera` and `Listo para recoger`.
 
-Staff select `Pagado` in the Google Sheet after matching the reference and amount
+Staff select `Pagado` in the Google Sheet after matching the payment concept and amount
 in the bank, then select `Dorsales entregados` after pickup. The [Google Sheet
 automation](scripts/carrera-sheet/README.md) imports each reservation from its email and
 synchronizes its status with Gmail in both directions. The registration and thank-you pages are published at

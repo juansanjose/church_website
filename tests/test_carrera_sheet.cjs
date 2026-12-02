@@ -52,7 +52,8 @@ test("imports reservation emails from both tariff versions", () => {
     "Importe a comprobar: 85,00 €",
   ].join("\n");
   assert.deepEqual(Array.from(context.leerReserva(body)).slice(4), [2, 1, 1, 30, 85, 0, ""]);
-  const updated = body.replace("Menores de 3 años", "Peques (0 a 3 años)") +
+  const updated = body.replace("Menores de 3 años", "Peques (0 a 3 años)")
+    .replace("Referencia / concepto de pago", "Referencia de la reserva") +
     "\nJóvenes: 2 × 10,00 € = 20,00 €\nDorsales 0: 2";
   assert.deepEqual(Array.from(context.leerReserva(updated)).slice(4), [2, 1, 1, 30, 85, 2, 2]);
 });

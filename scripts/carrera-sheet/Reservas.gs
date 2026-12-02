@@ -196,7 +196,7 @@ function leerReserva(body) {
   const safe = (value) => /^\s*[=+@-]/.test(value) ? "'" + value : value;
   const quantity = (value) => /^(\d{1,2}) × /.exec(value)?.[1];
   const money = (value) => /^\d+,\d{2} €$/.test(value) ? Number(value.replace(",", ".").slice(0, -2)) : NaN;
-  const reference = field("Referencia / concepto de pago");
+  const reference = field("Referencia de la reserva") || field("Referencia / concepto de pago");
   const first = field("Nombre") || field("Nombre y apellidos");
   const email = field("Email de contacto");
   const quantities = [field("Adultos"), field("Niños"), field("Peques (0 a 3 años)") || field("Menores de 3 años")].map(quantity);

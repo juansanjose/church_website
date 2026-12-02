@@ -9,11 +9,11 @@ if (!/^CARRERA-\d{4,}$/.test(reservation?.reference ?? "") ||
     !Number.isSafeInteger(reservation?.total_cents) || reservation.total_cents < 0) {
   document.getElementById("sin-reserva").hidden = false;
 } else {
-  const { reference, total_cents: cents, dorsal_cero: donation, firstName } = reservation;
+  const { payment_concept: paymentConcept, total_cents: cents, dorsal_cero: donation, firstName } = reservation;
   document.getElementById("confirmacion").hidden = false;
   if (typeof firstName === "string" && firstName) document.getElementById("nombre").textContent = ", " + firstName;
-  document.getElementById("referencia").textContent = reference;
-  document.getElementById("concepto").textContent = reference;
+  const concept = document.getElementById("concepto");
+  if (typeof paymentConcept === "string" && paymentConcept) concept.textContent = paymentConcept;
   document.getElementById("importe").textContent = new Intl.NumberFormat("es-ES", {
     style: "currency", currency: "EUR",
   }).format(cents / 100);
@@ -21,7 +21,7 @@ if (!/^CARRERA-\d{4,}$/.test(reservation?.reference ?? "") ||
   if (cents === 0) {
     document.body.classList.add("sin-pago");
     document.getElementById("paso-pago").hidden = true;
-    document.getElementById("referencia-gratuita").hidden = false;
+    document.getElementById("reserva-gratuita").hidden = false;
     document.getElementById("numero-recogida").textContent = "1";
     document.getElementById("numero-carrera").textContent = "2";
   }
@@ -30,7 +30,7 @@ if (!/^CARRERA-\d{4,}$/.test(reservation?.reference ?? "") ||
     const label = button.textContent;
     button.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(button.dataset.copiar ?? reference);
+        await navigator.clipboard.writeText(button.dataset.copiar ?? concept.textContent);
         button.textContent = "¡Copiado!";
       } catch {
         button.textContent = "Copia el dato manualmente";
