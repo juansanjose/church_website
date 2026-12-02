@@ -9,3 +9,5 @@
 7. Envía una reserva de prueba y comprueba que aparece una fila con su referencia, sus datos e importe. Usa el desplegable **Estado** para marcar **Pagado** después de verificar el importe en la cuenta y **Dorsales entregados** tras la recogida.
 
 La referencia identifica cada fila. El script añade una fila por reserva, ajusta el ancho de las columnas y sincroniza el estado entre Gmail y la hoja. Cuando los dos cambian entre sincronizaciones, prevalece el cambio de la hoja. En Gmail, cada reserva conserva las demás etiquetas y una sola etiqueta de estado. Mantén la hoja restringida al personal autorizado. Las reservas archivadas se importan. Spam y Papelera se excluyen.
+
+Para actualizar una hoja que ya funciona, sustituye solo el código de `Reservas.gs` y ejecuta `sincronizarReservas`. El script añade las columnas **Jóvenes** y **Cantidad de Dorsales 0** a la derecha y recupera esos datos de los correos que ya estaban importados. Los donativos de importe libre de la versión anterior conservan su importe y dejan vacía la cantidad de Dorsales 0.

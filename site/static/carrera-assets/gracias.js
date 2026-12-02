@@ -9,8 +9,9 @@ if (!/^CARRERA-\d{4,}$/.test(reservation?.reference ?? "") ||
     !Number.isSafeInteger(reservation?.total_cents) || reservation.total_cents < 0) {
   document.getElementById("sin-reserva").hidden = false;
 } else {
-  const { reference, total_cents: cents, dorsal_cero: donation } = reservation;
+  const { reference, total_cents: cents, dorsal_cero: donation, firstName } = reservation;
   document.getElementById("confirmacion").hidden = false;
+  if (typeof firstName === "string" && firstName) document.getElementById("nombre").textContent = ", " + firstName;
   document.getElementById("referencia").textContent = reference;
   document.getElementById("concepto").textContent = reference;
   document.getElementById("importe").textContent = new Intl.NumberFormat("es-ES", {

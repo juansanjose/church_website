@@ -1,12 +1,8 @@
 const form = document.getElementById("race-form");
 const submit = form.querySelector('[type="submit"]');
 const submitLabel = document.getElementById("race-submit-label");
-const registration = document.getElementById("inscripcion");
 const error = document.getElementById("race-error");
-const donation = document.getElementById("race-donation");
-const donationAmount = document.getElementById("race-donation-amount");
-const quantityFields = document.getElementById("race-quantities");
-const quantities = [...quantityFields.querySelectorAll("[data-price]")];
+const quantities = [...form.querySelectorAll("[data-price]")];
 const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", minimumFractionDigits: 0 });
 let previousPayload;
 let requestId;
@@ -16,17 +12,16 @@ function updateTotal() {
   for (const row of quantities) {
     const input = row.querySelector("input");
     row.querySelector("output").value = input.value;
-    const quantity = donation.checked ? 0 : Number(input.value);
+    const quantity = Number(input.value);
     document.getElementById("cantidad-" + row.dataset.category).textContent = quantity;
     if (!Number(row.dataset.price)) continue;
     const subtotal = quantity * Number(row.dataset.price);
     document.getElementById("subtotal-" + row.dataset.category).textContent = euros.format(subtotal);
     cents += subtotal * 100;
   }
-  if (donation.checked && donationAmount.validity.valid) cents = Math.round(Number(donationAmount.value) * 100);
-  document.getElementById("subtotal-donativo").textContent = euros.format(donation.checked ? cents / 100 : 0);
-  document.getElementById("race-total").value = euros.format(cents / 100);
-  submitLabel.textContent = (donation.checked ? "Reservar Dorsal 0" : "Reservar mis dorsales") + " · " + euros.format(cents / 100);
+  const total = euros.format(cents / 100);
+  document.getElementById("race-total").value = total;
+  document.getElementById("race-form-total").value = total;
 }
 
 for (const row of quantities) {
@@ -39,33 +34,12 @@ for (const row of quantities) {
   }
 }
 
-function updateDonation() {
-  registration.classList.toggle("modo-cero", donation.checked);
-  quantityFields.disabled = donation.checked;
-  donationAmount.disabled = !donation.checked;
-  donationAmount.required = donation.checked;
-  document.getElementById("race-donation-field").hidden = !donation.checked;
-  document.getElementById("race-donation-summary").hidden = !donation.checked;
-  updateTotal();
-}
-donation.addEventListener("change", updateDonation);
-donationAmount.addEventListener("input", updateTotal);
-for (const link of document.querySelectorAll("[data-dorsal0]")) {
-  link.addEventListener("click", () => {
-    donation.checked = true;
-    updateDonation();
-  });
-}
-
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (submit.disabled) return;
   error.hidden = true;
-  const order = {
-    adultos: "0", ninos: "0", menores: "0", ...Object.fromEntries(new FormData(form)),
-    donation_cents: donation.checked ? Math.round(Number(donationAmount.value) * 100) : 0,
-  };
-  if (!donation.checked && ![order.adultos, order.ninos, order.menores].some((value) => Number(value) > 0)) {
+  const order = Object.fromEntries(new FormData(form));
+  if (!quantities.some((row) => Number(order[row.dataset.category]) > 0)) {
     error.textContent = "Selecciona al menos un dorsal.";
     error.hidden = false;
     return;
@@ -90,7 +64,7 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error(result.error || "No se pudo enviar la reserva.");
     saved = true;
     try {
-      sessionStorage.setItem("carrera-reservation", JSON.stringify(result));
+      sessionStorage.setItem("carrera-reservation", JSON.stringify({ ...result, firstName: order.nombre.trim() }));
       location.assign("/carrera-familiar-solidaria/gracias/");
     } catch {
       const status = document.getElementById("race-saved");
@@ -106,10 +80,12 @@ form.addEventListener("submit", async (event) => {
   } finally {
     if (!saved) {
       controls.forEach((field) => { field.disabled = false; });
-      updateDonation();
+      submitLabel.textContent = "Reservar mis dorsales";
     }
   }
 });
 submit.disabled = false;
-donation.checked ||= new URLSearchParams(location.search).get("dorsal") === "0";
-updateDonation();
+if (new URLSearchParams(location.search).get("dorsal") === "0") {
+  form.elements.namedItem("dorsal_cero").value = 1;
+}
+updateTotal();

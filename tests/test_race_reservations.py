@@ -67,3 +67,16 @@ class ReservationsTest(unittest.TestCase):
             race.parse_order({**donation, "adultos": "1"})
         with self.assertRaises(race.InvalidOrder):
             race.parse_order({**donation, "privacy": ""})
+
+    def test_new_tariffs_allow_donations_alongside_bibs(self):
+        order = race.parse_order({**self.form, "jovenes": "2", "menores": "1", "dorsal_cero": "2", "donation_cents": 1})
+        _, saved = race.save_order(self.database, order)
+        self.assertEqual((saved["total_cents"], saved["donation_cents"], saved["dorsales_cero"]), (8500, 3000, 2))
+        message = race.make_message(saved, "sender@example.invalid").get_content()
+        self.assertIn("Jóvenes: 2 × 10,00 € = 20,00 €", message)
+        self.assertIn("Peques (0 a 3 años): 1 × 0,00 €", message)
+        self.assertIn("Menores de 3 años: 1 × 0,00 €", message)
+        self.assertIn("Dorsales 0: 2", message)
+        for field in ("jovenes", "dorsal_cero"):
+            with self.subTest(field=field), self.assertRaises(race.InvalidOrder):
+                race.parse_order({**self.form, field: "100"})

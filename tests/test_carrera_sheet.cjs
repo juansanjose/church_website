@@ -38,6 +38,25 @@ test("reconciles status changes from Gmail or the Sheet", () => {
   assert.equal(estadoSincronizado("Pagado", "Dorsales entregados", "Pendiente de pago"), "Pagado");
 });
 
+test("imports reservation emails from both tariff versions", () => {
+  const context = vm.createContext({});
+  vm.runInContext(script, context);
+  const body = [
+    "Referencia / concepto de pago: CARRERA-0001",
+    "Nombre: Prueba",
+    "Email de contacto: prueba@example.invalid",
+    "Adultos: 2 × 15,00 € = 30,00 €",
+    "Niños: 1 × 5,00 € = 5,00 €",
+    "Menores de 3 años: 1 × 0,00 € = 0,00 €",
+    "Dorsal 0: 30,00 €",
+    "Importe a comprobar: 85,00 €",
+  ].join("\n");
+  assert.deepEqual(Array.from(context.leerReserva(body)).slice(4), [2, 1, 1, 30, 85, 0, ""]);
+  const updated = body.replace("Menores de 3 años", "Peques (0 a 3 años)") +
+    "\nJóvenes: 2 × 10,00 € = 20,00 €\nDorsales 0: 2";
+  assert.deepEqual(Array.from(context.leerReserva(updated)).slice(4), [2, 1, 1, 30, 85, 2, 2]);
+});
+
 test("Gmail updates touch only competing reservation labels", () => {
   const changes = [];
   const context = vm.createContext({

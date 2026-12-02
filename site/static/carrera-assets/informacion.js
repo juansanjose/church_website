@@ -42,3 +42,20 @@ if ("IntersectionObserver" in window) {
   stickyVisibility.observe(hero);
   stickyVisibility.observe(registration);
 }
+
+const map = document.querySelector(".rc-mapa .rc-svg");
+const mapDialog = document.getElementById("rcOv");
+const mapContainer = document.getElementById("rcOvIn");
+
+function openMap() {
+  if (!mapContainer.firstChild) mapContainer.append(map.cloneNode(true));
+  mapDialog.showModal();
+  mapContainer.scrollLeft = 0;
+}
+
+document.getElementById("rcAmpliar").addEventListener("click", openMap);
+map.addEventListener("click", openMap);
+document.getElementById("rcCerrar").addEventListener("click", () => mapDialog.close());
+mapDialog.addEventListener("click", (event) => {
+  if (event.target === mapDialog) mapDialog.close();
+});

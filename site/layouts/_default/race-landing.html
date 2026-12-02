@@ -1,7 +1,7 @@
 {{ define "head" }}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bosque:#2E4A37;--bosque2:#22382A;--olivo:#7A8F6A;--salvia:#B4C3A7;--arena:#F2E9D8;--dorado:#CDA434;--crema:#FBF7EF;--texto:#22302A;--suave:#56645B;--r:28px}
+:root{--bosque:#2E4A37;--bosque2:#22382A;--olivo:#7A8F6A;--salvia:#B4C3A7;--arena:#F2E9D8;--dorado:#EDD27A;--crema:#FBF7EF;--texto:#22302A;--suave:#56645B;--r:28px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 .race-page{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--texto);background:var(--crema);line-height:1.55;font-size:16.5px;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -10,9 +10,9 @@ em.i{font-style:italic;color:var(--olivo)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bosque);background:#fff;border:1px solid rgba(180,195,167,.8);padding:8px 14px;border-radius:999px}
 .tag i{width:7px;height:7px;border-radius:50%;background:var(--dorado);display:block;animation:pulso 1.8s infinite}
-@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(205,164,52,.7)}70%{box-shadow:0 0 0 9px rgba(205,164,52,0)}100%{box-shadow:0 0 0 0 rgba(205,164,52,0)}}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(237,210,122,.7)}70%{box-shadow:0 0 0 9px rgba(237,210,122,0)}100%{box-shadow:0 0 0 0 rgba(237,210,122,0)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--dorado);color:var(--bosque2);font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;position:relative;overflow:hidden;white-space:nowrap}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(205,164,52,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(237,210,122,.6)}
 .btn .ar{width:30px;height:30px;border-radius:50%;background:var(--bosque2);color:var(--dorado);display:grid;place-items:center;margin-right:-14px;transition:transform .25s}
 .btn:hover .ar{transform:rotate(-45deg)}
 .btn .ar svg{width:15px;height:15px}
@@ -23,9 +23,19 @@ em.i{font-style:italic;color:var(--olivo)}
 .head h2{font-size:clamp(40px,6vw,76px);max-width:720px;margin-top:16px}
 .head p{max-width:380px;color:var(--suave);margin:0}
 
+/* NAV */
+.race-nav{position:sticky;top:calc(var(--parish-header-height) + 8px);z-index:45;margin:8px auto 0;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(251,247,239,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px -18px rgba(34,56,42,.5);transition:background .3s}
+.brand{display:flex;flex:none;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--bosque);font-weight:700;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);font-weight:700;margin-bottom:2px}
+.links{display:flex;gap:4px}
+.links a{font-size:14px;font-weight:600;color:var(--bosque);text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .2s}
+.links a:hover{background:rgba(180,195,167,.35)}
+
 /* HERO */
 .hero{background:var(--bosque2);color:var(--crema);padding:clamp(2rem,6vw,5rem) 0 0;position:relative;overflow:hidden;border-radius:0 0 48px 48px}
-.hero .grain{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(205,164,52,.18),transparent 40%),radial-gradient(circle at 10% 90%,rgba(122,143,106,.35),transparent 45%);pointer-events:none}
+.hero .grain{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(237,210,122,.18),transparent 40%),radial-gradient(circle at 10% 90%,rgba(122,143,106,.35),transparent 45%);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero .tag{background:rgba(255,255,255,.08);color:var(--crema);border-color:rgba(255,255,255,.18)}
 .hero h1{color:var(--crema);font-size:clamp(58px,9.4vw,138px);margin:22px 0 22px;line-height:.86}
@@ -64,7 +74,7 @@ em.i{font-style:italic;color:var(--olivo)}
 .tile small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--olivo);margin-bottom:6px}
 .tile b{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600;color:var(--bosque);line-height:1}
 .tile.dark{background:var(--bosque);border-color:var(--bosque)}
-.tile.dark .ico{background:rgba(205,164,52,.18);color:var(--dorado)}
+.tile.dark .ico{background:rgba(237,210,122,.18);color:var(--dorado)}
 .tile.dark small{color:var(--salvia)}
 .tile.dark b{color:var(--crema)}
 
@@ -110,7 +120,7 @@ em.i{font-style:italic;color:var(--olivo)}
 
 /* FORM */
 .insc{background:var(--bosque2);border-radius:48px;color:var(--crema);position:relative;overflow:hidden}
-.insc .grain{position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(205,164,52,.16),transparent 40%);pointer-events:none}
+.insc .grain{position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(237,210,122,.16),transparent 40%);pointer-events:none}
 .insc-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .insc h2{color:var(--crema);font-size:clamp(44px,6vw,80px);margin:18px 0 18px}
 .insc h2 em{font-style:italic;color:var(--dorado)}
@@ -180,7 +190,7 @@ details p{margin:0 0 20px;color:var(--suave)}
 .cierre-box .btn:hover{box-shadow:0 14px 30px -8px rgba(34,56,42,.6)}
 .race-footer{font-family:Manrope,system-ui,sans-serif;padding:30px 20px 40px;text-align:center;color:var(--suave);font-size:14px}
 .race-footer b{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--bosque)}
-.pend{background:rgba(205,164,52,.32);padding:0 6px;border-radius:6px}
+.pend{background:rgba(237,210,122,.32);padding:0 6px;border-radius:6px}
 
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:none}
 .sticky .btn{width:100%;box-shadow:0 14px 30px rgba(0,0,0,.3)}
@@ -191,6 +201,8 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 
 @media (max-width:900px){
   :where(.race-page) section{padding:76px 0}
+  .links{overflow-x:auto;white-space:nowrap}
+  .brand b{font-size:16px}
   .hero{border-radius:0 0 32px 32px}
   .hero .wrap,.causa-grid,.insc-grid,.faq-grid{grid-template-columns:1fr}
   .foto{max-width:460px}
@@ -211,6 +223,7 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
   .marquee span{font-size:26px}
 }
 /* Logos */
+.logo-h{height:46px;width:auto;display:block;background:none!important;padding:0!important;border-radius:0!important}
 .caritas-ico{width:46px;height:46px;border-radius:14px;margin-bottom:28px;display:block}
 .caritas-logo{width:86px;height:86px;border-radius:20px;position:relative;z-index:1;box-shadow:0 14px 30px -14px rgba(180,30,40,.45);margin-bottom:22px}
 .cien{justify-content:flex-start}
@@ -221,13 +234,14 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 .f-sep{width:1px;height:46px;background:rgba(180,195,167,.8)}
 .f-con{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--olivo)}
 .f-car{width:56px;height:56px;border-radius:12px}
+@media (max-width:900px){.logo-h{height:38px}}
 
 .f-legal{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px}.f-legal a{color:var(--suave);text-decoration:none}.f-legal a:hover{color:var(--bosque)}
 
 /* ===== Versión luminosa ===== */
 .race-page{background:#FFFDF9}
 .hero{background:linear-gradient(180deg,#FFFDF9 0%,#F8F2E4 100%);color:var(--texto);border-radius:0}
-.hero .grain{background:radial-gradient(circle at 80% 14%,rgba(205,164,52,.32),transparent 40%),radial-gradient(circle at 8% 88%,rgba(180,195,167,.4),transparent 45%);animation:luz 9s ease-in-out infinite alternate}
+.hero .grain{background:radial-gradient(circle at 80% 14%,rgba(237,210,122,.32),transparent 40%),radial-gradient(circle at 8% 88%,rgba(180,195,167,.4),transparent 45%);animation:luz 9s ease-in-out infinite alternate}
 @keyframes luz{to{opacity:.65;transform:translate(-2%,2%) scale(1.05)}}
 .hero .tag{background:#fff;color:var(--bosque);border-color:rgba(180,195,167,.8)}
 .hero h1{color:var(--bosque)}
@@ -236,7 +250,7 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 .hero .nota{color:var(--suave)}
 .btn-ghost{color:var(--bosque);border-color:rgba(46,74,55,.28)}
 .btn-ghost:hover{background:rgba(180,195,167,.22)}
-.foto img{box-shadow:0 50px 90px -45px rgba(205,164,52,.75)}
+.foto img{box-shadow:0 50px 90px -45px rgba(237,210,122,.75)}
 .cuenta{background:rgba(255,255,255,.78);border-color:rgba(255,255,255,.95);color:var(--bosque);box-shadow:0 10px 30px -18px rgba(34,56,42,.4)}
 .cuenta span{color:var(--olivo)}
 .marquee{border-top-color:rgba(180,195,167,.6)}
@@ -248,7 +262,7 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 .tile.dark small{color:var(--olivo)}
 .tile.dark b{color:var(--bosque)}
 .causa-txt{background:#F8F3E7}
-.cien{background:radial-gradient(circle at 70% 10%,rgba(205,164,52,.35),transparent 55%),#FFF9EA;color:var(--bosque);border:1px solid #F1E5C2}
+.cien{background:radial-gradient(circle at 70% 10%,rgba(237,210,122,.35),transparent 55%),#FFF9EA;color:var(--bosque);border:1px solid #F1E5C2}
 .cien .n{color:var(--bosque)}
 .cien .logo-bg{filter:none;opacity:.13}
 .card{background:#FFFDF9}
@@ -258,7 +272,7 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 .c4 p{color:var(--suave)}.c4 svg,.c4 .num{color:var(--bosque)}
 .c6{background:#F8F3E7}
 .insc{background:linear-gradient(180deg,#F8F2E4 0%,#FFFDF9 100%);color:var(--texto)}
-.insc .grain{background:radial-gradient(circle at 12% 10%,rgba(205,164,52,.26),transparent 40%)}
+.insc .grain{background:radial-gradient(circle at 12% 10%,rgba(237,210,122,.26),transparent 40%)}
 .insc h2{color:var(--bosque)}
 .insc h2 em{color:var(--olivo)}
 .insc .tag{background:#fff;color:var(--bosque);border-color:rgba(180,195,167,.8)}
@@ -269,14 +283,14 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 .resumen b{color:var(--bosque)}
 .fbox{background:#fff;box-shadow:0 40px 80px -50px rgba(34,56,42,.45);border:1px solid rgba(180,195,167,.4)}
 .field input,.contador{background:#FFFDF9}
-.cierre-box{background:radial-gradient(circle at 50% -10%,rgba(205,164,52,.42),transparent 60%),#FBF6E9;border:1px solid #F1E5C2}
+.cierre-box{background:radial-gradient(circle at 50% -10%,rgba(237,210,122,.42),transparent 60%),#FBF6E9;border:1px solid #F1E5C2}
 .cierre-box h2{color:var(--bosque)}
 .cierre-box h2 em{color:var(--olivo)}
 .cierre-box p{color:var(--suave)}
 .cierre-box .tag{background:#fff;border-color:rgba(180,195,167,.8)}
 .cierre-box .btn{background:var(--dorado);color:var(--bosque2)}
 .cierre-box .btn .ar{background:var(--bosque2);color:var(--dorado)}
-.cierre-box .btn:hover{box-shadow:0 14px 30px -8px rgba(205,164,52,.6)}
+.cierre-box .btn:hover{box-shadow:0 14px 30px -8px rgba(237,210,122,.6)}
 
 /* ===== Blanco predominante ===== */
 .c1,.c4,.c5{grid-column:span 2}
@@ -284,20 +298,21 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 @media (max-width:900px){.fbox .row{grid-template-columns:1fr 1fr!important;gap:12px!important}}
 @media (max-width:480px){.fbox .row{grid-template-columns:1fr!important;gap:0!important}}
 .race-page{background:#fff}
+.race-nav{background:rgba(255,255,255,.85)}
 .hero{background:#fff}
-.hero .grain{background:radial-gradient(circle at 82% 12%,rgba(205,164,52,.16),transparent 38%),radial-gradient(circle at 6% 92%,rgba(180,195,167,.18),transparent 40%)}
+.hero .grain{background:radial-gradient(circle at 82% 12%,rgba(237,210,122,.16),transparent 38%),radial-gradient(circle at 6% 92%,rgba(180,195,167,.18),transparent 40%)}
 .foto img{box-shadow:0 40px 80px -50px rgba(46,74,55,.35)}
 .tile,.tile.dark{background:#fff;border-color:#ECEFE8;box-shadow:0 1px 0 rgba(46,74,55,.03)}
 .tile .ico,.tile.dark .ico{background:#F6F8F3}
 .causa-txt{background:#fff;border:1px solid #ECEFE8}
-.cien{background:radial-gradient(circle at 75% 0%,rgba(205,164,52,.14),transparent 55%),#fff;border:1px solid #ECEFE8}
+.cien{background:radial-gradient(circle at 75% 0%,rgba(237,210,122,.14),transparent 55%),#fff;border:1px solid #ECEFE8}
 .exp{background:#fff}
 .card,.c1,.c4,.c6{background:#fff;border-color:#ECEFE8}
 .c1 svg,.c1 .num{color:var(--olivo)}
 .c4 svg,.c4 .num{color:#B8952A}
 .paso{background:#fff;border-color:#ECEFE8}
 .insc{background:#fff;border-top:1px solid #F1F3EE;border-bottom:1px solid #F1F3EE}
-.insc .grain{background:radial-gradient(circle at 10% 10%,rgba(205,164,52,.12),transparent 40%)}
+.insc .grain{background:radial-gradient(circle at 10% 10%,rgba(237,210,122,.12),transparent 40%)}
 .resumen{background:#FCFCFA;border-color:#ECEFE8}
 .fbox{border-color:#ECEFE8;box-shadow:0 40px 80px -55px rgba(46,74,55,.35)}
 .field input,.contador{background:#fff;border-color:#E3E8DE}
@@ -306,7 +321,7 @@ body.reveal .race-page .rv.on{opacity:1;transform:none}
 .slot{background:#fff;border-color:#DDE5D6}
 details{background:#fff;border-color:#ECEFE8}
 details[open]{background:#FCFCFA}
-.cierre-box{background:radial-gradient(circle at 50% -10%,rgba(205,164,52,.2),transparent 55%),#fff;border:1px solid #ECEFE8}
+.cierre-box{background:radial-gradient(circle at 50% -10%,rgba(237,210,122,.2),transparent 55%),#fff;border:1px solid #ECEFE8}
 .tag{background:#fff;border-color:#E3E8DE}
 
 /* ===== Espaciado compacto ===== */
@@ -322,6 +337,7 @@ details[open]{background:#FCFCFA}
 
 /* ===== Ancho expandido ===== */
 .wrap{max-width:1560px;padding:0 clamp(20px,4vw,64px)}
+.race-nav{width:calc(100% - clamp(24px,4vw,64px))}
 .exp,.insc{border-radius:0}
 .cierre .wrap{max-width:none}
 .cierre-box{border-radius:36px}
@@ -341,6 +357,8 @@ details[open]{background:#FCFCFA}
 .caritas-ico{width:auto!important;height:52px!important;border-radius:0!important;margin-bottom:22px}
 .caritas-logo{width:auto!important;height:104px!important;border-radius:0!important;box-shadow:none!important}
 .cien .caritas-logo{align-self:flex-start;object-fit:contain}
+.brand img.logo-h{width:auto;height:46px;border-radius:0;padding:0;background:none}
+@media (max-width:900px){.brand img.logo-h{height:38px}}
 .f-car{width:auto!important;height:62px!important;border-radius:0!important}
 .f-dal{height:70px;width:auto}
 @media (max-width:640px){.sponsor{flex-direction:column;text-align:center}.sp-txt p{margin:0 auto}}
@@ -355,7 +373,7 @@ details[open]{background:#FCFCFA}
 .pr svg{display:block;width:34px;height:34px;color:var(--olivo);margin-bottom:14px}
 .pr h3{font-size:28px;margin-bottom:8px}
 .pr p{margin:0;color:var(--suave);font-size:15.5px}
-.pr-meta{background:radial-gradient(circle at 80% 0%,rgba(205,164,52,.18),transparent 60%),#fff;border-color:#F1E5C2}
+.pr-meta{background:radial-gradient(circle at 80% 0%,rgba(237,210,122,.18),transparent 60%),#fff;border-color:#F1E5C2}
 .pr-meta svg{color:#B8952A}
 .dest-tag{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#B3261E;background:#FDF0EF;border:1px solid #F5D3D0;border-radius:999px;padding:6px 12px;margin-bottom:10px;align-self:flex-start;position:relative;z-index:1}
 .pago{margin-top:16px;max-width:420px;background:#fff;border:1px solid rgba(180,195,167,.6);border-radius:22px;padding:20px 24px}
@@ -401,10 +419,10 @@ details[open]{background:#FCFCFA}
 .horario span{font-weight:700;color:var(--bosque)}
 
 /* ===== Más luz y vida ===== */
-.hero{background:radial-gradient(ellipse at 78% 18%,rgba(244,200,90,.30),transparent 42%),radial-gradient(ellipse at 95% 60%,rgba(232,150,140,.16),transparent 40%),radial-gradient(ellipse at 5% 95%,rgba(180,195,167,.30),transparent 45%),linear-gradient(180deg,#FFFDF7 0%,#FFF8EA 100%)!important}
+.hero{background:radial-gradient(ellipse at 78% 18%,rgba(247,224,150,.30),transparent 42%),radial-gradient(ellipse at 95% 60%,rgba(232,150,140,.16),transparent 40%),radial-gradient(ellipse at 5% 95%,rgba(180,195,167,.30),transparent 45%),linear-gradient(180deg,#FFFDF7 0%,#FFF8EA 100%)!important}
 .hero .grain{display:none}
 .bokeh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(244,200,90,.55),rgba(244,200,90,0) 70%);animation:flota 14s ease-in-out infinite}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(247,224,150,.55),rgba(247,224,150,0) 70%);animation:flota 14s ease-in-out infinite}
 .bokeh i:nth-child(1){width:90px;height:90px;left:8%;top:18%}
 .bokeh i:nth-child(2){width:40px;height:40px;left:30%;top:70%;animation-delay:-3s}
 .bokeh i:nth-child(3){width:120px;height:120px;left:55%;top:8%;animation-delay:-6s;opacity:.7}
@@ -432,7 +450,7 @@ details[open]{background:#FCFCFA}
 .bento4 .tile:nth-child(3) .ico{background:#E6EFE1;color:var(--bosque)}
 .tile:hover{box-shadow:0 24px 44px -26px rgba(233,185,73,.55)}
 /* causa con luz cálida */
-.causa-txt{background:radial-gradient(circle at 100% 0%,rgba(244,200,90,.16),transparent 50%),#FFFCF4!important;border-color:#F4EAD0!important}
+.causa-txt{background:radial-gradient(circle at 100% 0%,rgba(247,224,150,.16),transparent 50%),#FFFCF4!important;border-color:#F4EAD0!important}
 .causa-txt .lema{color:#B5577A!important;font-size:clamp(28px,3vw,36px)!important;line-height:1.1}
 /* programa: iconos en círculos de color */
 .pr svg{width:52px;height:52px;padding:12px;border-radius:50%;box-sizing:border-box}
@@ -442,11 +460,11 @@ details[open]{background:#FCFCFA}
 .programa .pr:nth-child(4) svg{background:#EAE5F2;color:#7A6A9A}
 .pr:hover{box-shadow:0 26px 46px -28px rgba(233,185,73,.55)}
 /* cómo participar: números dorados */
-.paso .n{-webkit-text-stroke:1.5px #D4A93A!important}
-.paso{background:radial-gradient(circle at 0% 0%,rgba(244,200,90,.10),transparent 50%),#fff!important}
+.paso .n{-webkit-text-stroke:2px #E2C35E!important}
+.paso{background:radial-gradient(circle at 0% 0%,rgba(247,224,150,.10),transparent 50%),#fff!important}
 /* inscripción y cierre: más sol */
-.insc{background:radial-gradient(ellipse at 10% 0%,rgba(244,200,90,.22),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(232,150,160,.10),transparent 45%),#FFFCF5!important}
-.cierre-box{background:radial-gradient(ellipse at 50% -10%,rgba(244,200,90,.45),transparent 58%),radial-gradient(ellipse at 0% 100%,rgba(232,150,160,.14),transparent 45%),#FFFCF4!important;border-color:#F4EAD0!important}
+.insc{background:radial-gradient(ellipse at 10% 0%,rgba(247,224,150,.22),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(232,150,160,.10),transparent 45%),#FFFCF5!important}
+.cierre-box{background:radial-gradient(ellipse at 50% -10%,rgba(247,224,150,.45),transparent 58%),radial-gradient(ellipse at 0% 100%,rgba(232,150,160,.14),transparent 45%),#FFFCF4!important;border-color:#F4EAD0!important}
 /* botón con brillo */
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:brillo 3.6s ease-in-out infinite;pointer-events:none}
 .btn-ghost::after{display:none}
@@ -454,7 +472,7 @@ details[open]{background:#FCFCFA}
 
 /* Fecha destacada en portada */
 .fecha-hero{display:inline-flex;align-items:center;gap:18px;padding:10px 22px 10px 10px;border-radius:26px;background:#fff;border:1px solid #F1E3B5;box-shadow:0 18px 40px -24px rgba(201,154,46,.55)}
-.fh-dia{display:flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:104px;border-radius:18px;background:linear-gradient(160deg,#E9C65A,#CDA434);color:var(--bosque2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.fh-dia{display:flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:104px;border-radius:18px;background:linear-gradient(160deg,#F6E3A0,#EDD27A);color:var(--bosque2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .fh-dia b{font-family:"Cormorant Garamond",serif;font-size:58px;line-height:.9;font-weight:700}
 .fh-sem,.fh-mes{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .fh-txt{display:flex;flex-direction:column;gap:4px}
@@ -525,7 +543,7 @@ details[open]{background:#FCFCFA}
 
 /* Fecha opción A · línea editorial */
 .fecha-a{display:flex;align-items:center;gap:20px;margin-bottom:6px}
-.fa-n{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:108px;line-height:.8;color:var(--dorado);font-variant-numeric:lining-nums;text-shadow:0 8px 30px rgba(205,164,52,.35)}
+.fa-n{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:108px;line-height:.8;color:var(--dorado);font-variant-numeric:lining-nums;text-shadow:0 8px 30px rgba(237,210,122,.35)}
 .fa-t{display:flex;flex-direction:column;gap:5px;border-left:1.5px solid #E9D9A6;padding-left:20px}
 .fa-t b{font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--bosque)}
 .fa-t i{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.05;color:#B5577A}
@@ -555,7 +573,7 @@ details[open]{background:#FCFCFA}
 .rc-pt{flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--olivo);margin-top:3px;position:relative;z-index:1}
 .rc-pt.salida{border-color:var(--bosque);background:var(--bosque)}
 .rc-pt.rojo{border-color:#C2493B}
-.rc-pt.meta{border-color:#CDA434;background:#CDA434}
+.rc-pt.meta{border-color:#EDD27A;background:#EDD27A}
 .rc-pt.marcha{border-color:#3F6E78}
 .rc-pasos b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;color:var(--bosque);line-height:1.1;margin-bottom:3px}
 .rc-pasos p{margin:0;color:var(--suave);font-size:15.5px}
@@ -575,7 +593,7 @@ details[open]{background:#FCFCFA}
 
 /* Dorsal 0 */
 .d0-sec{padding-top:10px}
-.d0{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(28px,4vw,52px);border-radius:32px;background:radial-gradient(ellipse at 0% 0%,rgba(232,150,160,.18),transparent 50%),radial-gradient(ellipse at 100% 100%,rgba(244,200,90,.22),transparent 50%),#FFFCF7;border:1px solid #F3DDE5}
+.d0{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(28px,4vw,52px);border-radius:32px;background:radial-gradient(ellipse at 0% 0%,rgba(232,150,160,.18),transparent 50%),radial-gradient(ellipse at 100% 100%,rgba(247,224,150,.22),transparent 50%),#FFFCF7;border:1px solid #F3DDE5}
 .d0-bib{position:relative;width:clamp(200px,22vw,270px);aspect-ratio:4/3;background:#fff;border-radius:18px;border:1px solid #EADBA8;box-shadow:0 30px 60px -30px rgba(181,87,122,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-4deg);animation:bib 6s ease-in-out infinite}
 @keyframes bib{50%{transform:rotate(-1deg) translateY(-6px)}}
 .d0-bib small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--olivo)}
@@ -607,15 +625,17 @@ details[open]{background:#FCFCFA}
 /* Números rectos (que el 1 no parezca una I ni el 0 una o) */
 .contador output,.resumen b,.cuenta b,.paso .n,.cien .n,.precios span,.pr-n,.fa-n,.fh-dia b{font-variant-numeric:lining-nums}
 
+@media (max-width:1180px){.links a{padding:10px 9px;font-size:13.5px}}
 /* Programa simplificado (4 pasos) */
 .programa.p4 .pr{padding:26px 24px 26px}
 .programa.p4 .pr h3{font-size:26px;margin:0}
 .programa.p4 .pr-mini{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--suave)}
-.programa.p4 .pr-link{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;color:var(--bosque);text-decoration:none;border-bottom:1.5px solid #CDA434}
+.programa.p4 .pr-link{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;color:var(--bosque);text-decoration:none;border-bottom:1.5px solid #EDD27A}
 .programa.p4 .pr:nth-child(1) svg{background:#FBE3E5;color:#B5577A}
 .programa.p4 .pr:nth-child(2) svg{background:#E6EFE1;color:var(--bosque)}
 .programa.p4 .pr:nth-child(3) svg{background:#EAE5F2;color:#7A6A9A}
 .programa.p4 .pr:nth-child(4) svg{background:#FCF1D6;color:#B8862A}
+
 
 /* ===== Ajuste tablet y móvil ===== */
 .insc-grid>*,.hero .wrap>*{min-width:0}
@@ -685,52 +705,419 @@ details[open]{background:#FCFCFA}
   .insc h2,.d0-txt h2{font-size:32px}
 }
 
-/* Dorado #CDA434 con brillo */
-:root{--dorado:#CDA434;--oro-brillo:linear-gradient(135deg,#F3D978 0%,#DDB545 32%,#CDA434 58%,#B38C22 100%)}
+/* Dorado #EDD27A con brillo */
+:root{--dorado:#EDD27A;--oro-brillo:linear-gradient(135deg,#FAEAAE 0%,#F2DA88 32%,#EDD27A 58%,#D9B84E 100%)}
 .btn:not(.btn-ghost),.sello,.c4,.cierre-box,.sticky .btn{background:var(--oro-brillo)!important}
 .btn:not(.btn-ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px rgba(179,140,34,.7)}
 .btn::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%)}
-.fa-n{background:linear-gradient(160deg,#F3D978 0%,#CDA434 55%,#B08A20 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 6px 18px rgba(205,164,52,.38))}
+.fa-n{background:linear-gradient(160deg,#FAEAAE 0%,#EDD27A 55%,#D9B84E 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 6px 18px rgba(237,210,122,.38))}
+
+/* ===== Precios claros ===== */
+.precio-mini{display:inline-grid;grid-template-columns:repeat(4,auto);margin-top:22px;background:#fff;border:1px solid #EEE6CF;border-radius:20px;text-decoration:none;box-shadow:0 14px 34px -26px rgba(120,95,30,.55);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.precio-mini:hover{transform:translateY(-2px);box-shadow:0 18px 38px -24px rgba(120,95,30,.6)}
+.precio-mini span{display:flex;flex-direction:column;gap:3px;padding:12px 20px}
+.precio-mini span+span{border-left:1px solid #F1EBDB}
+.precio-mini small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--olivo);white-space:nowrap}
+.precio-mini b{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1;color:var(--bosque);font-variant-numeric:lining-nums;white-space:nowrap}
+.sello-c{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1;animation:gira 18s linear infinite reverse;color:var(--bosque2)}
+.sello-c b{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:700;font-variant-numeric:lining-nums}
+.sello-c small{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.spon-sec{padding-top:10px!important}
+.precios-sec{background:linear-gradient(180deg,transparent,rgba(242,233,216,.45) 30%,rgba(242,233,216,.45) 70%,transparent)}
+.tarifas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tarifa{background:#fff;border:1px solid #ECEFE8;border-radius:var(--r);padding:30px 26px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;box-shadow:0 20px 44px -36px rgba(46,74,55,.5)}
+.t-edad{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bosque);background:#F6F8F3;border:1px solid #E3E8DE;border-radius:999px;padding:7px 13px}
+.t-precio{font-family:"Cormorant Garamond",serif;font-size:clamp(64px,6vw,88px);font-weight:600;line-height:.85;color:var(--bosque);font-variant-numeric:lining-nums;display:flex;align-items:flex-start;gap:4px}
+.t-precio span{font-size:.42em;margin-top:.18em;color:var(--olivo)}
+.t-gratis{background:linear-gradient(160deg,#F5E19A 0%,#EDD27A 55%,#D9B84E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-size:clamp(54px,5vw,74px);padding-bottom:.08em}
+.tarifa p{margin:auto 0 0;color:var(--suave);font-size:15px;font-weight:600}
+.tarifa:first-child p{font-weight:500;font-size:14px}
+.t-dest{background:var(--bosque);border-color:var(--bosque)}
+.t-dest .t-edad{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--crema)}
+.t-dest .t-precio{color:var(--crema)}.t-dest .t-precio span{color:#F5E19A}
+.t-dest p{color:var(--salvia)}
+.t-pie{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;background:#fff;border:1px solid #ECEFE8;border-radius:var(--r);padding:22px 26px}
+.t-ej{margin:0;color:var(--suave);font-size:15px}.t-ej b{color:var(--bosque)}
+.t-incl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--bosque);font-weight:600}
+.t-incl li{display:flex;align-items:center;gap:8px}
+.t-incl li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:#F3E7BF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E4A37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5 10 16.5 18 8'/%3E%3C/svg%3E") center/11px no-repeat}
+.t-d0{display:block;margin-top:12px;text-align:center;font-size:15px;color:#8C3F5B;background:#FDF0F3;border:1px solid #F3D3DE;border-radius:999px;padding:13px 20px;text-decoration:none;transition:background .2s}
+.t-d0 b{color:#B5577A}.t-d0:hover{background:#FBE3EA}
+@media (max-width:1100px){.t-pie{justify-content:flex-start}}
+@media (max-width:900px){
+  .tarifas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .precio-mini{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+  .precio-mini span{padding:11px 16px}
+  .precio-mini span:nth-child(3){border-left:0}
+  .precio-mini span:nth-child(n+3){border-top:1px solid #F1EBDB}
+  .precio-mini b{font-size:25px}
+  .tarifas{gap:10px}
+  .tarifa{padding:20px 16px 18px;gap:10px;border-radius:22px}
+  .t-edad{font-size:10px;padding:5px 9px;letter-spacing:.08em}
+  .t-precio{font-size:58px}.t-gratis{font-size:46px}
+  .tarifa p{font-size:13.5px}.tarifa:first-child p{font-size:12.5px;line-height:1.4}
+  .t-pie{padding:20px 18px;border-radius:22px}
+  .t-pie .btn{width:100%}
+  .t-incl{flex-direction:column;font-size:13.5px}
+  .t-d0{border-radius:18px;font-size:14px}
+  .sello-c b{font-size:30px}
+}
+.sello .sello-c b{animation:none;display:block;font-size:36px}
+@media (max-width:640px){.sello .sello-c b{font-size:30px}}
+.tarifa h3{font-size:clamp(30px,2.6vw,38px);line-height:1}
+.t-dest h3{color:var(--crema)}
+.tarifa .t-precio{margin-top:6px}
+.spon-band{display:flex;align-items:center;gap:clamp(18px,3vw,36px);background:#fff;border:1px solid #ECEFE8;border-radius:var(--r);padding:18px clamp(20px,3vw,34px)}
+.spon-band img{height:78px;width:auto;flex:none}
+.spon-band b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:var(--bosque);line-height:1.05;margin:4px 0 4px}
+.spon-band p{margin:0;color:var(--suave);font-size:15px}
+@media (max-width:640px){.spon-band{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.spon-band img{height:64px}.spon-band b{font-size:26px}.tarifa h3{font-size:26px}}
+.bokeh,.haces,.haces-foto,.rayos{display:none!important}
+.sello{background:linear-gradient(145deg,#F0414A 0%,#E2231A 45%,#B5141B 100%)!important;box-shadow:0 14px 30px -12px rgba(181,20,27,.55)}
+.sello svg text{fill:#fff}
+.sello .sello-c,.sello .sello-c b,.sello .sello-c small{color:#fff}
+.sello .sello-c small{text-align:center;line-height:1.15;font-size:9px}
+
+/* Recorrido con plano */
+.recorrido{display:block!important}
+.rc-head{margin-bottom:22px}
+.rc-mapa{margin:0 0 22px;border-radius:22px;overflow:hidden;border:1px solid #ECE6D6;background:#F7F3EA}
+.rc-svg{display:block;width:100%;height:auto}
+.rc-mapa figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;font-size:13px;color:var(--suave);background:#fff;border-top:1px solid #F0EADB}
+.rc-mapa figcaption span{display:flex;align-items:center;gap:10px}
+.lg-ruta{width:34px;height:7px;border-radius:9px;background:#EDD27A;box-shadow:0 0 0 2px #fff,0 0 0 3px #E8E1CF}
+.rc-3{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px}
+.rc-3 li{display:flex;gap:14px;align-items:flex-start;background:#FCFBF7;border:1px solid #EFEADF;border-radius:20px;padding:18px}
+.rc-3 b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;color:var(--bosque);line-height:1.1;margin:2px 0 6px}
+.rc-3 p{margin:0 0 8px;color:var(--suave);font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.rc-3 p:last-child{margin-bottom:0}
+.rc-3 li:not(:nth-child(2)) p{display:block}
+.rc-3 a{color:var(--bosque);font-weight:700;white-space:nowrap}
+.rc-mk{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 4px #fff,0 6px 14px -6px rgba(0,0,0,.35)}
+.mk-salida{background:var(--bosque)}.mk-salida i{width:13px;height:13px;border-radius:50%;background:#FAEAAE}
+.mk-meta{background:#E2231A}.mk-meta svg{width:20px;height:20px}
+.mk-num{background:#EDD27A;color:var(--bosque2);font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;font-variant-numeric:lining-nums}
+.rc-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bosque);color:#FAEAAE;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;font-variant-numeric:lining-nums;margin-top:1px}
+.rc-despues{grid-column:auto!important;margin-top:0!important}
+@media (max-width:900px){.rc-3{grid-template-columns:1fr}}
+@media (max-width:640px){.rc-mapa{margin-left:-6px;margin-right:-6px;border-radius:16px}.rc-mapa figcaption{font-size:12px;padding:10px 14px}.rc-3 li{padding:16px}.rc-3 b{font-size:22px}.rc-3 p{font-size:14.5px}}
+.rc-mapa .rc-svg{cursor:zoom-in}
+.rc-ampliar{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;color:var(--bosque);background:#F6F8F3;border:1px solid #E3E8DE;border-radius:999px;padding:6px 12px;cursor:pointer}
+.rc-ampliar svg{width:14px;height:14px}
+.rc-ov{position:fixed;inset:0;z-index:200;background:rgba(34,56,42,.82);backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center}
+.rc-ov:not([open]){display:none}
+.rc-ov-in{overflow:auto;-webkit-overflow-scrolling:touch;max-height:86vh;padding:0 16px}
+.rc-ov-in .rc-svg{width:max(100%,900px);max-width:1600px;margin:0 auto;border-radius:18px;cursor:default}
+.rc-cerrar{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--bosque);font-size:28px;line-height:1;cursor:pointer;z-index:2}
+.rc-ov-hint{color:#F2E9D8;text-align:center;font-size:13px;margin:12px 0 0}
+@media (min-width:1101px){.rc-ov-hint{display:none}}
+@media (max-width:640px){.recorrido{padding:22px 14px!important}}
+.spon-band{justify-content:space-between;flex-wrap:wrap}
+.spon-txt{max-width:340px}.spon-txt p{margin-top:6px}
+.spon-logos{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.spon-l{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #EFEADF;border-radius:18px;padding:12px 20px;min-height:100px}
+.spon-l img{height:84px;width:auto}
+.spon-l img.mar{height:66px}
+.spon-l b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--bosque);line-height:1.1;margin:0;max-width:170px}
+@media (max-width:640px){.spon-logos{flex-direction:column;align-items:stretch;width:100%}.spon-l{padding:12px 16px;min-height:0}.spon-l img{height:58px}.spon-l img.mar{height:44px}.spon-l b{font-size:19px}}
+.spon-band{flex-direction:column;align-items:stretch!important;gap:16px}
+.spon-txt{max-width:none;display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}.spon-txt p{margin:0}
+.spon-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spon-l{justify-content:flex-start}
+.spon-l img.co{height:84px}
+@media (max-width:900px){.spon-logos{grid-template-columns:1fr}}
+@media (max-width:640px){.spon-l img.co{height:62px}}
+.spon-l{justify-content:center;min-height:120px;padding:14px 18px}
+.spon-l img{height:92px}.spon-l img.mar{height:72px}.spon-l img.co{height:96px}
+@media (max-width:900px){.spon-logos{grid-template-columns:repeat(3,minmax(0,1fr))}.spon-l img{height:72px}.spon-l img.mar{height:auto;width:100%;max-width:200px}.spon-l img.co{height:78px}}
+@media (max-width:640px){.spon-logos{grid-template-columns:1fr}.spon-l{min-height:96px}.spon-l img{height:74px}.spon-l img.mar{width:auto;height:58px}.spon-l img.co{height:80px}}
+@media (min-width:901px){.spon-l{min-height:140px}.spon-l img{height:112px}.spon-l img.mar{height:82px}.spon-l img.co{height:114px}}
+/* Patrocinadores en una sola línea */
+.spon-logos{display:flex!important;align-items:center;justify-content:center;gap:0!important;flex-wrap:nowrap}
+.spon-l{background:none!important;border:0!important;border-radius:0!important;min-height:0!important;padding:6px clamp(18px,4vw,56px)!important;flex:0 1 auto}
+.spon-l+.spon-l{border-left:1px solid #E8E2D2!important}
+.spon-l img{height:96px!important;width:auto!important;max-width:100%}
+.spon-l img.mar{height:70px!important}
+.spon-l img.co{height:98px!important}
+.spon-txt{justify-content:center;text-align:center}
+@media (max-width:900px){.spon-l img{height:76px!important}.spon-l img.mar{height:54px!important}.spon-l img.co{height:78px!important}}
+@media (max-width:640px){.spon-l{padding:4px 10px!important}.spon-l img{height:52px!important}.spon-l img.mar{height:30px!important}.spon-l img.co{height:52px!important}}
+@media (max-width:380px){.spon-l{padding:4px 7px!important}.spon-l img{height:44px!important}.spon-l img.mar{height:26px!important}.spon-l img.co{height:44px!important}}
+.spon-logos{flex-direction:row!important;align-items:stretch!important;width:100%}
+.spon-l{display:flex;align-items:center;justify-content:center}
+/* Patrocinadores como sección */
+.spon-sec{padding-top:clamp(40px,6vw,80px)!important;padding-bottom:clamp(30px,5vw,60px)!important}
+.spon-head{text-align:center;max-width:760px;margin:0 auto clamp(26px,4vw,44px)}
+.spon-head h2{font-size:clamp(34px,4.6vw,60px);margin:16px 0 10px}
+.spon-head p{margin:0;color:var(--suave)}
+.spon-logos{max-width:1100px;margin:0 auto}
+.spon-l{padding:10px clamp(22px,5vw,72px)!important}
+@media (min-width:901px){.spon-l img{height:132px!important}.spon-l img.mar{height:96px!important}.spon-l img.co{height:134px!important}}
+.causa-txt{display:flex;flex-direction:column;justify-content:center}
+.causa-txt p:not(.lema){font-size:clamp(17px,1.5vw,20px);max-width:560px}
+@media (max-width:640px){.spon-head h2{font-size:32px}}
+.causa-txt .tag{align-self:flex-start}
+.spon-sec{background:#fff;border-top:1px solid #F0EADB;border-bottom:1px solid #F0EADB;margin:30px 0}
+.spon-head p{font-size:clamp(16px,1.4vw,19px)}
+.spon-logos{max-width:none!important;width:100%}
+.spon-l{flex:1 1 0!important;min-height:170px!important}
+@media (min-width:901px){.spon-l img{height:150px!important}.spon-l img.mar{height:110px!important}.spon-l img.co{height:152px!important}}
+@media (max-width:640px){.spon-l{min-height:90px!important}}
+.causa-txt p:not(.lema){font-size:clamp(17px,1.55vw,21px)!important;line-height:1.55}
+@media (max-width:640px){.spon-l{padding:6px 8px!important;min-height:100px!important}.spon-l img{height:74px!important}.spon-l img.mar{height:auto!important;width:100%!important}.spon-l img.co{height:72px!important}.causa-txt p:not(.lema){font-size:16.5px!important}}
+.alegria-sec{padding-top:10px!important;padding-bottom:10px!important}
+.alegria-sec .alegria{margin-top:0}
+.alegria-sec .al-label{font-size:13px}
+.cierre-box h2,.cierre-box h2 em{font-variant-numeric:lining-nums}
+.alegria-sec{padding-bottom:20px!important}
+/* Inscripción más clara */
+.insc .resumen{display:none!important}
+.f-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px;padding:16px 18px;border-radius:16px;background:#F6F8F3;border:1px solid #E3E8DE}
+.f-total span{font-size:15px;font-weight:700;color:var(--bosque)}
+.f-total b{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;color:var(--bosque);font-variant-numeric:lining-nums}
+.f-total b.pop{animation:pop .4s}
+@media (max-width:900px){.insc-grid>div:first-child{display:contents}.insc-grid>div:first-child>*{opacity:1;transform:none}.insc-grid{row-gap:0!important}.insc-grid>div:first-child>.tag{justify-self:start}.insc-grid>div:first-child>h2{margin-top:14px}.insc-grid .lead{margin-bottom:22px}.insc-grid .fbox{order:2}.insc-grid .pago{order:3;margin-top:16px}}
+@media (max-width:640px){.f-total b{font-size:34px}.f-total span{font-size:14px}}
+.modo-cero .contador{opacity:1!important;pointer-events:auto!important}
+/* Pie con todos los logos */
+.race-footer{padding:clamp(44px,6vw,80px) 20px 44px!important;background:#fff;border-top:1px solid #F0EADB}
+.f-grid{display:flex;justify-content:center;align-items:stretch;gap:0;flex-wrap:wrap;max-width:1300px;margin:0 auto 30px}
+.f-g{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 clamp(20px,3.5vw,52px)}
+.f-g+.f-g{border-left:1px solid #E8E2D2}
+.f-row{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,40px)}
+.f-con{font-size:12.5px!important}
+.race-footer .f-spc{height:104px!important}
+.race-footer .f-car{height:100px!important;width:auto!important}
+.race-footer .f-dal{height:104px!important}
+.race-footer .f-mar{height:74px;width:auto}
+.race-footer .f-co{height:106px;width:auto}
+.f-lema{margin:0 0 6px;font-size:15px}
+.f-legal{font-size:14px!important}
+@media (max-width:1100px){.f-pat{flex-basis:100%;border-left:0!important;border-top:1px solid #E8E2D2;padding-top:28px;margin-top:28px}}
+@media (max-width:640px){
+  .f-pat{padding-top:22px!important;margin-top:22px!important}
+  .f-grid{gap:0}
+  .f-g{padding:0 14px}
+  .race-footer .f-spc{height:78px!important}.race-footer .f-car{height:74px!important}
+  .f-pat .f-row{gap:14px}
+  .race-footer .f-dal{height:66px!important}.race-footer .f-mar{height:auto;width:118px}.race-footer .f-co{height:68px}
+}
+@media (min-width:901px){.race-footer .f-spc{height:122px!important}.race-footer .f-car{height:118px!important}.race-footer .f-dal{height:122px!important}.race-footer .f-mar{height:88px!important}.race-footer .f-co{height:124px!important}.f-con{font-size:13px!important}}
+
+/* ===== CTA melocotón, botones «squishy» ===== */
+:root{--cta-a:#F8CBAA;--cta-b:#EFA97F;--cta-txt:#22382A}
+.btn:not(.btn-ghost),.sticky .btn{background:linear-gradient(180deg,var(--cta-a) 0%,var(--cta-b) 100%)!important;color:var(--cta-txt)!important;border-radius:999px!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(190,105,60,.22),0 12px 24px -14px rgba(201,111,71,.75)!important;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,filter .2s!important}
+.btn:not(.btn-ghost):hover{transform:translateY(-2px) scale(1.025)!important;filter:saturate(1.08);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(190,105,60,.22),0 16px 28px -14px rgba(201,111,71,.8)!important}
+.btn:active,.btn:not(.btn-ghost):active{transform:translateY(1px) scale(.95)!important;box-shadow:inset 0 3px 8px rgba(150,75,35,.28)!important;transition-duration:.08s!important}
+.btn::after{display:none!important}
+.btn .ar{background:rgba(255,255,255,.55)!important;color:var(--bosque2)!important}
+.btn-ghost{transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .2s!important;border-radius:999px}
+.btn-ghost:active{transform:scale(.95)!important}
+.contador button{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s!important;border-radius:14px!important}
+.contador button:active{transform:scale(.86)!important}
+.precio-mini,.t-d0,.rc-ampliar{transition:transform .22s cubic-bezier(.34,1.56,.64,1)!important}
+.precio-mini:active,.t-d0:active,.rc-ampliar:active{transform:scale(.97)!important}
+.cierre-box{background:var(--bosque)!important;border:0!important}
+.cierre-box h2{color:var(--crema)!important}.cierre-box h2 em{color:#C9D6BC!important}
+.cierre-box p{color:#DCE5D3!important}
+.cierre-box .tag{background:rgba(255,255,255,.1)!important;color:var(--crema)!important;border:1px solid rgba(255,255,255,.2)!important}
+.sello .sello-logo{height:38px;width:auto;margin-top:4px;display:block}
+@media (max-width:640px){.sello .sello-logo{height:30px}}
+/* CTA amarillo pastel (tipo Vaticano, suavizado) */
+:root{--cta-a:#FCF0BC;--cta-b:#F3DD86;--cta-txt:#22382A}
+.btn:not(.btn-ghost),.sticky .btn{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(176,140,30,.18),0 12px 24px -14px rgba(176,140,30,.6)!important}
+.btn:not(.btn-ghost):hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(176,140,30,.18),0 16px 28px -14px rgba(176,140,30,.65)!important}
+.btn:active,.btn:not(.btn-ghost):active{box-shadow:inset 0 3px 8px rgba(150,115,20,.25)!important}
+.btn .ar{background:rgba(255,255,255,.7)!important}
+@media (min-width:901px){.sello{width:176px!important;height:176px!important;left:-48px!important}.sello .sello-c b{font-size:40px}.sello .sello-logo{height:44px}}
+/* Logos de patrocinadores con el mismo peso visual (misma área) */
+.race-footer .f-dal{height:120px!important;width:auto!important}.race-footer .f-mar{height:63px!important;width:auto!important}.race-footer .f-co{height:72px!important;width:auto!important}
+.f-pat .f-row{gap:clamp(26px,3.4vw,52px)!important;align-items:center}
+.spon-l img:not(.mar):not(.co){height:151px!important}.spon-l img.mar{height:79px!important;width:auto!important}.spon-l img.co{height:90px!important}
+@media (max-width:900px){.spon-l img:not(.mar):not(.co){height:117px!important}.spon-l img.mar{height:61px!important}.spon-l img.co{height:70px!important}}
+@media (max-width:640px){.race-footer .f-dal{height:80px!important}.race-footer .f-mar{height:42px!important}.race-footer .f-co{height:48px!important}.f-pat .f-row{gap:18px!important}
+ .spon-l img:not(.mar):not(.co){height:74px!important}.spon-l img.mar{height:38px!important;width:auto!important}.spon-l img.co{height:44px!important}}
+/* Ajuste fino de peso visual de patrocinadores */
+.race-footer .f-dal{height:100px!important}.race-footer .f-mar{height:68px!important}.race-footer .f-co{height:88px!important}
+.spon-l img:not(.mar):not(.co){height:128px!important}.spon-l img.mar{height:86px!important}.spon-l img.co{height:112px!important}
+@media (max-width:900px){.spon-l img:not(.mar):not(.co){height:98px!important}.spon-l img.mar{height:64px!important}.spon-l img.co{height:84px!important}}
+@media (max-width:640px){.race-footer .f-dal{height:64px!important}.race-footer .f-mar{height:44px!important}.race-footer .f-co{height:56px!important}
+ .spon-l img:not(.mar):not(.co){height:62px!important}.spon-l img.mar{height:40px!important}.spon-l img.co{height:54px!important}}
+.sello .sello-txt b{font-family:"Cormorant Garamond",serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;font-size:17px!important;color:#fff}
+.sello .sello-txt b+b{font-size:13.5px!important;letter-spacing:.08em}
+@media (min-width:901px){.sello .sello-txt b{font-size:21px!important}.sello .sello-txt b+b{font-size:16.5px!important}}
+@media (max-width:640px){.sello .sello-txt b{font-size:14.5px!important}.sello .sello-txt b+b{font-size:11.5px!important}}
+.f-pat{min-width:min(600px,100%)}.f-pat .f-row{width:100%;justify-content:space-evenly!important}
+
+/* ===== Optimización móvil ===== */
+.rc-3 b,.rc-marcha b,.mk-num,.rc-head h3,.al-label,.spon-head h2{font-variant-numeric:lining-nums}
+h1,h2,h3,.tile b,.pr h3,.pr-hora,.t-precio{font-variant-numeric:lining-nums}
+@media (max-width:640px){
+  /* cabecera */
+  .ctas{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+  .ctas .btn{width:100%;padding:0 14px;min-height:52px;font-size:14.5px}
+  .ctas .btn .ar{display:none}
+  .sello{right:8px!important;top:-26px!important}
+  .marquee{margin-top:26px}
+  /* datos clave compactos */
+  .bento4{gap:10px}
+  .tile{padding:16px 16px 18px;border-radius:20px}
+  .tile .ico{width:36px;height:36px;border-radius:11px;margin-bottom:12px}
+  .tile .ico svg{width:18px;height:18px}
+  .tile .caritas-ico{width:38px!important;height:auto!important;margin-bottom:10px!important}
+  .tile b{font-size:21px!important}
+  .tile .det{font-size:12px}
+  /* causa */
+  .causa-txt{padding:26px 22px!important}
+  .cien{min-height:0!important;padding:24px 22px!important}
+  .cien .caritas-logo{width:62px;height:auto;margin-bottom:14px}
+  .cien .n{font-size:80px!important}
+  .cien .logo-bg{width:170px}
+  /* programa compacto: icono y hora en línea */
+  .programa,.programa.p5{gap:10px!important}
+  .pr{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:start;padding:18px 18px 18px!important;border-radius:20px!important}
+  .pr svg{grid-row:1/4;grid-column:1;width:46px!important;height:46px!important;padding:11px!important;margin:0!important}
+  .pr-hora{grid-column:2;justify-self:start;margin-bottom:8px!important;font-size:11px;padding:5px 10px}
+  .pr h3{grid-column:2;font-size:22px!important;margin-bottom:4px!important}
+  .pr p,.pr .pr-mini{grid-column:2;font-size:14px!important}
+  .pr-n{top:16px!important;right:18px!important;font-size:16px!important}
+  /* recorrido: menos tarjetas anidadas */
+  .recorrido{padding:20px 14px!important;border-radius:22px!important}
+  .rc-mapa{margin-left:0;margin-right:0}
+  .rc-3{gap:0;margin-bottom:14px;border:1px solid #EFEADF;border-radius:18px;background:#FCFBF7;overflow:hidden}
+  .rc-3 li{border:0;border-radius:0;background:none;padding:16px 14px}
+  .rc-3 li+li{border-top:1px solid #EFEADF}
+  .rc-mk{width:34px;height:34px}
+  .rc-marcha{padding:14px}
+  /* precios */
+  .tarifa h3{font-size:24px!important}
+  /* pago: etiqueta encima del valor */
+  .pago{padding:18px!important}
+  .pg-row{display:block!important}
+  .pg-row .pg-k{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--olivo);margin-bottom:3px}
+  .pg-row .pg-v{display:block;text-align:left!important;margin:0!important}
+  .pg-row>*:last-child{margin-left:0!important;text-align:left!important}
+  /* dorsal 0 */
+  .d0{padding:26px 20px!important}
+  .d0-txt h2{font-size:34px!important}
+  /* faq */
+  summary{min-height:48px}
+  /* pie */
+  .f-legal{gap:4px 16px!important}
+  .f-legal a{display:inline-block;padding:10px 4px}
+  .f-lema{font-size:13.5px}
+  /* zonas táctiles */
+  .rc-ampliar{min-height:40px;padding:8px 14px}
+  .check{align-items:flex-start}
+  .check input,.opt input{width:22px;height:22px;flex:none}
+  .check a{padding:4px 0}
+}
+@media (max-width:380px){.ctas{grid-template-columns:1fr}.tile b{font-size:19px!important}}
+/* Patrocinadores: misma distancia entre logos */
+.spon-logos{justify-content:center!important;gap:0!important}
+.spon-l{flex:0 0 auto!important;padding:8px clamp(26px,4.5vw,64px)!important}
+.f-pat .f-row{justify-content:center!important;gap:clamp(28px,3.6vw,52px)!important}
+@media (max-width:640px){.spon-l{padding:6px 14px!important}.f-pat .f-row{gap:20px!important}}
+@media (max-width:380px){.spon-l{padding:6px 10px!important}.f-pat .f-row{gap:14px!important}}
+/* Mínimo de letra legible en móvil */
+@media (max-width:640px){
+  .tile small,.t-edad,.precio-mini small,.fa-t small,.fh-det{font-size:11px!important}
+  .cuenta span{font-size:10px!important}
+  .tag{font-size:11px!important}
+}
+/* Dallington algo más grande en la sección de patrocinadores */
+.spon-l img:not(.mar):not(.co){height:150px!important}
+@media (max-width:900px){.spon-l img:not(.mar):not(.co){height:114px!important}}
+@media (max-width:640px){.spon-l img:not(.mar):not(.co){height:72px!important}}
+h1 span:nth-child(2)>i{font-style:italic;color:var(--olivo)}
+.spon-l+.spon-l{border-left:0!important}
+.f-g+.f-g{border-left:0!important}
+.f-pat{border-top:0!important}
+/* Pie ordenado */
+.f-row img.f-mar{position:relative;top:-6px}
+.f-g .f-con{margin-bottom:2px}
+@media (max-width:1100px){.f-grid{row-gap:34px}.f-pat{margin-top:0!important;padding-top:0!important}}
+@media (max-width:640px){
+  .f-grid{flex-direction:column;align-items:center;row-gap:34px}
+  .f-g{padding:0!important;width:100%}
+  .f-pat{min-width:0!important}
+  .f-row img.f-mar{top:-4px}
+}
+.f-ig{color:var(--bosque);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(46,74,55,.3)}.f-ig:hover{text-decoration-color:currentColor}
+/* ===== Logos de patrocinadores: composición del banner de colaboradores ===== */
+.spon-logos,.f-pat .f-row{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;width:100%;margin-left:auto;margin-right:auto}
+.spon-logos{max-width:1000px!important}
+.f-pat .f-row{max-width:600px!important;width:100%!important}
+.spon-l{flex:0 0 auto!important;padding:0!important;min-height:0!important;display:block!important;border:0!important}
+.spon-l img,.spon-l img.mar,.spon-l img.co,.f-pat .f-row img{height:auto!important;display:block;position:static!important;top:auto!important;max-width:none}
+/* anchos y huecos proporcionales al banner (2020 px de ancho útil) */
+.spon-l:nth-child(1),.f-pat .f-row img:nth-child(1){width:16.3%!important}
+.spon-l:nth-child(2),.f-pat .f-row img:nth-child(2){width:40.3%!important;margin-left:8.2%!important;margin-bottom:5.2%!important}
+.spon-l:nth-child(3),.f-pat .f-row img:nth-child(3){width:32.2%!important;margin-left:3%!important;margin-bottom:2.4%!important}
+.spon-l img{width:100%!important}
+.f-pat{width:100%}
+@media (max-width:640px){.spon-logos{max-width:100%!important}.f-pat .f-row{max-width:100%!important}}
+.spon-logos .spon-l img,.spon-logos .spon-l img.mar,.spon-logos .spon-l img.co{width:100%!important;height:auto!important}
+.race-footer .f-pat .f-row img.f-dal,.race-footer .f-pat .f-row img.f-mar,.race-footer .f-pat .f-row img.f-co{height:auto!important}
+.f-pat{width:560px!important;max-width:100%}
+@media (max-width:1100px){.f-pat{width:100%!important}.f-pat .f-row{max-width:560px!important}}
+@media (max-width:640px){.f-pat .f-row{max-width:100%!important}}
+.spon-logos .spon-l img:not(.mar):not(.co),.spon-logos .spon-l img{height:auto!important;aspect-ratio:auto!important;object-fit:contain}
+.t-cta{display:flex;justify-content:center;margin-top:26px}
+@media (max-width:640px){.t-cta .btn{width:100%}}
+#donativo[readonly]{margin-left:auto!important;flex:0 0 auto!important;pointer-events:none;-moz-appearance:textfield;border-bottom-color:transparent!important;width:auto!important;max-width:70px;text-align:right}#donativo[readonly]::-webkit-inner-spin-button{display:none}.d0-campo{display:flex;align-items:center}.d0-eur{flex:0 0 auto;font-weight:700;color:var(--bosque);margin-left:6px;font-size:1.3em}
+.modo-cero .contador{opacity:1!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body.reveal .race-page .rv{opacity:1;transform:none}.hero h1 span>i{transform:none}}
-.delay-1{--d:1}
-.delay-2{--d:2}
-.delay-3{--d:3}
-.rc-head .al-label{color:var(--olivo)}
-#faq{padding-top:20px}
+
 .race-page{--parish-header-height:73px}
 @media (min-width:1024px){.race-page{--parish-header-height:85px}}
-.race-page section[id],.race-page .hero,.race-page .recorrido{scroll-margin-top:calc(var(--parish-header-height) + 16px)}
-#race-quantities{border:0;margin:0;padding:0;min-width:0}
+.race-page section[id],.race-page .hero,.race-page .recorrido{scroll-margin-top:calc(var(--parish-header-height) + 88px)}
+#faq{padding-top:20px}
 #race-error:not([hidden]){display:block}
 #inscripcion [hidden]{display:none!important}
 #race-form button:disabled{opacity:.65;cursor:default}
+body:has(.rc-ov[open]){overflow:hidden}
+.rc-ov{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0}
+.rc-ov::backdrop{background:transparent}
+.delay-1{--d:1}
+.delay-2{--d:2}
+.delay-3{--d:3}
+.delay-4{--d:4}
+.delay-5{--d:5}
+.delay-6{--d:6}
 </style>
 {{ end }}
 
 {{ define "main" }}
 <div class="race-page">
+<nav class="race-nav" aria-label="Navegación de la carrera">
+  <a class="brand" href="#inicio"><img class="logo-h" src="/images/carrera/parroquia.webp" alt="Parroquia San Pablo de la Cruz"></a>
+  <div class="links"><a href="#causa">Por qué corremos</a><a href="#experiencia">Programa</a><a href="#recorrido">El recorrido</a><a href="#precios">Precios</a><a href="#inscripcion">Inscríbete</a><a href="#faq">Preguntas</a></div>
+</nav>
+
 <!-- HERO -->
 <header class="hero" id="inicio">
   <div class="grain"></div>
-  <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div>
       <div class="fecha-a"><div class="fa-n">13</div><div class="fa-t"><b>Domingo · Diciembre</b><i>Domingo de la Alegría</i><small>10:00 h · Salida desde el Pinar</small></div></div>
-      <h1><span><i>Carrera</i></span><span><i>Familiar</i></span><span><i>Solidaria</i></span></h1>
-      <p class="lead">Una mañana para correr, caminar y reír en el Domingo de la Alegría: solo, con amigos o en familia. Y además, por una buena causa: todo lo recaudado irá a Cáritas parroquial. ¡Disfrutamos a la vez que ayudamos!</p>
+      <h1><span><i>Carrera</i></span><span><i>Solidaria</i></span></h1>
+      <p class="lead">Una mañana para correr, caminar y disfrutar en el Domingo de la Alegría, vengas solo, con amigos o en familia. Todo lo recaudado es para Cáritas parroquial.</p>
       <div class="ctas">
         <a class="btn" href="#inscripcion">Quiero mis dorsales <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-        <a class="btn btn-ghost" href="#como">Cómo participar</a>
+        <a class="btn btn-ghost" href="#precios">Ver precios</a>
       </div>
-      <div class="precio-linea"><span><b>Adultos</b> 15 €</span><span><b>Niños</b> (3 a 14 años) 5 €</span><span><b>Menores de 3 años</b> gratis</span><a class="chip-d0" href="#dorsal-0"><b>Dorsal 0</b> donativo libre si no puedes venir</a></div>
+      <a class="precio-mini" href="#precios" aria-label="Ver precios de los dorsales"><span><small>0–3 años</small><b>Gratis</b></span><span><small>4–14 años</small><b>5 €</b></span><span><small>15–25 años</small><b>10 €</b></span><span><small>Adultos</small><b>15 €</b></span></a>
     </div>
     <div class="foto">
-      <div class="haces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <img src="/images/carrera/familias-corriendo.webp" alt="Familias con dorsal corriendo juntas por un parque arbolado">
-      <div class="haces-foto" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-      <div class="sello" aria-label="Dorsal solidario: adultos 15 euros, niños 5 euros">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-family="Manrope" font-size="9.2" font-weight="800" letter-spacing="2.6" fill="#22382A"><textPath href="#c">DORSAL SOLIDARIO · CÁRITAS · </textPath></text></svg>
-        <div class="precios"><span><small>Adultos</small>15 €</span><i></i><span><small>Niños</small>5 €</span></div>
+      <img src="/images/carrera/familias-corriendo.webp" alt="Familias con dorsal corriendo por un camino de tierra del pinar">
+      <div class="sello" aria-label="El 100 % de lo recaudado es para Cáritas parroquial">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-family="Manrope" font-size="7.6" font-weight="800" fill="#22382A"><textPath href="#c" textLength="236" lengthAdjust="spacing">100 % DE LO RECAUDADO SERÁ PARA · </textPath></text></svg>
+        <div class="sello-c sello-txt"><b>Cáritas</b><b>parroquial</b></div>
       </div>
       <div class="cuenta" aria-label="Cuenta atrás hasta la carrera">
         <div><b id="d">00</b><span>días</span></div>
@@ -753,7 +1140,7 @@ details[open]{background:#FCFCFA}
   <div class="wrap bento4">
     <div class="tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><small>Fecha</small><b>Dom. 13 dic.</b></div>
     <div class="tile rv delay-1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><small>Salida</small><b>10:00 h</b></div>
-    <div class="tile rv delay-2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><small>Lugar de salida</small><b>Entrada al Pinar</b><span class="det">Av. de Carondelet, frente al n.º 37 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+de+Carondelet+37+Madrid" target="_blank" rel="noopener">Ver mapa</a></span></div>
+    <div class="tile rv delay-2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><small>Lugar de salida</small><b>Entrada al Pinar</b><span class="det">Av. de Carondelet, frente al n.º 37</span></div>
     <div class="tile dark rv delay-3"><img class="caritas-ico" src="/images/carrera/caritas.webp" alt="Logo de Cáritas parroquial"><small>A beneficio de</small><b>Cáritas parroquial</b></div>
   </div>
 </section>
@@ -764,9 +1151,8 @@ details[open]{background:#FCFCFA}
     <div class="causa-txt rv">
       <span class="tag">Por qué corremos</span>
       <h2>Cada paso <em class="i">cuenta</em></h2>
-      <p>Vengas solo, con amigos o en familia, disfrutaremos juntos del Domingo de la Alegría. Y además, por una buena causa: todo lo recaudado irá a Cáritas parroquial, que acompaña durante todo el año a las familias que atraviesan momentos difíciles.</p>
+      <p>Y además, por una buena causa: todo lo recaudado irá a Cáritas parroquial y a los proyectos que acompaña a lo largo del año.</p>
       <p class="lema">¡Disfrutamos a la vez que ayudamos!</p>
-      <p>Dorsales: adultos 15 €, niños (de 3 a 14 años) 5 € y menores de 3 años gratis. <strong>La destinataria final de todo lo recaudado es Cáritas parroquial</strong>: se le entrega íntegramente. Con el apoyo de nuestro patrocinador, Dallington School.</p>
     </div>
     <div class="cien rv delay-1">
       <img class="logo-bg" src="/images/carrera/emblema-parroquia.webp" alt=""><img class="caritas-logo" src="/images/carrera/caritas.webp" alt="Cáritas parroquial">
@@ -777,47 +1163,82 @@ details[open]{background:#FCFCFA}
   </div>
 </section>
 
+<!-- PATROCINADORES -->
+<section class="spon-sec" id="patrocinadores">
+  <div class="wrap">
+    <div class="spon-head rv">
+      <span class="tag">Patrocinadores</span>
+      <h2>Nuestros <em class="i">patrocinadores</em></h2>
+      <p>Gracias por acompañarnos en esta carrera solidaria.</p>
+    </div>
+    <div class="spon-logos rv">
+      <div class="spon-l"><img src="/images/carrera/logotipo-dallington.webp" alt="Dallington School"></div>
+      <div class="spon-l"><img class="mar" src="/images/carrera/logotipo-maristas.webp" alt="Maristas San José del Parque"></div>
+      <div class="spon-l"><img class="co" src="/images/carrera/logotipo-conde-de-orgaz.webp" alt="Asociación de Vecinos Parque Conde de Orgaz"></div>
+    </div>
+  </div>
+</section>
+
 <!-- EXPERIENCIA -->
 <section class="exp" id="experiencia">
   <div class="wrap">
     <div class="head">
       <div><span class="tag">Programa del día</span><h2 class="rv">Así será <em class="i">ese domingo</em></h2></div>
-      <p class="rv">Más que una carrera: una mañana para vivir juntos el Domingo de la Alegría.</p>
+      <p class="rv">De la bendición a la chocolatada: una mañana completa.</p>
     </div>
     <ol class="programa p4">
       <li class="pr rv"><span class="pr-n">01</span><span class="pr-hora">10:00 h</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg><h3>Bendición de los corredores</h3><p class="pr-mini">Antes de la salida, en la entrada al Pinar desde la Avenida de Carondelet (frente al n.º 37).</p></li>
-      <li class="pr rv delay-1"><span class="pr-n">02</span><span class="pr-hora">10:00 h · Salida</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c.6-4 2.8-6 5.5-6s4.9 2 5.5 6M14 20c.4-3 1.5-4.6 3-4.6s2.7 1.6 3 4.6"/></svg><h3>La carrera</h3><p class="pr-mini">2 km aprox. recorriendo el Pinar y el Parque Juan Pablo II.</p><a class="pr-link" href="#recorrido">Ver el recorrido →</a></li>
+      <li class="pr rv delay-1"><span class="pr-n">02</span><span class="pr-hora">10:00 h · Salida</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c.6-4 2.8-6 5.5-6s4.9 2 5.5 6M14 20c.4-3 1.5-4.6 3-4.6s2.7 1.6 3 4.6"/></svg><h3>La carrera</h3><p class="pr-mini">2 km aprox. recorriendo el Pinar y el Parque Juan Pablo II.</p></li>
       <li class="pr rv delay-2"><span class="pr-n">03</span><span class="pr-hora">11:30 h</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5a3 3 0 0 1 6 0v5"/></svg><h3>Santa Misa</h3><p class="pr-mini">En la Parroquia, Avenida de los Madroños, n.º 40.</p></li>
       <li class="pr pr-meta rv delay-3"><span class="pr-n">04</span><span class="pr-hora">Para terminar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></svg><h3>Chocolatada</h3><p class="pr-mini">Tras la Misa, en la misma Parroquia, Avenida de los Madroños, n.º 40.</p></li>
     </ol>
     <div class="recorrido rv" id="recorrido">
-      <div class="rc-head"><span class="al-label">El recorrido · 2 km</span><h3>Del Pinar al Parque Juan Pablo II</h3></div>
-      <ol class="rc-pasos">
-        <li><span class="rc-pt salida"></span><div><b>Salida</b><p>Entrada al Pinar por la Avenida de Carondelet, frente al n.º 37. <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+de+Carondelet+37+Madrid" target="_blank" rel="noopener">Ver en el mapa</a></p></div></li>
-        <li><span class="rc-pt"></span><div><b>Camino del Pinar</b><p>Recorremos el camino de tierra del Pinar, en paralelo a la Avenida del Papa Negro, hasta el Parque Juan Pablo II.</p></div></li>
-        <li><span class="rc-pt rojo"></span><div><b>Vuelta al Parque Juan Pablo II</b><p>Damos una vuelta al parque en sentido contrario a las agujas del reloj, por su carril deportivo de color rojo.</p></div></li>
-        <li><span class="rc-pt meta"></span><div><b>Meta</b><p>Al terminar la vuelta, en la puerta del parque en la confluencia de la Avenida de los Madroños con la Avenida del Papa Negro. <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+de+los+Madro%C3%B1os+con+Avenida+del+Papa+Negro+Madrid" target="_blank" rel="noopener">Ver en el mapa</a></p></div></li>
+      <div class="rc-head"><span class="al-label" style="color:var(--olivo)">El recorrido · 2 km aprox.</span><h3>Del Pinar al Parque Juan Pablo II</h3></div>
+      <figure class="rc-mapa">
+        <svg class="rc-svg" xmlns="http://www.w3.org/2000/svg" viewBox="150 80 6150 3880" role="img" aria-label="Plano del recorrido de la carrera: salida en el Pinar de la Piovera, camino del pinar hasta el Parque Juan Pablo II, vuelta al carril deportivo rojo en sentido contrario a las agujas del reloj y meta junto a la puerta del parque.">
+<rect x="150" y="80" width="6150" height="3880" fill="#F7F3EA"/>
+<g fill="#E1EAD5"><path d="M3698 944L3724 963L3732 986L3732 998L3733 1020L3690 1063L3702 1099L3729 1119L3842 1215L3951 1313L3970 1355L3976 1369L4002 1432L4008 1449L4019 1477L4047 1560L4051 1575L4093 1718L4167 1724L4271 1733L4299 1736L4340 1666L4361 1642L4485 1570L4732 1447L4970 1330L5766 956L6199 747L6197 719L6202 704L6208 687L6222 687L6231 678L5955 94L5943 71L5924 33L5744 125L5666 164L5541 228L5438 280L5414 291L5406 297L5395 302L5386 305L5368 314L4932 513L4831 509L4730 465L4626 347L4325 584L4308 596L4294 607L4285 615L4057 806L3976 847L3862 869L3769 864L3741 860L3716 913L3698 944"/><path d="M6072 -57L6380 -272L6683 -588L7046 -951L7062 -983L7076 -981L7105 -980L7146 -917L7194 -880L7930 -315L7915 -297L7782 -139L7679 -42L7539 69L7420 145L7383 164L7144 284L6469 614L6429 618L6394 614L6265 329L6072 -57"/><path d="M6061 3573L5227 3608L5128 3590L5075 3571L4974 3518L4980 3442L4974 3362L4960 3315L4941 3271L4898 3234L4835 3180L4805 3116L4806 2932L4817 2745L4843 2596L4882 2472L4937 2363L5026 2242L5112 2152L5187 2088L5229 2063L5301 2018L5340 2071L5504 2407L5490 2438L5408 2487L5336 2552L5286 2616L5242 2694L5204 2785L5192 2882L5194 2985L5223 3107L5279 3226L5389 3350L5506 3419L5618 3464L5783 3476L5910 3451L5988 3412L6061 3573"/><path d="M3938 4183L4601 3620L4714 3670L4760 4115L4760 4157L4765 4207L4668 4212L4365 4225L3878 4242L3938 4183"/><path d="M2394 4327L1443 4505L695 4702L295 4786L-87 4823L-464 4826L-818 4756L-1467 4494L-1936 4450L-2426 4403L-2712 4305L-2742 3882L-1715 4101L-1046 4226L-881 4258L-712 4261L-339 4220L-252 4205L-117 4112L3 4012L184 3781L246 3700L318 3644L377 3539L424 3527L1529 3267L2356 3745L2552 3774L2971 3789L3413 3748L4276 3705L4400 3693L4045 4023L3866 4171L3673 4254L2888 4258L2394 4327"/><path d="M4998 3586L5162 3651L5258 3665L5434 3658L5704 3647L6041 3636L6359 3619L6509 3902L6616 3770L6731 3712L6887 3750L6991 3764L7066 3753L7144 3768L7194 3856L7244 3901L7323 3917L7475 3913L7544 3899L7700 3919L7504 4093L7177 4113L6774 4125L6620 4125L6207 4137L6094 4141L5897 4151L5617 4165L4925 4196L4866 3592L4935 3555L4998 3586"/><path d="M4580 3200L4623 3146L4610 3116L4582 2963L4577 2817L4594 2633L4656 2421L4736 2256L4794 2150L4771 2128L4711 2148L4614 2176L4516 2168L4432 2140L4355 2076L4299 1986L4273 1855L4294 1751L4299 1736L4271 1733L4167 1724L4093 1718L4051 1575L4047 1560L4019 1477L4008 1449L4002 1432L3976 1369L3970 1355L3951 1313L3842 1215L3729 1119L3671 1164L3596 1148L3540 1096L3510 1031L3507 968L3477 1056L3493 1191L3484 1284L3395 1408L2663 1939L2367 2254L2051 2628L1529 3267L2356 3745L2552 3774L2971 3789L3413 3748L4276 3705L4265 3333L4356 3308L4510 3244L4580 3200"/><path d="M5168 1490L5211 1581L5337 1519L5294 1428L5168 1490"/><path d="M5439 1079L5441 1087L5180 1212L5276 1101L5439 1079"/><path d="M5219 1603L5281 1729L5331 1730L5392 1700L5326 1553L5219 1603"/><path d="M5069 900L4954 1026L4957 1034L5167 1022L5175 1015L5173 1004L5069 900"/><path d="M5032 1122L4929 1224L4825 1320L4762 1382L4757 1413L5139 1233L5240 1105L5032 1122"/><path d="M3841 1066L3866 1106L3923 1139L3993 1170L4030 1148L4028 1141L3984 1136L3938 1120L3905 1095L3876 1054L3841 1066"/><path d="M3821 1075L3797 1087L3797 1109L3853 1155L3917 1194L3940 1195L3971 1179L3971 1175L3936 1161L3896 1140L3851 1110L3821 1075"/><path d="M4701 1031L4805 967L4829 949L4871 921L4899 907L4923 900L4946 893L5001 862L5016 858L5018 846L5011 833L4903 879L4812 919L4768 956L4701 1031"/><path d="M4714 1066L4765 1031L4852 991L4921 964L5009 902L5059 867L5048 893L4923 1026L4870 1036L4815 1041L4782 1049L4722 1075L4714 1073L4714 1066"/><path d="M3741 860L3716 913L3740 930L3756 951L3765 978L3851 944L3948 926L4062 897L4091 880L4184 803L4316 686L4285 615L4057 806L3976 847L3862 869L3769 864L3741 860"/><path d="M5141 830L5086 883L5200 998L5208 990L5200 980L5233 945L5241 951L5255 936L5234 915L5214 907L5187 877L5175 890L5182 898L5145 931L5110 898L5146 860L5152 865L5164 854L5141 830"/><path d="M5163 807L5185 833L5200 822L5194 813L5234 778L5267 813L5233 842L5222 840L5207 856L5238 890L5255 894L5277 912L5288 900L5281 893L5319 857L5330 865L5347 849L5258 756L5222 772L5163 807"/><path d="M5127 1068L5122 1075L5120 1087L5129 1094L5248 1083L5379 1070L5427 1049L5392 1015L5360 1051L5326 1027L5359 985L5349 977L5324 1001L5277 956L5261 972L5268 981L5233 1012L5223 1004L5197 1027L5127 1068"/><path d="M3875 953L3875 957L3897 959L3925 958L3961 952L4016 941L4072 922L4116 902L4137 892L4164 867L4190 849L4225 828L4256 817L4295 809L4337 807L4342 794L4325 704L4109 886L4082 903L3992 932L3875 953"/><path d="M5413 994L5448 1028L5482 1000L5453 942L5364 857L5343 878L5352 889L5318 925L5312 916L5299 931L5338 969L5349 958L5366 957L5377 962L5410 925L5446 954L5413 994"/><path d="M5567 641L5576 684L5598 679L5598 669L5649 662L5657 710L5606 716L5605 709L5580 712L5594 786L5615 784L5615 774L5667 767L5668 779L5731 768L5701 628L5676 627L5626 631L5567 641"/><path d="M5600 822L5611 888L5634 885L5634 877L5687 867L5691 910L5644 917L5644 912L5616 917L5624 954L5718 936L5729 913L5735 874L5736 789L5675 801L5676 817L5625 827L5624 818L5600 822"/><path d="M5021 829L5034 840L5046 844L5056 839L5167 775L5334 692L5409 662L5472 638L5536 620L5590 610L5652 601L5705 599L5706 585L5683 578L5640 577L5579 575L5545 580L5487 608L5432 631L5357 660L5301 689L5238 722L5127 777L5021 829"/><path d="M5280 744L5310 783L5372 835L5487 815L5484 797L5538 788L5540 798L5561 793L5547 718L5525 721L5527 732L5475 741L5467 694L5519 685L5521 692L5543 689L5536 646L5478 664L5406 687L5280 744"/><path d="M5399 852L5432 881L5463 906L5487 939L5513 982L5591 962L5586 923L5561 929L5563 935L5515 945L5507 898L5556 888L5558 898L5577 893L5569 828L5544 831L5545 841L5490 849L5490 834L5399 852"/><path d="M4989 1123L4979 1117L4944 1116L4914 1124L4872 1144L4783 1199L4741 1228L4725 1254L4721 1293L4706 1339L4684 1377L4646 1435L4609 1472L4569 1501L4527 1524L4464 1548L4393 1583L4361 1642L4485 1570L4732 1447L4726 1421L4733 1399L4754 1362L4836 1282L4980 1147L4986 1134L4989 1123"/><path d="M5838 673L5783 763L6121 724L6126 718L6122 711L5838 673"/><path d="M5764 796L5766 883L5779 899L5798 906L6124 750L5764 796"/><path d="M6231 678L5969 131L5956 137L5977 214L5977 242L5976 304L6030 410L6138 565L6208 687L6222 687L6231 678"/><path d="M4382 659L4464 709L4505 696L4546 671L4596 658L4652 670L4698 671L4762 672L4803 686L4837 714L4864 732L4914 749L4963 752L5008 751L5046 742L5023 691L5049 679L5034 652L5084 628L5073 600L5110 584L5113 568L5131 574L5150 565L5136 536L5162 526L5166 512L5178 519L5211 504L5216 489L5229 494L5261 480L5266 478L5269 465L5282 468L5307 455L5320 478L5405 438L5408 424L5421 429L5473 405L5492 444L5503 444L5499 458L5524 509L5531 510L5565 490L5565 466L5535 411L5510 387L5473 385L5413 402L5388 394L5227 427L5139 455L5050 499L4992 528L4936 542L4866 544L4775 536L4708 524L4645 516L4592 512L4559 519L4526 536L4480 572L4382 659"/><path d="M4308 596L4367 648L4461 570L4508 533L4543 509L4575 499L4611 497L4646 499L4769 523L4848 530L4923 530L4978 512L5032 492L5128 446L5173 426L5216 415L5268 405L5350 388L5391 376L5368 314L4932 513L4831 509L4730 465L4626 347L4325 584L4308 596"/><path d="M5406 297L5434 359L5563 294L5798 169L5842 150L5857 145L5880 147L5900 160L5917 190L5956 269L5962 269L5961 225L5944 152L5927 103L5928 83L5943 71L5924 33L5796 103L5766 138L5723 167L5679 188L5666 164L5541 228L5560 267L5454 315L5438 280L5414 291L5406 297"/><path d="M4155 1533L4146 1544L4145 1558L4149 1567L4162 1580L4187 1597L4235 1611L4286 1625L4301 1622L4319 1615L4330 1605L4339 1586L4362 1538L4441 1534L4451 1532L4491 1516L4546 1488L4574 1469L4621 1426L4650 1387L4671 1353L4687 1316L4697 1258L4686 1305L4673 1343L4650 1383L4620 1423L4585 1455L4556 1479L4507 1503L4469 1513L4333 1519L4252 1520L4193 1524L4155 1533"/><path d="M5988 3412L6399 3219L7141 2872L7276 3158L7344 3228L7272 3263L7300 3321L7403 3539L7436 3610L7309 3603L7035 3537L6424 3559L6061 3573L5988 3412"/><path d="M3970 1355L3976 1369L4002 1432L4018 1425L4025 1442L4008 1449L4019 1477L4047 1560L4051 1575L4073 1562L4081 1552L4087 1530L4088 1517L4084 1507L4019 1416L3970 1355"/><path d="M4008 1360L4104 1486L4119 1500L4144 1505L4201 1493L4239 1488L4274 1496L4314 1502L4425 1500L4460 1496L4486 1489L4467 1483L4450 1483L4378 1494L4336 1493L4292 1488L4235 1479L4210 1472L4157 1444L4018 1353L4008 1360"/><path d="M4181 1303L4204 1318L4236 1333L4286 1355L4333 1370L4383 1374L4438 1373L4476 1366L4501 1351L4519 1329L4531 1308L4542 1279L4550 1247L4555 1218L4550 1216L4540 1223L4534 1240L4521 1272L4504 1299L4476 1326L4439 1345L4404 1350L4350 1346L4296 1331L4260 1313L4236 1297L4215 1294L4191 1297L4181 1303"/><path d="M4168 1309L4135 1302L4103 1301L4055 1283L3981 1246L3970 1240L3958 1239L3946 1250L3951 1264L3986 1287L4185 1404L4234 1433L4306 1451L4380 1452L4435 1449L4478 1435L4509 1420L4541 1398L4570 1365L4591 1337L4603 1306L4617 1260L4629 1233L4642 1218L4669 1204L4697 1194L4798 1119L4840 1095L4870 1088L4888 1086L4911 1052L4819 1062L4785 1072L4683 1119L4621 1154L4592 1180L4571 1202L4569 1207L4560 1271L4546 1309L4527 1343L4508 1363L4490 1376L4452 1388L4374 1389L4326 1384L4276 1369L4211 1337L4187 1321L4168 1309"/><path d="M5866 2893L5856 2874L6887 2388L6891 2399L5866 2893"/><path d="M6336 163L6316 136L6300 105L6291 72L6289 37L6292 5L6301 -23L6319 -52L6347 -88L6394 -140L6501 -163L6584 -179L6646 -187L6715 -190L6797 -185L6861 -179L6922 -171L7005 -156L7068 -141L7114 -128L7162 -113L7164 -106L7162 -103L7067 -111L7006 -115L6964 -116L6912 -113L6866 -106L6836 -102L6794 -93L6741 -78L6687 -60L6642 -41L6595 -19L6545 9L6500 36L6437 80L6336 163"/></g>
+<g fill="none" stroke="#EADFC8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M-2802 3844L-2807 3875L-2771 3890L-2730 3915L-2713 3984L-2683 4056L-2638 4115L-2655 4168L-2655 4188L-2655 4263L-2656 4292L-2629 4315L-2555 4352L-2518 4365L-2465 4384L-2431 4393L-2341 4399L-2287 4397L-2215 4393L-2132 4390L-2013 4392L-1923 4397L-1874 4422L-1816 4447L-1747 4458L-1713 4447L-1657 4446L-1595 4453L-1519 4463L-1356 4501L-1241 4543L-1172 4574L-1067 4609L-984 4632L-903 4647L-819 4696L-748 4744L-711 4755L-643 4764L-582 4762L-557 4762L-416 4766L-314 4766L-206 4771L-82 4769L-4 4762L97 4744L201 4718L272 4684L337 4652L357 4622L546 4378L580 4335L683 4202L728 4144L754 4106L759 4099L769 4081L800 4040L889 3919L947 3821L966 3743L1106 3610L1135 3575L1195 3502L1301 3440L1362 3457L1432 3428L1564 3393L1674 3482L1746 3571L2040 3701L2120 3738L2183 3777L2275 3835L2340 3886L2420 3950L2474 3989L2532 4046L2613 4108L2499 4120L2409 4148L2368 4179L2308 4193L2202 4192L2186 4191L2103 4188L2006 4211L1868 4237"/><path d="M966 3743L746 3795L512 3794L385 3792L371 3792L257 3816L210 3984L77 4176L50 4198L-9 4241L-122 4328L-248 4378L-339 4390L-441 4390L-599 4455L-825 4477L-897 4484L-1143 4455L-1292 4393L-1325 4388L-1371 4380L-1416 4381L-1496 4338L-1596 4251L-1677 4251L-2039 4170L-2176 4134L-2322 4147L-2568 4128L-2638 4115L-2756 4139L-2777 4147L-2794 4162L-2835 4179L-2971 4208L-3119 4180L-3225 4166L-3299 4170L-3373 4183L-3413 4165L-3479 4150L-3559 4157L-3575 4154L-3604 4144"/><path d="M5980 3543L5977 3511L5966 3479L5957 3462L5938 3462L5925 3472L5922 3503L5918 3527L5909 3542L5893 3551L5874 3545L5864 3535L5858 3518L5847 3496L5828 3488L5805 3495L5787 3518L5766 3527L5749 3516L5732 3491L5708 3484L5690 3490L5679 3513L5678 3546L5669 3561L5642 3569L5623 3560L5612 3541L5608 3512L5590 3493L5568 3492L5552 3502L5539 3532L5513 3555L5476 3565L5449 3564L5338 3532L5295 3551L5240 3569L5183 3566L5102 3520L5086 3496L5071 3462L5067 3413L5049 3372L5027 3308L4977 3334L4962 3342"/><path d="M5330 2021L5520 2404L5503 2438"/><path d="M1676 3264L1719 3145L1768 3080L1887 2980L1963 2885L2168 2674L2322 2498L2332 2492L2456 2417L2546 2389L2800 2348L3148 2392L3242 2394L3261 2395L3311 2396L3450 2366L3644 2303L3821 2264L3895 2250L3941 2242L4075 2231"/><path d="M5508 1065L5267 1092L5036 1107L4886 1107L4873 1107L4716 1210"/><path d="M5147 1238L5267 1092"/><path d="M4886 1107L4928 1042L5070 884L5107 844"/><path d="M3732 998L3813 975"/><path d="M5256 735L5264 743L5364 847L5457 924L5527 1045"/><path d="M5016 831L5030 849L5056 850L5068 865L5070 884L5197 1014"/><path d="M4294 607L4337 683L4360 832"/><path d="M5755 777L5833 656L5874 617L5977 526L5999 455L5983 393L5970 364L5954 332"/><path d="M5338 873L5364 847L5493 821"/><path d="M3732 998L3803 1038"/><path d="M5965 88L5955 94L5942 101L5961 183L5968 223L5969 240L5969 266L5962 296L5954 332L5738 436L5689 459L5594 504L5196 694L4990 778L4973 786L4799 800L4627 784L4511 790L4481 797L4388 818L4360 832L4279 869L4206 930L4127 1044L4080 1114L4050 1145L3994 1178L3932 1212L3903 1229"/><path d="M5672 791L5745 778L5755 777L6175 723"/><path d="M6172 696L6175 723L6176 735L5757 937L5616 1005L5527 1045L5508 1065L5147 1238L4742 1430L4739 1415L4750 1386L4801 1326L5036 1107L5164 1031L5197 1014L5215 995"/><path d="M6202 704L6172 696"/><path d="M4690 1212L4681 1276L4663 1333L4633 1389L4585 1440L4529 1479L4468 1500L4435 1507L4329 1506L4218 1507L4102 1526"/><path d="M4354 1676L4340 1666L4310 1654L4267 1636L4187 1613L4137 1589L4118 1567L4102 1526L4092 1501L3987 1357L3966 1300"/><path d="M4310 1654L4343 1619L4376 1567L4387 1552L4456 1543L4519 1518L4582 1486L4627 1449L4660 1408L4694 1345L4711 1281L4716 1210"/><path d="M3803 1038L3809 1061L3776 1127L3903 1229L3913 1236L3966 1300L3987 1317L4051 1363L4191 1449L4225 1461L4254 1465L4330 1478L4396 1482L4468 1471L4525 1447L4566 1418L4612 1366L4635 1327L4647 1278L4653 1224"/><path d="M5712 587L5715 604L5713 621L5745 778L5757 937"/><path d="M4120 1290L4121 1251L4104 1124"/><path d="M3987 1317L4051 1340L4124 1384L4231 1442L4310 1457L4404 1459L4454 1455L4509 1431L4556 1394L4588 1359L4611 1309L4631 1252L4653 1224L4690 1212L4716 1210"/><path d="M3932 1212L4104 1291L4120 1290L4156 1291L4243 1262L4280 1235"/><path d="M5107 844L5146 814L5173 793L5264 743L5370 696L5471 657L5552 636L5606 627L5660 617L5713 621L5748 625"/><path d="M4569 1164L4599 1155L4670 1109L4798 1051L4928 1042L5164 1031"/><path d="M5004 2713L5015 2723L5029 2730L5046 2732L5062 2728L5076 2718L5087 2705L5091 2689L5091 2672L5084 2657L5073 2645L5058 2637L5042 2635L5027 2637L5014 2645L5003 2655L4997 2669L4995 2684L4998 2699L5004 2713"/><path d="M5126 3422L5127 3452L5140 3481L5163 3502L5192 3513L5224 3512L5252 3500L5274 3478L5286 3449L5285 3417L5273 3389L5251 3367L5222 3355L5230 3301"/><path d="M5032 2898L5083 2945L5107 2968L5118 2991L5122 3021L5095 3050L5093 3069L5122 3096L5142 3119L5149 3155L5170 3168L5184 3184L5188 3189L5191 3200L5195 3219L5188 3267L5230 3301"/><path d="M5568 3492L5523 3485"/><path d="M5027 3308L5017 3265L5005 3226L4974 3197L4943 3177L4894 3146L4869 3111L4860 3094L4849 3052L4853 3000L4866 2964L4891 2936L4935 2893L4952 2865L4958 2845L4960 2822L4950 2801L4918 2730L4901 2684L4900 2641L4916 2608L4939 2584L4984 2557L5039 2531L5047 2521L5042 2460L5035 2396L5041 2349L5052 2324L5086 2296L5119 2268L5137 2234L5149 2174L5170 2142L5192 2132L5237 2127L5281 2122L5330 2021"/><path d="M5332 3457L5309 3498L5288 3528L5295 3551"/><path d="M5230 3301L5235 3284L5290 3313L5318 3338L5332 3362L5348 3396L5351 3419L5347 3459"/><path d="M2613 4108L2662 4091L2717 4071L2787 4047L2833 3982L2922 3968L2984 3939L3017 3913L3116 3835L3202 3783L3211 3748L3237 3717L3213 3703L3168 3678L3085 3675L3012 3676L2983 3610L2980 3544L2977 3455L3002 3368L3054 3327L3108 3306L3169 3264L3207 3217L3235 3163L3243 3105L3249 3000L3224 2889L3204 2781L3177 2526L3171 2462L3148 2392L3097 2301L3045 2200L2988 2045L2957 1943L2941 1884L2956 1834"/><path d="M3593 1015L3538 1043L3561 1100L3532 1154L3538 1257L3558 1358L3571 1389L3530 1441L3443 1552L3392 1629L3377 1641L3330 1685L3209 1742L3085 1781L3010 1811L2984 1822L2956 1834L2916 1852L2813 1911L2762 1952L2692 2042L2650 2103L2568 2176L2502 2240L2456 2295L2406 2370L2332 2492"/><path d="M2983 3610L2951 3668L2905 3694L2836 3726L2784 3750"/><path d="M1639 3320L1707 3313L1744 3313L1823 3309L1903 3316L1978 3314L2043 3314L2103 3310L2152 3318L2201 3330L2240 3351L2270 3382L2292 3403L2324 3426L2345 3453L2357 3471L2380 3481L2417 3481L2443 3473L2480 3453L2511 3434L2535 3424L2552 3423L2581 3432L2606 3419L2624 3415L2650 3417L2685 3409L2753 3389L2812 3379L2873 3374L2946 3370L3002 3368"/><path d="M3530 1441L3482 1467L3416 1502L3362 1532L3327 1551L3282 1583L3213 1631L3161 1672L3114 1708L3071 1749L3010 1811"/><path d="M3202 3783L3249 3806L3290 3865L3346 3884L3385 3909L3407 3946L3418 3964L3427 4012L3395 4056L3269 4061L3135 4088L3010 4081L2950 4098L2853 4114L2754 4112L2659 4112"/><path d="M2662 4091L2659 4112L2628 4164L2566 4237L2508 4281L2403 4311L2254 4341L2172 4359L2103 4365L2030 4360L2005 4352L1975 4342L1969 4333L1939 4289L1901 4261L1868 4237L1809 4137L1763 4051L1700 3941L1660 3900L1595 3830L1531 3729L1480 3636L1443 3588L1405 3539L1340 3491L1301 3440"/><path d="M385 3792L391 3843L346 3925L313 3987L280 4059L192 4103L141 4141L77 4176"/><path d="M3395 4056L3491 4067L3574 4072L3638 4078L3725 4097L3807 4124L3834 4131L3924 4167L4008 4186L4094 4198L4285 4214L4429 4208L4650 4199L4754 4191"/><path d="M4082 2988L4089 3014L4110 3085L4134 3145L4157 3200L4188 3256L4202 3294L4220 3325L4234 3364L4242 3435L4258 3539L4264 3589L4264 3665L4268 3694L4271 3723L4268 3742L4264 3755L4242 3785L4193 3823L4108 3892L4050 3930L4027 3955L3989 3991L3963 4010L3944 4032L3927 4068L3913 4102L3894 4130L3834 4131L3797 4153L3761 4184L3713 4206L3637 4221L3546 4229L3480 4232L3427 4235L3356 4224L3236 4239L3168 4224L3104 4227L2985 4240L2906 4246L2838 4250L2754 4256L2677 4261L2632 4262L2604 4266L2573 4275L2546 4277L2508 4281"/><path d="M6400 -191L6359 -155L6319 -113L6293 -72L6268 -23L6256 69L6271 139L6304 199"/><path d="M5029 2730L5035 2794L5037 2845L5035 2886L5032 2898L5024 2929L5011 2950L5013 2973L5015 2990L4991 3011L4982 3027L4987 3062L4991 3080"/><path d="M5149 2471L5165 2477L5181 2478L5197 2474L5210 2465L5220 2453L5225 2438L5226 2422L5222 2407L5213 2393L5201 2383L5186 2378L5168 2377L5151 2383L5137 2393L5128 2409L5125 2426L5127 2444L5136 2459L5149 2471"/><path d="M5475 3515L5488 3516L5500 3513L5511 3507L5518 3496L5523 3485L5523 3473L5519 3461L5511 3452L5502 3445L5490 3442L5477 3442L5466 3447L5457 3454L5451 3465L5448 3477L5450 3489L5455 3500L5464 3509L5475 3515"/><path d="M5448 3477L5347 3459L5332 3457L5286 3449"/><path d="M5058 2637L5080 2604L5113 2585L5126 2569L5147 2541L5165 2477"/><path d="M5435 1036L5508 1065"/><path d="M3211 3748L3452 3726L3785 3713L3831 3711L4262 3694L4268 3694L4400 3693L4461 3693"/><path d="M3213 3703L3376 3555L3485 3459L3520 3435L3596 3410L3664 3403L3701 3403"/><path d="M3012 3676L3018 3742L3017 3751L3015 3773L3005 3823L3006 3897L3017 3913"/><path d="M464 4672L554 4568L566 4555L626 4486L711 4409L838 4326L843 4322L914 4283L1009 4230L1065 4178L1130 4118L1224 3978L1293 3906L1342 3885L1410 3911L1494 3948L1574 3946L1660 3900"/><path d="M1224 3978L1266 3863L1268 3797L1266 3733L1304 3668L1356 3631L1420 3612L1443 3588"/><path d="M4569 1164L4477 1221L4371 1245L4309 1247L4280 1235L4256 1225L4205 1178L4152 1127L4104 1124L4080 1114L3999 1076L3914 1041L3886 1026L3865 1017L3803 1038"/><path d="M6234 717L6202 704"/><path d="M5689 459L5705 537"/><path d="M5004 805L5016 831"/><path d="M5977 526L6170 672"/><path d="M4990 778L5004 805"/><path d="M4403 1105L4399 1137"/><path d="M4489 847L4492 865"/><path d="M5705 537L5712 587"/><path d="M6172 696L5833 656L5748 625"/><path d="M4627 784L4479 733L4363 662L4294 607"/><path d="M3865 1017L3943 1000L4052 969L4160 918L4248 876L4279 869"/><path d="M5757 937L5766 956"/><path d="M5153 2737L5222 2768"/><path d="M5305 2488L5377 2523"/><path d="M5389 1894L5364 1840L5351 1811"/><path d="M4105 1775L4025 1817L3934 1860L3824 1902L3767 1919L3687 1929L3588 1933L3501 1948L3435 1967L3381 2011L3339 2070L3316 2138L3307 2207L3306 2285L3309 2327L3300 2354L3261 2395"/><path d="M3895 2250L3883 2177L3882 2130L3873 2064L3853 2010L3831 1919L3824 1902L3806 1865L3790 1790L3759 1719L3740 1666L3723 1568L3716 1496L3715 1487L3702 1372L3699 1263"/><path d="M3571 1389L3618 1418L3675 1447L3716 1496"/><path d="M3571 1389L3644 1323L3699 1263L3737 1208"/><path d="M3327 1551L3345 1520L3385 1489L3417 1445L3438 1410L3538 1257L3614 1229L3653 1214L3704 1192L3737 1208"/><path d="M3737 1208L3790 1229L3852 1274L3902 1328L3929 1370L3988 1440L4048 1626L4086 1731L4106 1743"/><path d="M3339 2070L3351 2020L3363 1921L3392 1851L3403 1828L3385 1764L3376 1739L3377 1641"/><path d="M3177 2526L3194 2474L3209 2431L3242 2394"/><path d="M1195 3502L1085 3533L998 3594L898 3641L786 3670L657 3731L566 3767L512 3794L483 3836L462 3920L403 3984L325 4054L280 4059"/><path d="M1676 3264L1646 3310L1639 3320L1613 3355L1564 3393"/><path d="M1640 3233L1551 3298L1481 3324L1430 3324"/><path d="M3407 3946L3417 3902L3437 3875L3449 3867L3519 3860L3611 3852L3672 3840L3710 3831L3730 3806L3754 3754L3785 3713"/><path d="M3831 3711L3844 3694L3835 3666L3806 3636L3778 3593L3772 3532L3779 3474L3803 3399L3823 3360"/><path d="M914 4283L880 4224L876 4217L862 4190L847 4144L800 4040"/><path d="M257 3816L208 3789L161 3763"/><path d="M208 3789L175 3833L135 3904L92 3949L26 4015L-82 4113L-169 4185L-188 4203L-251 4226L-377 4249L-444 4263L-488 4273L-559 4283L-692 4295L-805 4288L-948 4271L-984 4267L-1033 4260L-1139 4249L-1208 4239L-1302 4220L-1369 4210L-1485 4184L-1624 4171L-1662 4159L-1706 4141L-1790 4125L-1850 4112L-2002 4081L-2153 4037L-2240 4024L-2325 4001L-2377 3989L-2572 3952L-2705 3914L-2730 3915"/><path d="M4092 2145L4164 2121L4214 2089L4252 2036L4289 2004L4319 1988"/><path d="M4192 2232L4255 2207L4305 2158L4343 2116L4341 2094L4380 2072"/><path d="M4702 2350L4686 2327L4679 2298L4665 2272L4646 2246L4631 2227L4614 2186L4598 2156"/><path d="M3644 1069L3633 1130L3614 1229"/><path d="M3669 1082L3679 1132L3689 1177L3704 1192"/><path d="M3561 1100L3633 1130L3679 1132"/><path d="M3538 1043L3546 993L3552 980L3573 939L3599 913L3645 893L3680 893L3709 901"/><path d="M3592 991L3552 980L3522 971L3510 959L3475 944"/><path d="M5594 504L5557 423L5520 375L5498 365L5449 379L5430 382L5420 372L5401 353L5386 305"/><path d="M5498 365L5531 349L5584 321L5649 280L5652 279L5729 239L5818 188L5855 167L5871 164L5887 188L5913 237L5940 290L5954 332"/><path d="M5652 279L5738 436"/><path d="M1427 4348L1446 4265L1459 4139L1508 4020L1574 3946"/><path d="M5305 2488L5308 2420L5292 2366L5283 2353L5254 2332L5226 2341L5186 2378"/><path d="M5153 2737L5134 2725L5137 2675L5129 2648L5120 2623L5126 2569"/><path d="M5205 1335L5251 1432L5301 1408L5359 1527L5333 1539L5409 1704"/><path d="M5251 1432L5152 1479"/><path d="M5333 1539L5208 1596"/><path d="M4990 3563L4966 3604L4944 3627L4940 3646L4947 3673L4952 3698L4972 3739L4981 3806L4986 3848L5015 3980L5021 4035L5020 4123L5004 4159"/><path d="M5819 3835L5890 3849L5987 3891L6059 3891L6120 3895L6186 3909L6223 3911L6323 3934L6396 3935L6494 3934L6514 3919"/><path d="M6275 3734L6220 3730L6176 3714L6134 3739L6101 3754L6063 3758L5996 3768L5927 3791L5865 3807L5819 3835L5738 3844L5655 3876L5563 3907L5420 3967L5300 3987L5207 4014L5104 4091L5053 4124L5004 4159"/><path d="M7666 3970L7580 3957L7504 3960L7423 3963L7360 3967L7295 3965L7237 3955L7192 3908L7152 3846L7129 3827L7096 3823L7045 3819L6989 3825L6968 3827L6938 3829L6910 3824L6827 3799L6738 3781L6700 3773L6664 3772L6639 3773L6519 3758L6452 3746L6381 3744L6308 3738L6275 3734L6232 3703L6224 3673L6221 3607"/><path d="M4489 847L4481 797"/><path d="M4329 1006L4335 985L4344 959L4362 929L4394 898L4411 886L4432 878L4457 870L4476 867L4492 865L4505 863L4518 861L4538 866L4560 881L4574 894L4584 913L4588 926L4591 945L4589 961L4583 983L4572 1009L4558 1032L4546 1049L4528 1066L4500 1084L4472 1097L4453 1103L4427 1107L4403 1105L4387 1103L4368 1094L4356 1084L4343 1066L4334 1048L4328 1027L4329 1006"/><path d="M4309 1247L4311 1203L4315 1186L4320 1175L4336 1158L4348 1146L4367 1141L4382 1136L4399 1137L4418 1142L4435 1149L4452 1162L4468 1187L4477 1221L4371 1245L4309 1247"/></g>
+<g fill="#D3E4EA"><path d="M4311 1203L4285 1195L4259 1177L4246 1159L4237 1136L4233 1114L4234 1085L4239 1059L4246 1034L4256 1009L4263 1001L4292 964L4325 934L4349 915L4354 912L4399 882L4439 864L4471 850L4489 847L4498 846L4533 839L4566 836L4591 840L4609 845L4643 856L4679 866L4719 874L4752 876L4800 874L4889 848L4999 807L5004 805L5083 771L5170 728L5340 640L5429 599L5491 575L5535 560L5578 550L5635 550L5672 546L5698 541L5705 537L5736 519L5758 497L5768 486L5777 466L5794 441L5822 417L5857 392L5891 376L5922 373L5941 378L5953 393L5956 413L5948 446L5926 487L5899 524L5875 548L5841 569L5807 585L5779 591L5741 591L5712 587L5706 585L5683 578L5640 577L5579 575L5545 580L5487 608L5432 631L5357 660L5301 689L5238 722L5127 777L5021 829L5016 831L5011 833L4903 879L4812 919L4768 956L4701 1031L4666 1060L4596 1105L4572 1122L4546 1150L4520 1167L4491 1181L4468 1187L4452 1162L4435 1149L4418 1142L4399 1137L4382 1136L4367 1141L4348 1146L4336 1158L4320 1175L4315 1186L4311 1203M4387 1103L4403 1105L4427 1107L4453 1103L4472 1097L4500 1084L4528 1066L4546 1049L4558 1032L4572 1009L4583 983L4589 961L4591 945L4588 926L4584 913L4574 894L4560 881L4538 866L4518 861L4505 863L4492 865L4476 867L4457 870L4432 878L4411 886L4394 898L4362 929L4344 959L4335 985L4329 1006L4328 1027L4334 1048L4343 1066L4356 1084L4368 1094L4387 1103"/><path d="M5171 3385L5187 3377L5197 3366L5201 3349L5185 3342L5172 3337L5164 3326L5164 3304L5165 3289L5140 3279L5111 3272L5083 3264L5080 3260L5078 3250L5086 3238L5111 3199L5115 3178L5109 3156L5087 3111L5071 3092L5055 3092L5042 3095L5032 3100L5027 3107L5013 3104L4999 3103L4983 3104L4974 3102L4961 3092L4957 3077L4956 3044L4957 3018L4962 3005L4977 2997L4987 2992L4988 2984L4989 2980L4992 2975L4993 2972L4993 2970L4993 2967L4993 2962L4992 2958L4991 2954L4990 2951L4989 2949L4988 2946L4988 2943L4989 2941L4994 2935L4997 2928L4999 2926L5005 2921L5005 2912L5004 2905L5008 2902L5006 2896L5009 2885L5017 2861L5025 2847L5028 2834L5026 2819L5024 2808L5020 2789L5014 2778L5001 2755L4991 2733L4980 2720L4969 2706L4961 2687L4955 2674L4954 2667L4956 2663L4962 2654L4969 2647L4986 2630L5001 2618L5018 2609L5046 2601L5069 2594L5083 2589L5093 2575L5109 2558L5120 2543L5130 2521L5133 2496L5134 2470L5124 2443L5120 2421L5109 2382L5111 2372L5117 2365L5134 2356L5160 2343L5213 2320L5222 2316L5228 2310L5254 2290L5279 2293L5299 2304L5309 2300L5315 2294L5313 2283L5303 2268L5296 2253L5303 2229L5312 2212L5308 2202L5286 2174L5273 2157L5265 2152L5251 2155L5238 2159L5219 2174L5203 2191L5188 2213L5174 2224L5172 2234L5176 2259L5191 2283L5210 2294L5223 2305L5217 2310L5178 2318L5149 2337L5121 2351L5110 2358L5102 2368L5100 2383L5111 2426L5117 2449L5123 2478L5121 2501L5115 2529L5110 2542L5099 2560L5087 2575L5075 2583L5053 2589L5027 2594L5011 2597L5000 2606L4981 2625L4971 2635L4957 2647L4952 2652L4947 2659L4947 2669L4954 2691L4962 2713L4969 2727L4981 2746L5000 2771L5010 2783L5016 2795L5019 2806L5021 2815L5020 2827L5014 2842L5002 2864L4998 2876L4996 2896L4995 2902L4993 2908L4988 2916L4985 2917L4982 2919L4979 2923L4978 2929L4978 2935L4981 2940L4986 2943L4987 2944L4987 2947L4988 2949L4989 2952L4990 2954L4991 2958L4992 2963L4992 2968L4991 2970L4991 2972L4989 2975L4986 2978L4982 2981L4973 2985L4960 2988L4947 2995L4941 3005L4941 3020L4940 3046L4944 3082L4953 3097L4964 3107L4979 3115L4995 3114L5008 3113L5029 3116L5043 3126L5060 3140L5068 3162L5077 3182L5082 3205L5075 3222L5065 3243L5064 3260L5080 3274L5113 3284L5137 3289L5141 3296L5138 3306L5125 3314L5121 3333L5123 3353L5134 3372L5149 3380L5171 3385"/><path d="M4631 1771L4657 1779L4669 1807L4662 1812L4658 1821L4659 1832L4573 1871L4551 1826L4563 1821L4586 1794L4631 1771"/><path d="M5866 1960L5818 1983L5857 2066L5905 2043L5866 1960"/><path d="M5929 2509L5981 2614L6031 2589L5979 2485L5929 2509"/><path d="M6218 1792L6170 1814L6209 1897L6257 1875L6218 1792"/><path d="M563 2599L576 2599L590 2594L605 2592L652 2597L651 2604L650 2618L642 2623L631 2624L616 2633L612 2639L605 2641L595 2633L585 2628L578 2630L569 2638L559 2638L550 2631L549 2621L549 2611L556 2603L563 2599"/><path d="M4318 74L4343 106L4298 139L4303 145L4296 150L4266 114L4318 74"/><path d="M5531 1342L5547 1376L5639 1337L5625 1301L5531 1342"/></g>
+<g font-family="Manrope,Arial,sans-serif" font-weight="800" letter-spacing="16" fill="#7A8F6A" font-size="96"><text x="1900" y="3420">PINAR DE LA PIOVERA</text><text x="4250" y="1640">PARQUE JUAN PABLO II</text></g>
+<path d="M394 3792 L512 3794 L566 3767 L657 3731 L786 3670 L898 3641 L998 3594 L1085 3533 L1195 3502 L1301 3440 L1362 3457 L1432 3428 L1564 3393 L1613 3355 L1639 3320 L1646 3310 L1676 3264 L1719 3145 L1768 3080 L1887 2980 L1963 2885 L2168 2674 L2322 2498 L2332 2492 L2406 2370 L2456 2295 L2502 2240 L2568 2176 L2650 2103 L2692 2042 L2762 1952 L2813 1911 L2916 1852 L2956 1834 L2984 1822 L3010 1811 L3071 1749 L3114 1708 L3161 1672 L3213 1631 L3282 1583 L3327 1551 L3345 1520 L3385 1489 L3417 1445 L3438 1410 L3538 1257 L3614 1229 L3633 1130 L3644 1069 L3669 1082 L3681 1057 L3685 1045 L3711 1023 L3732 998 L3803 1038 L3814 1056 L3853 1105 L3901 1135 L3994 1178 L4073 1215 L4121 1251 L4156 1291 L4195 1322 L4272 1355 L4338 1377 L4409 1381 L4458 1379 L4492 1366 L4516 1350 L4543 1302 L4562 1224 L4569 1164 L4584 1141 L4691 1070 L4745 1028 L4821 991 L4912 954 L4991 896 L5056 850 L5162 786 L5256 735 L5357 688 L5462 646 L5559 619 L5665 604 L5710 604 L5715 604 L5795 604 L5874 617 L5930 626 L6015 642 L6094 659 L6139 670 L6170 672 L6182 650 L6161 611 L6025 416 L5979 337 L5962 296 L5956 280 L5934 240 L5913 199 L5899 168 L5878 152 L5858 150 L5813 168 L5455 357 L5420 372 L5397 382 L5306 405 L5217 422 L5139 447 L5024 504 L4957 528 L4923 536 L4868 538 L4803 533 L4704 517 L4610 504 L4553 514 L4494 550 L4399 631 L4363 662 L4337 683 L4129 862 L4080 899 L4005 922 L3925 937 L3875 946 L3820 965 L3813 975 L3787 982" fill="none" stroke="#fff" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M394 3792 L512 3794 L566 3767 L657 3731 L786 3670 L898 3641 L998 3594 L1085 3533 L1195 3502 L1301 3440 L1362 3457 L1432 3428 L1564 3393 L1613 3355 L1639 3320 L1646 3310 L1676 3264 L1719 3145 L1768 3080 L1887 2980 L1963 2885 L2168 2674 L2322 2498 L2332 2492 L2406 2370 L2456 2295 L2502 2240 L2568 2176 L2650 2103 L2692 2042 L2762 1952 L2813 1911 L2916 1852 L2956 1834 L2984 1822 L3010 1811 L3071 1749 L3114 1708 L3161 1672 L3213 1631 L3282 1583 L3327 1551 L3345 1520 L3385 1489 L3417 1445 L3438 1410 L3538 1257 L3614 1229 L3633 1130 L3644 1069 L3669 1082 L3681 1057 L3685 1045 L3711 1023 L3732 998 L3803 1038 L3814 1056 L3853 1105 L3901 1135 L3994 1178 L4073 1215 L4121 1251 L4156 1291 L4195 1322 L4272 1355 L4338 1377 L4409 1381 L4458 1379 L4492 1366 L4516 1350 L4543 1302 L4562 1224 L4569 1164 L4584 1141 L4691 1070 L4745 1028 L4821 991 L4912 954 L4991 896 L5056 850 L5162 786 L5256 735 L5357 688 L5462 646 L5559 619 L5665 604 L5710 604 L5715 604 L5795 604 L5874 617 L5930 626 L6015 642 L6094 659 L6139 670 L6170 672 L6182 650 L6161 611 L6025 416 L5979 337 L5962 296 L5956 280 L5934 240 L5913 199 L5899 168 L5878 152 L5858 150 L5813 168 L5455 357 L5420 372 L5397 382 L5306 405 L5217 422 L5139 447 L5024 504 L4957 528 L4923 536 L4868 538 L4803 533 L4704 517 L4610 504 L4553 514 L4494 550 L4399 631 L4363 662 L4337 683 L4129 862 L4080 899 L4005 922 L3925 937 L3875 946 L3820 965 L3813 975 L3787 982" fill="none" stroke="#EDD27A" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1332 3449) rotate(16)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(2277 2550) rotate(-49)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3145 1684) rotate(-37)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4565 1202) rotate(-84)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5515 631) rotate(-16)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5900 170) rotate(-114)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4856 537) rotate(-176)"><path d="M-46 -50 L40 0 L-46 50" fill="none" stroke="#2E4A37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="2048" cy="2156" r="120" fill="#2E4A37" stroke="#fff" stroke-width="18"/><text x="2048" y="2204" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="150" fill="#FAEAAE" style="font-variant-numeric:lining-nums">1</text><circle cx="5300" cy="1190" r="120" fill="#2E4A37" stroke="#fff" stroke-width="18"/><text x="5300" y="1238" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="150" fill="#FAEAAE" style="font-variant-numeric:lining-nums">2</text>
+<g transform="translate(394 3792)"><circle r="110" fill="#2E4A37" stroke="#fff" stroke-width="20"/><circle r="36" fill="#FAEAAE"/></g>
+<g transform="translate(3787 982)"><circle r="115" fill="#E2231A" stroke="#fff" stroke-width="20"/><path d="M-30 -52 V56 M-30 -52 H44 L26 -24 L44 4 H-30" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></g>
+<g font-family="Manrope,Arial,sans-serif" font-weight="800" letter-spacing="6"><rect x="554" y="3697" width="560" height="190" rx="95" fill="#fff" stroke="#E8E1CF" stroke-width="6"/><text x="834" y="3825" text-anchor="middle" font-size="110" fill="#2E4A37">SALIDA</text><rect x="2887" y="652" width="480" height="190" rx="95" fill="#fff" stroke="#E8E1CF" stroke-width="6"/><text x="3127" y="780" text-anchor="middle" font-size="110" fill="#B3261E">META</text></g>
+</svg>
+        <figcaption><span><i class="lg-ruta"></i>Recorrido y sentido de la carrera</span><button type="button" class="rc-ampliar" id="rcAmpliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ampliar plano</button></figcaption>
+      </figure>
+      <ol class="rc-3">
+        <li><span class="rc-mk mk-salida" aria-hidden="true"><i></i></span><div><b>Salida</b><p>Dentro del Pinar, entrando por su entrada desde la Avenida de Carondelet (frente al n.º 37).</p></div></li>
+        <li><span class="rc-mk mk-num" aria-hidden="true">1·2</span><div><b>Recorrido · 2 km aprox.</b><p><span class="rc-n">1</span>Se recorre el camino de tierra del Pinar que discurre paralelo a la Avenida del Papa Negro hasta el Parque Juan Pablo II.</p><p><span class="rc-n">2</span>Se da una vuelta al Parque Juan Pablo II por su carril rojo deportivo, en sentido contrario a las agujas del reloj.</p></div></li>
+        <li><span class="rc-mk mk-meta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16M8 4h10l-2.5 3.5L18 11H8" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b>Meta</b><p>Nada más salir del parque por su puerta, en la confluencia de la Avenida de los Madroños con la Avenida del Papa Negro.</p></div></li>
       </ol>
       <div class="rc-despues">
         <span class="rc-sep">Después de la carrera</span>
-        <div class="rc-marcha"><span class="rc-pt marcha"></span><div><b>Marcha hasta la Parroquia · 1 km aprox.</b><p>No forma parte de la carrera: caminamos todos juntos, a paso tranquilo, hasta la Parroquia (Avenida de los Madroños, n.º 40), donde continúan la Santa Misa y la chocolatada. <a href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia+San+Pablo+de+la+Cruz+Avenida+de+los+Madro%C3%B1os+40+Madrid" target="_blank" rel="noopener">Ver en el mapa</a></p></div></div>
+        <div class="rc-marcha"><span class="rc-pt marcha"></span><div><b>Caminamos juntos hasta la Parroquia · 1 km aprox.</b><p>No forma parte de la carrera. Vamos a paso tranquilo hasta la Avenida de los Madroños, n.º 40, donde continúan la Santa Misa y la chocolatada.</p></div></div>
       </div>
     </div>
-    <div class="alegria rv">
-      <div class="al-velas"><svg class="velas" viewBox="0 0 160 70" aria-hidden="true">
-          <path d="M6 64 C 40 56, 120 56, 154 64" stroke="#7A8F6A" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <g><rect x="22" y="26" width="14" height="34" rx="3" fill="#8C7BA6"/><path class="llama" d="M29 10 C 34 17, 33 22, 29 23 C 25 22, 24 17, 29 10Z" fill="#E8B84A"/></g>
-          <g><rect x="56" y="22" width="14" height="38" rx="3" fill="#8C7BA6"/><path class="llama l2" d="M63 6 C 68 13, 67 18, 63 19 C 59 18, 58 13, 63 6Z" fill="#E8B84A"/></g>
-          <g><rect x="90" y="22" width="14" height="38" rx="3" fill="#D98FA6"/><path class="llama l3" d="M97 6 C 102 13, 101 18, 97 19 C 93 18, 92 13, 97 6Z" fill="#E8B84A"/></g>
-          <g><rect x="124" y="26" width="14" height="34" rx="3" fill="#8C7BA6" opacity=".55"/></g>
-        </svg></div>
-      <div class="al-txt">
-        <span class="al-label">Tercer domingo de Adviento</span>
-        <h3>Domingo de la <em>Alegría</em></h3>
-        <p class="al-cita">«Estad siempre alegres en el Señor» <span>Flp 4,4</span></p>
-        <p>En mitad del Adviento la Iglesia enciende la vela rosa: la Navidad ya está cerca. Ese domingo lo celebramos así, corriendo juntos.</p>
-      </div>
+
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="precios-sec" id="precios">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag">Dorsales</span><h2 class="rv">Elige tu <em class="i">dorsal</em></h2></div>
+      <p class="rv">Un dorsal por cada persona que participe. El precio depende de la edad que tenga el día de la carrera.</p>
     </div>
+    <div class="tarifas">
+      <div class="tarifa rv"><h3>Peques</h3><span class="t-edad">0 a 3 años</span><b class="t-precio t-gratis">Gratis</b><p>Apúntalos igualmente para saber cuántos seremos.</p></div>
+      <div class="tarifa rv delay-1"><h3>Niños</h3><span class="t-edad">4 a 14 años</span><b class="t-precio">5<span>€</span></b></div>
+      <div class="tarifa rv delay-2"><h3>Jóvenes</h3><span class="t-edad">15 a 25 años</span><b class="t-precio">10<span>€</span></b></div>
+      <div class="tarifa rv delay-3"><h3>Adultos</h3><span class="t-edad">26 años o más</span><b class="t-precio">15<span>€</span></b></div>
+    </div>
+    <div class="t-cta rv"><a class="btn" href="#inscripcion">Reservar dorsales <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
@@ -828,25 +1249,9 @@ details[open]{background:#FCFCFA}
       <div><span class="tag">Muy fácil</span><h2 class="rv">Cómo <em class="i">participar</em></h2></div>
     </div>
     <div class="pasos">
-      <div class="paso rv"><span class="n">1</span><h3>Apúntate</h3><p>Rellena el formulario con tus datos y elige cuántos dorsales necesitas.</p></div>
-      <div class="paso rv delay-1"><span class="n">2</span><h3>Compra tus dorsales</h3><p>Por Bizum, transferencia o en la propia parroquia: adultos 15 €, niños (de 3 a 14 años) 5 € y menores de 3 años gratis. Todo se entrega íntegro a Cáritas parroquial.</p></div>
-      <div class="paso rv delay-2"><span class="n">3</span><h3>Recoge tu dorsal</h3><p>En la parroquia, en su horario de apertura:</p><ul class="horario"><li><span>Lunes a viernes</span>8:30–13:00 · 17:30–21:00</li><li><span>Sábados</span>11:00–13:00 · 18:00–21:00</li><li><span>Domingos</span>10:00–14:00 · 18:00–21:00</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- DORSAL 0 -->
-<section class="d0-sec" id="dorsal-0">
-  <div class="wrap">
-    <div class="d0 rv">
-      <div class="d0-bib" aria-hidden="true"><span class="d0-pin"></span><span class="d0-pin r"></span><small>Dorsal solidario</small><b>0</b><em>Cáritas parroquial</em></div>
-      <div class="d0-txt">
-        <span class="tag"><i></i>¿No puedes venir?</span>
-        <h2>Dorsal <em>0</em></h2>
-        <p class="d0-lead">Para quienes no pueden participar pero quieren contribuir igualmente con su donativo para ayudar.</p>
-        <p>La aportación es libre y, como el resto de dorsales, se entrega íntegramente a Cáritas parroquial. Aunque no estés el día 13, también formarás parte de esta carrera.</p>
-        <a class="btn" href="#inscripcion" data-dorsal0>Quiero un Dorsal 0 <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-      </div>
+      <div class="paso rv"><span class="n">1</span><h3>Reserva tus dorsales</h3><p>Rellena el formulario con tus datos y elige cuántos dorsales necesitas.</p></div>
+      <div class="paso rv delay-1"><span class="n">2</span><h3>Confirma tu reserva</h3><p>Haz el ingreso por Bizum, transferencia o en la propia Parroquia. Todo se entrega íntegro a Cáritas parroquial.</p></div>
+      <div class="paso rv delay-2"><span class="n">3</span><h3>Recoge tu dorsal</h3><p>En la secretaría de la Parroquia, en este horario:</p><ul class="horario"><li><span>Lunes, miércoles y viernes</span>11:00–13:00 h</li><li><span>Lunes y miércoles</span>17:00–19:00 h</li><li><span>Sábados y domingos</span>10:00–21:00 h</li></ul></div>
     </div>
   </div>
 </section>
@@ -858,83 +1263,93 @@ details[open]{background:#FCFCFA}
     <div class="rv">
       <span class="tag">Inscripción</span>
       <h2>Reserva tus <em>dorsales</em></h2>
-      <p class="lead">Un dorsal por cada persona que participe: adultos 15 €, niños (de 3 a 14 años) 5 € y menores de 3 años gratis.</p>
+      <p class="lead">Un dorsal por cada persona que participe. Indica cuántos necesitas de cada edad.</p>
       <div class="resumen" aria-live="polite">
         <div><span>Adultos · <span id="cantidad-adultos">0</span> × 15 €</span><span id="subtotal-adultos">0 €</span></div>
+        <div><span>Jóvenes · <span id="cantidad-jovenes">0</span> × 10 €</span><span id="subtotal-jovenes">0 €</span></div>
         <div><span>Niños · <span id="cantidad-ninos">0</span> × 5 €</span><span id="subtotal-ninos">0 €</span></div>
-        <div><span>Menores de 3 años · <span id="cantidad-menores">0</span></span><span>Gratis</span></div>
-        <div class="r-cero" id="race-donation-summary" hidden><span>Dorsal 0 · donativo</span><span id="subtotal-donativo">0 €</span></div>
+        <div><span>Peques (0 a 3 años) · <span id="cantidad-menores">0</span></span><span>Gratis</span></div>
+        <div><span>Dorsal 0 · <span id="cantidad-dorsal_cero">0</span> × 15 €</span><span id="subtotal-dorsal_cero">0 €</span></div>
         <div><span>Total para Cáritas parroquial</span><b><output id="race-total">0 €</output></b></div>
       </div>
       <div class="pago">
           <span class="pg-label">Cómo pagar</span>
           <div class="pg-row"><span class="pg-k">Bizum</span><span class="pg-v">Código {{ hugo.Data.carrera.bizum }}<small>opción «Donar» en tu Bizum</small></span></div>
           <div class="pg-row"><span class="pg-k">Transferencia</span><span class="pg-v">{{ hugo.Data.carrera.iban }}<small>{{ hugo.Data.carrera.banco }}</small></span></div>
-          <div class="pg-row"><span class="pg-k">En la parroquia</span><span class="pg-v">En horario de apertura</span></div>
+          <div class="pg-row"><span class="pg-k">En la parroquia</span><span class="pg-v">Horario de recogida de dorsales<small>Lunes, miércoles y viernes: 11:00–13:00 h<br>Lunes y miércoles: 17:00–19:00 h<br>Sábados y domingos: 10:00–21:00 h</small></span></div>
           <div class="pg-row"><span class="pg-k">Concepto</span><span class="pg-v">Referencia de tu reserva</span></div>
           <div class="pg-dest"><img src="/images/carrera/caritas.webp" alt=""><span><strong>Destinataria final: Cáritas parroquial.</strong> Todo lo recaudado se le entrega íntegramente.</span></div>
         </div>
     </div>
     <div class="fbox rv delay-1">
       <form id="race-form" action="/api/carrera/reservas" method="post" aria-label="Reserva de dorsales">
+
+
+
+
+
+
         <div class="row">
           <div class="field"><input type="text" id="nombre" name="nombre" maxlength="80" placeholder=" " autocomplete="given-name" required><label for="nombre">Nombre</label></div>
           <div class="field"><input type="text" id="apellidos" name="apellidos" maxlength="100" placeholder=" " autocomplete="family-name" required><label for="apellidos">Apellidos</label></div>
         </div>
         <div class="field"><input type="email" id="email" name="email" maxlength="254" placeholder=" " autocomplete="email" required><label for="email">Email</label></div>
-        <fieldset id="race-quantities" aria-label="Cantidad de dorsales">
-          <div class="contador" data-price="15" data-category="adultos">
-            <span class="lbl">Adultos<small>15 € por dorsal</small></span>
-            <div class="ctl">
-              <button type="button" data-step="-1" aria-label="Quitar adultos">−</button>
-              <output>0</output>
-              <input type="number" name="adultos" min="0" max="99" value="0" hidden>
-              <button type="button" data-step="1" aria-label="Añadir adultos">+</button>
-            </div>
+        <div class="contador" data-price="15" data-category="adultos">
+          <span class="lbl">Adultos<small>26 años o más · 15 €</small></span>
+          <div class="ctl">
+            <button type="button" data-step="-1" aria-label="Quitar adultos">−</button>
+            <output>0</output>
+            <input type="number" name="adultos" min="0" max="99" value="0" hidden>
+            <button type="button" data-step="1" aria-label="Añadir adultos">+</button>
           </div>
-          <div class="contador" data-price="5" data-category="ninos">
-            <span class="lbl">Niños<small>de 3 a 14 años · 5 €</small></span>
-            <div class="ctl">
-              <button type="button" data-step="-1" aria-label="Quitar niños">−</button>
-              <output>0</output>
-              <input type="number" name="ninos" min="0" max="99" value="0" hidden>
-              <button type="button" data-step="1" aria-label="Añadir niños">+</button>
-            </div>
+        </div>
+        <div class="contador" data-price="10" data-category="jovenes">
+          <span class="lbl">Jóvenes<small>15 a 25 años · 10 €</small></span>
+          <div class="ctl">
+            <button type="button" data-step="-1" aria-label="Quitar jóvenes">−</button>
+            <output>0</output>
+            <input type="number" name="jovenes" min="0" max="99" value="0" hidden>
+            <button type="button" data-step="1" aria-label="Añadir jóvenes">+</button>
           </div>
-          <div class="contador" data-price="0" data-category="menores">
-            <span class="lbl">Menores de 3 años<small>gratis</small></span>
-            <div class="ctl">
-              <button type="button" data-step="-1" aria-label="Quitar menores de 3 años">−</button>
-              <output>0</output>
-              <input type="number" name="menores" min="0" max="99" value="0" hidden>
-              <button type="button" data-step="1" aria-label="Añadir menores de 3 años">+</button>
-            </div>
+        </div>
+        <div class="contador" data-price="5" data-category="ninos">
+          <span class="lbl">Niños<small>4 a 14 años · 5 €</small></span>
+          <div class="ctl">
+            <button type="button" data-step="-1" aria-label="Quitar niños">−</button>
+            <output>0</output>
+            <input type="number" name="ninos" min="0" max="99" value="0" hidden>
+            <button type="button" data-step="1" aria-label="Añadir niños">+</button>
           </div>
-        </fieldset>
-        <label class="opt opt-d0"><input type="checkbox" id="race-donation"><span><strong>Quiero un Dorsal 0:</strong> no podré participar, pero quiero colaborar con mi donativo.</span></label>
-        <div class="d0-campo" id="race-donation-field" hidden><label for="race-donation-amount">Tu donativo (€)</label><input type="number" id="race-donation-amount" min="0.01" max="9999.99" step="0.01" inputmode="decimal" disabled></div>
-        <label class="check"><input type="checkbox" id="race-privacy" name="privacy" value="yes" required><span>He leído y acepto la <a href="/politica-privacidad.html">política de privacidad</a>. Usaremos tus datos solo para gestionar tu inscripción.</span></label>
+        </div>
+        <div class="contador" data-price="0" data-category="menores">
+          <span class="lbl">Peques<small>0 a 3 años · gratis</small></span>
+          <div class="ctl">
+            <button type="button" data-step="-1" aria-label="Quitar peques de 0 a 3 años">−</button>
+            <output>0</output>
+            <input type="number" name="menores" min="0" max="99" value="0" hidden>
+            <button type="button" data-step="1" aria-label="Añadir peques de 0 a 3 años">+</button>
+          </div>
+        </div>
+        <div class="contador" data-price="15" data-category="dorsal_cero">
+          <span class="lbl">Dorsal 0<small>15 € · para quien no puede venir o quiere colaborar además</small></span>
+          <div class="ctl">
+            <button type="button" data-step="-1" aria-label="Quitar Dorsal 0">−</button>
+            <output>0</output>
+            <input type="number" name="dorsal_cero" min="0" max="99" value="0" hidden>
+            <button type="button" data-step="1" aria-label="Añadir Dorsal 0">+</button>
+          </div>
+        </div>
+
+
+        <div class="f-total" aria-live="polite"><span id="tLbl">Total para Cáritas parroquial</span><b><output id="race-form-total">0 €</output></b></div>
+        <label class="check"><input type="checkbox" id="race-privacy" name="privacy" value="yes" required><span>He leído y acepto la <a href="https://www.sanpablodelacruz.com/politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Usaremos tus datos solo para gestionar tu inscripción.</span></label>
         <div hidden><label for="race-website">Sitio web</label><input id="race-website" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="race-error" role="alert" hidden></p>
-        <button class="btn" type="submit" disabled><span id="race-submit-label">Reservar mis dorsales · 0 €</span> <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+        <button class="btn" type="submit" disabled><span id="race-submit-label">Reservar mis dorsales</span> <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
         <p class="seg">Tras reservar, verás cómo completar el pago por Bizum, transferencia o en la parroquia.</p>
       </form>
       <p id="race-saved" role="status" hidden></p>
       <noscript><p>Activa JavaScript para enviar la reserva.</p></noscript>
-    </div>
-  </div>
-</section>
-
-<!-- PATROCINADORES -->
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div><span class="tag">Gracias a</span><h2 class="rv">Nuestro <em class="i">patrocinador</em></h2></div>
-      <p class="rv">Todo lo recaudado irá a Cáritas parroquial.</p>
-    </div>
-    <div class="sponsor rv">
-      <div class="sp-logo"><img src="/images/carrera/logotipo-dallington.webp" alt="Dallington School"></div>
-      <div class="sp-txt"><span class="sp-label">Patrocinador principal</span><h3>Dallington School</h3><p>Gracias a Dallington School por acompañarnos en esta carrera solidaria y por sumarse a esta mañana tan especial.</p></div>
     </div>
   </div>
 </section>
@@ -945,11 +1360,32 @@ details[open]{background:#FCFCFA}
     <div><span class="tag">Dudas frecuentes</span><h2 class="rv">Preguntas <em class="i">frecuentes</em></h2></div>
     <div class="rv">
       <details><summary>¿A quién va destinado el dinero?</summary><p>La destinataria final de todo lo recaudado es Cáritas parroquial de San Pablo de la Cruz. Se le entrega íntegramente, para acompañar a las familias que atraviesan momentos difíciles.</p></details>
-      <details><summary>¿Cómo se paga el dorsal?</summary><p>Por Bizum o por transferencia bancaria, indicando en el concepto la referencia de tu reserva. También puedes pagarlo directamente en la parroquia, en su horario de apertura. Al reservar tus dorsales verás los datos de pago.</p></details>
+      <details><summary>¿Cómo se paga el dorsal?</summary><p>Por Bizum o por transferencia bancaria, indicando en el concepto la referencia de tu reserva. También puedes pagarlo directamente en la secretaría de la Parroquia, en el horario de recogida de dorsales: Lunes, miércoles y viernes de 11:00 a 13:00 h; lunes y miércoles de 17:00 a 19:00 h; sábados y domingos de 10:00 a 21:00 h. Al reservar tus dorsales verás los datos de pago.</p></details>
       <details><summary>¿Hay que estar en forma para participar?</summary><p>No hace falta. Son 2 km a tu ritmo: puedes correr, caminar o ir con el carrito. Lo importante es venir juntos.</p></details>
-      <details><summary>¿Necesita dorsal cada miembro de la familia?</summary><p>Sí, un dorsal por cada persona que participe: adultos 15 € y niños de 3 a 14 años 5 €. Los menores de 3 años no pagan, pero apúntalos para saber cuántos seremos.</p></details>
+      <details><summary>¿Cuánto cuesta el dorsal?</summary><p>Depende de la edad el día de la carrera: de 0 a 3 años, gratis; de 4 a 14 años, 5 €; de 15 a 25 años, 10 €; y adultos (26 años o más), 15 €. Necesitamos un dorsal por cada persona que participe; los peques de 0 a 3 años no pagan, pero apúntalos igualmente para saber cuántos seremos.</p></details>
       <details><summary>¿Cuántos kilómetros son?</summary><p>El recorrido es de 2 km, pensado para todos, pequeños y mayores.</p></details>
-      <details><summary>¿Y si no puedo ir ese día?</summary><p>Puedes comprar un <strong>Dorsal 0</strong>: es para quienes no pueden participar pero quieren contribuir igualmente con su donativo. La aportación es libre y llega íntegra a Cáritas parroquial.</p></details>
+      <details><summary>¿Y si no puedo ir ese día?</summary><p>Puedes reservar un <strong>Dorsal 0</strong>: es para quienes no pueden participar pero quieren contribuir igualmente con su aportación. El Dorsal 0 cuesta 15 € y llega íntegro a Cáritas parroquial.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- DOMINGO DE LA ALEGRÍA -->
+<section class="alegria-sec">
+  <div class="wrap">
+    <div class="alegria rv">
+      <div class="al-velas"><svg class="velas" viewBox="0 0 160 70" aria-hidden="true">
+          <path d="M6 64 C 40 56, 120 56, 154 64" stroke="#7A8F6A" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g><rect x="22" y="26" width="14" height="34" rx="3" fill="#8C7BA6"/><path class="llama" d="M29 10 C 34 17, 33 22, 29 23 C 25 22, 24 17, 29 10Z" fill="#E8B84A"/></g>
+          <g><rect x="56" y="22" width="14" height="38" rx="3" fill="#8C7BA6"/><path class="llama l2" d="M63 6 C 68 13, 67 18, 63 19 C 59 18, 58 13, 63 6Z" fill="#E8B84A"/></g>
+          <g><rect x="90" y="22" width="14" height="38" rx="3" fill="#D98FA6"/><path class="llama l3" d="M97 6 C 102 13, 101 18, 97 19 C 93 18, 92 13, 97 6Z" fill="#E8B84A"/></g>
+          <g><rect x="124" y="26" width="14" height="34" rx="3" fill="#8C7BA6" opacity=".55"/></g>
+        </svg></div>
+      <div class="al-txt">
+        <span class="al-label">Y además…</span>
+        <h3>es el Domingo de la <em>Alegría</em></h3>
+        <p class="al-cita">«Estad siempre alegres en el Señor» <span>Flp 4,4</span></p>
+        <p>El tercer domingo de Adviento la Iglesia enciende la vela rosa: la Navidad ya está cerca. Ese domingo lo celebramos así, corriendo juntos.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -966,7 +1402,17 @@ details[open]{background:#FCFCFA}
   </div>
 </section>
 
+
+
+
 <div class="sticky" id="sticky"><a class="btn" href="#inscripcion">Quiero mis dorsales</a></div>
+
+
+<dialog class="rc-ov" id="rcOv" aria-label="Plano del recorrido ampliado">
+  <button type="button" class="rc-cerrar" id="rcCerrar" aria-label="Cerrar plano">×</button>
+  <div class="rc-ov-in" id="rcOvIn"></div>
+  <p class="rc-ov-hint">Desliza para recorrer el plano</p>
+</dialog>
 
 <script src="/carrera-assets/informacion.js" defer></script>
 <script src="/carrera-assets/reserva.js" type="module"></script>
@@ -974,5 +1420,9 @@ details[open]{background:#FCFCFA}
 {{ end }}
 
 {{ define "footer" }}
-<footer class="race-footer"><div class="f-logos"><img class="f-spc" src="/images/carrera/parroquia.webp" alt="Parroquia San Pablo de la Cruz"><span class="f-sep"></span><span class="f-con">A beneficio de</span><img class="f-car" src="/images/carrera/caritas.webp" alt="Cáritas parroquial"><span class="f-sep"></span><span class="f-con">Patrocina</span><img class="f-dal" src="/images/carrera/logotipo-dallington.webp" alt="Dallington School"></div>La alegría, un modo estable de ser · Instagram: @parroquiaspc<div class="f-legal"><a href="/aviso-legal.html">Aviso legal</a><a href="/politica-privacidad.html">Política de privacidad</a><a href="/politica-cookies.html">Política de cookies</a></div></footer>
+<footer class="race-footer"><div class="f-grid">
+  <div class="f-g"><span class="f-con">Organiza</span><div class="f-row"><img class="f-spc" src="/images/carrera/parroquia.webp" alt="Parroquia San Pablo de la Cruz"></div></div>
+  <div class="f-g"><span class="f-con">A beneficio de</span><div class="f-row"><img class="f-car" src="/images/carrera/caritas.webp" alt="Cáritas parroquial"></div></div>
+  <div class="f-g f-pat"><span class="f-con">Patrocinan</span><div class="f-row"><img class="f-dal" src="/images/carrera/logotipo-dallington.webp" alt="Dallington School"><img class="f-mar" src="/images/carrera/logotipo-maristas.webp" alt="Maristas San José del Parque"><img class="f-co" src="/images/carrera/logotipo-conde-de-orgaz.webp" alt="Asociación de Vecinos Parque Conde de Orgaz"></div></div>
+</div><p class="f-lema">La alegría, un modo estable de ser · Instagram: <a class="f-ig" href="https://www.instagram.com/parroquiaspc/" target="_blank" rel="noopener">@parroquiaspc</a></p><div class="f-legal"><a href="https://www.sanpablodelacruz.com/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a><a href="https://www.sanpablodelacruz.com/politica-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a><a href="https://www.sanpablodelacruz.com/politica-cookies.html" target="_blank" rel="noopener">Política de cookies</a></div></footer>
 {{ end }}

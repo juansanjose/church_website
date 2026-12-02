@@ -20,10 +20,12 @@ PARISH_EMAIL = "sanpablodelacruz.madrid@gmail.com"
 API_PATH = "/api/carrera/reservas"
 CATEGORIES = (
     ("adultos", "Adultos", 1500),
+    ("jovenes", "Jóvenes", 1000),
     ("ninos", "Niños", 500),
     ("menores", "Menores de 3 años", 0),
 )
 BUSY = "Hay muchas solicitudes. Inténtalo de nuevo en un minuto."
+DORSAL_CERO_CENTS = 1500
 
 
 class InvalidOrder(ValueError):
@@ -59,19 +61,26 @@ def parse_order(data):
         raise InvalidOrder("Vuelve a cargar la página e inténtalo de nuevo.") from None
 
     for field, _, _ in CATEGORIES:
-        value = data.get(field)
+        value = data.get(field, "0" if field == "jovenes" else None)
         if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,2}", value):
             raise InvalidOrder("Introduce una cantidad entre 0 y 99 en cada categoría.")
         order[field] = int(value)
-    donation = data.get("donation_cents", 0)
-    if type(donation) is not int or not 0 <= donation <= 999999:
-        raise InvalidOrder("Introduce un importe válido para el Dorsal 0.")
     participants = sum(order[field] for field, _, _ in CATEGORIES)
-    if donation and participants:
-        raise InvalidOrder("El Dorsal 0 es para quienes no participarán en la carrera.")
+    count = data.get("dorsal_cero")
+    if "dorsal_cero" in data:
+        if not isinstance(count, str) or not re.fullmatch(r"[0-9]{1,2}", count):
+            raise InvalidOrder("Introduce una cantidad entre 0 y 99 para el Dorsal 0.")
+        count = int(count)
+        donation = count * DORSAL_CERO_CENTS
+    else:
+        # Older open forms submit a donation amount and can still retry their original order.
+        donation = data.get("donation_cents", 0)
+        if type(donation) is not int or not 0 <= donation <= 999999 or (donation and participants):
+            raise InvalidOrder("Introduce un importe válido para el Dorsal 0.")
     if not (participants or donation):
         raise InvalidOrder("Selecciona al menos un dorsal.")
     order["donation_cents"] = donation
+    order["dorsales_cero"] = count
     order["total_cents"] = donation + sum(order[field] * price for field, _, price in CATEGORIES)
     return order
 
@@ -87,17 +96,24 @@ def initialize(database):
                 apellidos TEXT NOT NULL,
                 email TEXT NOT NULL,
                 adultos INTEGER NOT NULL,
+                jovenes INTEGER NOT NULL DEFAULT 0,
                 ninos INTEGER NOT NULL,
                 menores INTEGER NOT NULL,
                 donation_cents INTEGER NOT NULL DEFAULT 0,
+                dorsales_cero INTEGER,
                 total_cents INTEGER NOT NULL,
                 created_at INTEGER NOT NULL,
                 email_sent INTEGER,
                 next_attempt INTEGER NOT NULL DEFAULT 0
             )
         """)
-        if "donation_cents" not in {column[1] for column in connection.execute("PRAGMA table_info(reservations)")}:
+        columns = {column[1] for column in connection.execute("PRAGMA table_info(reservations)")}
+        if "donation_cents" not in columns:
             connection.execute("ALTER TABLE reservations ADD COLUMN donation_cents INTEGER NOT NULL DEFAULT 0")
+        if "jovenes" not in columns:
+            connection.execute("ALTER TABLE reservations ADD COLUMN jovenes INTEGER NOT NULL DEFAULT 0")
+        if "dorsales_cero" not in columns:
+            connection.execute("ALTER TABLE reservations ADD COLUMN dorsales_cero INTEGER")
 
 
 def save_order(database, order):
@@ -119,8 +135,8 @@ def save_order(database, order):
             return 429, {"error": BUSY}
         inserted = connection.execute("""
             INSERT INTO reservations
-                (request_id, nombre, apellidos, email, adultos, ninos, menores, donation_cents, total_cents, created_at)
-            VALUES (:request_id, :nombre, :apellidos, :email, :adultos, :ninos, :menores, :donation_cents, :total_cents, :created_at)
+                (request_id, nombre, apellidos, email, adultos, jovenes, ninos, menores, donation_cents, dorsales_cero, total_cents, created_at)
+            VALUES (:request_id, :nombre, :apellidos, :email, :adultos, :jovenes, :ninos, :menores, :donation_cents, :dorsales_cero, :total_cents, :created_at)
         """, {**order, "created_at": now})
         return 201, connection.execute(
             "SELECT * FROM reservations WHERE id = ?", (inserted.lastrowid,)
@@ -152,9 +168,20 @@ def make_message(order, sender):
     ]
     for field, label, price in CATEGORIES:
         quantity = order[field]
+        if field == "menores" and order["dorsales_cero"] is not None:
+            label = "Peques (0 a 3 años)"
         lines.append(f"{label}: {quantity} × {amount(price)} = {amount(quantity * price)}")
     lines.append(f"Dorsal 0: {amount(order['donation_cents'])}")
+    if order["dorsales_cero"] is not None:
+        lines.append(f"Dorsales 0: {order['dorsales_cero']}")
     lines.extend(("", f"Importe a comprobar: {total}"))
+    if order["dorsales_cero"] is not None:
+        # Preserve the old Sheets import while the parish's Apps Script is updated.
+        lines.extend((
+            "",
+            "Campo para la importación anterior (mismo recuento de Peques de 0 a 3 años):",
+            f"Menores de 3 años: {order['menores']} × 0,00 € = 0,00 €",
+        ))
     message.set_content("\n".join(lines))
     return message
 
@@ -245,7 +272,7 @@ class ReservationHandler(BaseHTTPRequestHandler):
         self.reply(status, {
             "reference": reference(saved),
             "total_cents": saved["total_cents"],
-            "dorsal_cero": saved["donation_cents"] > 0,
+            "dorsal_cero": saved["donation_cents"] > 0 and not any(saved[field] for field, _, _ in CATEGORIES),
         })
 
 

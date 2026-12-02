@@ -80,8 +80,9 @@ delivery state in `/var/lib/church-race/reservations.sqlite3`. Back up that data
 backup command and apply the parish's data retention schedule. Parish staff track payments and
 pickups in Gmail.
 
-The form uses the supplied prices and ages: adults €15, children aged 3–14 €5, under-threes
-free, and an optional Dorsal 0 donation for someone who will not participate. Payment details
+The form uses the supplied prices and ages: adults 26 and older €15, ages 15–25 €10,
+ages 4–14 €5, and ages 0–3 free. Each optional Dorsal 0 adds €15 and can be reserved
+on its own or alongside participant bibs. Payment details
 are in `site/data/carrera.toml` and the supplied pickup schedule is on the thank-you page.
 If the bank's Bizum donation flow has a concept field, the participant enters the reservation
 reference there. A bank transfer supports the same reference, which is also in the staff email.

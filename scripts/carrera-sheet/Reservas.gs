@@ -5,6 +5,8 @@ const CABECERAS = [
 const COLUMNA_ESTADO = 11;
 const COLUMNA_ENLACE = 12;
 const COLUMNA_GMAIL = 13;
+const COLUMNA_TARIFAS_NUEVAS = 14;
+const CABECERAS_TARIFAS_NUEVAS = ["Jóvenes (15 a 25 años)", "Cantidad de Dorsales 0"];
 const ESTADOS = ["Pendiente de pago", "Pagado", "Listo para recoger", "Dorsales entregados"];
 const HISTORIAL_GMAIL = "ULTIMO_HISTORIAL_GMAIL";
 
@@ -65,12 +67,22 @@ function sincronizarReservas(soloSiHayCambios = false) {
     } else if (gmailHeader.getValue() !== "Estado importado de Gmail") {
       throw new Error("La columna M de Reservas está ocupada.");
     }
+    const newHeaders = sheet.getRange(1, COLUMNA_TARIFAS_NUEVAS, 1, CABECERAS_TARIFAS_NUEVAS.length);
+    if (newHeaders.isBlank()) {
+      newHeaders.setValues([CABECERAS_TARIFAS_NUEVAS]).setFontWeight("bold");
+    } else if (newHeaders.getValues()[0].some((value, index) => value !== CABECERAS_TARIFAS_NUEVAS[index])) {
+      throw new Error("Las columnas N y O de Reservas están ocupadas.");
+    }
+    const lastColumn = COLUMNA_TARIFAS_NUEVAS + CABECERAS_TARIFAS_NUEVAS.length - 1;
+    const infantsHeader = sheet.getRange("H1");
+    if (infantsHeader.getValue() === "Menores de 3 años") infantsHeader.setValue("Peques (0 a 3 años en la tarifa actual)");
     const existing = new Map();
     const lastRow = sheet.getLastRow();
     if (lastRow > 1) {
-      sheet.getRange(2, 1, lastRow - 1, COLUMNA_GMAIL).getValues().forEach((values, index) => {
+      sheet.getRange(2, 1, lastRow - 1, lastColumn).getValues().forEach((values, index) => {
         existing.set(values[0], {
           row: index + 2, status: values[COLUMNA_ESTADO - 1], gmailStatus: values[COLUMNA_GMAIL - 1],
+          newQuantities: values.slice(COLUMNA_TARIFAS_NUEVAS - 1),
         });
       });
     }
@@ -95,22 +107,26 @@ function sincronizarReservas(soloSiHayCambios = false) {
           const messageLabels = message.labelIds || [];
           const previous = existing.get(reservation[0]);
           const status = estadoReserva(messageLabels, labels, reservation[8], previous?.gmailStatus);
+          const [reference, first, last, email, adults, children, infants, donation, total, young, zero] = reservation;
+          const newQuantities = [young, zero];
           if (previous) {
             if (previous.row) {
               const next = estadoSincronizado(previous.status, status, previous.gmailStatus);
               ajustarEtiqueta(id, messageLabels, statusLabels, next);
               if (previous.status !== next) sheet.getRange(previous.row, COLUMNA_ESTADO).setValue(next);
               if (previous.gmailStatus !== next) sheet.getRange(previous.row, COLUMNA_GMAIL).setValue(next);
+              if (newQuantities.some((value, index) => value !== previous.newQuantities[index])) {
+                sheet.getRange(previous.row, COLUMNA_TARIFAS_NUEVAS, 1, newQuantities.length).setValues([newQuantities]);
+              }
               existing.set(reservation[0], {});
             }
             continue;
           }
           ajustarEtiqueta(id, messageLabels, statusLabels, status);
-          const [reference, first, last, email, adults, children, infants, donation, total] = reservation;
           imported.push([
             reference, new Date(Number(message.internalDate)), first, last, email,
             adults, children, infants, donation, total, status,
-            "https://mail.google.com/mail/u/0/#all/" + id, status,
+            "https://mail.google.com/mail/u/0/#all/" + id, status, ...newQuantities,
           ]);
           existing.set(reference, {});
         }
@@ -119,7 +135,7 @@ function sincronizarReservas(soloSiHayCambios = false) {
     } while (pageToken);
     if (imported.length) {
       const firstRow = sheet.getLastRow() + 1;
-      sheet.getRange(firstRow, 1, imported.length, COLUMNA_GMAIL).setValues(imported);
+      sheet.getRange(firstRow, 1, imported.length, lastColumn).setValues(imported);
       sheet.getRange(firstRow, 2, imported.length, 1).setNumberFormat("dd/MM/yyyy HH:mm");
       sheet.getRange(firstRow, 9, imported.length, 2).setNumberFormat('0.00 "€"');
     }
@@ -128,14 +144,14 @@ function sincronizarReservas(soloSiHayCambios = false) {
       const rule = SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(false).build();
       sheet.getRange(2, COLUMNA_ESTADO, reservationCount, 1).setDataValidation(rule);
     }
-    ajustarColumnas(sheet, reservationCount);
+    ajustarColumnas(sheet, reservationCount, lastColumn);
     if (historyId) properties.setProperty(HISTORIAL_GMAIL, historyId);
   } finally {
     lock.releaseLock();
   }
 }
 
-function ajustarColumnas(sheet, reservationCount) {
+function ajustarColumnas(sheet, reservationCount, lastColumn) {
   if (reservationCount > 0) {
     const links = sheet.getRange(2, COLUMNA_ENLACE, reservationCount, 1).getValues();
     links.forEach(([url], index) => {
@@ -145,11 +161,12 @@ function ajustarColumnas(sheet, reservationCount) {
       }
     });
   }
-  const visible = sheet.getRange(1, 1, reservationCount + 1, CABECERAS.length);
+  const visible = sheet.getRange(1, 1, reservationCount + 1, lastColumn);
   visible.setWrap(false);
   SpreadsheetApp.flush();
-  sheet.autoResizeColumns(1, CABECERAS.length);
-  for (let column = 1; column <= CABECERAS.length; column++) {
+  sheet.autoResizeColumns(1, lastColumn);
+  for (let column = 1; column <= lastColumn; column++) {
+    if (column === COLUMNA_GMAIL) continue;
     sheet.setColumnWidth(column, Math.min(sheet.getColumnWidth(column) + 12, 420));
   }
   visible.setWrap(true);
@@ -182,12 +199,15 @@ function leerReserva(body) {
   const reference = field("Referencia / concepto de pago");
   const first = field("Nombre") || field("Nombre y apellidos");
   const email = field("Email de contacto");
-  const quantities = ["Adultos", "Niños", "Menores de 3 años"].map((label) => quantity(field(label)));
+  const quantities = [field("Adultos"), field("Niños"), field("Peques (0 a 3 años)") || field("Menores de 3 años")].map(quantity);
+  const young = quantity(field("Jóvenes") || "0 × ");
+  const zero = field("Dorsales 0");
   const donation = money(field("Dorsal 0") || "0,00 €");
   const total = money(field("Importe a comprobar"));
   if (!/^CARRERA-\d{4,}$/.test(reference) || !first || !email ||
-      quantities.some((value) => value === undefined) || !Number.isFinite(donation) || !Number.isFinite(total)) return null;
-  return [reference, safe(first), safe(field("Apellidos")), safe(email), ...quantities.map(Number), donation, total];
+      quantities.some((value) => value === undefined) || young === undefined || (zero && !/^\d{1,2}$/.test(zero)) ||
+      !Number.isFinite(donation) || !Number.isFinite(total)) return null;
+  return [reference, safe(first), safe(field("Apellidos")), safe(email), ...quantities.map(Number), donation, total, Number(young), zero ? Number(zero) : ""];
 }
 
 function estadoReserva(ids, labels, total, previousStatus) {
