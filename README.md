@@ -74,7 +74,7 @@ make rollback
 
 ## Carrera Familiar Solidaria
 
-Preview the registration at `http://localhost:8080/carrera-familiar-solidaria/` with `make serve`.
+Preview the registration at `http://localhost:8080/carrera-solidaria/` with `make serve`.
 The form submits to the Python service via Caddy. The service keeps reservations and notification
 delivery state in `/var/lib/church-race/reservations.sqlite3`. Back up that database using SQLite's
 backup command and apply the parish's data retention schedule. Parish staff track payments and
@@ -115,7 +115,7 @@ Staff select `Pagado` in the Google Sheet after matching the reference and amoun
 in the bank, then select `Dorsales entregados` after pickup. The [Google Sheet
 automation](scripts/carrera-sheet/README.md) imports each reservation from its email and
 synchronizes its status with Gmail in both directions. The registration and thank-you pages are published at
-`/carrera-familiar-solidaria/` and `/carrera-familiar-solidaria/gracias/`.
+`/carrera-solidaria/` and `/carrera-solidaria/gracias/`.
 
 ## License
 

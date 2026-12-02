@@ -65,7 +65,7 @@ form.addEventListener("submit", async (event) => {
     saved = true;
     try {
       sessionStorage.setItem("carrera-reservation", JSON.stringify({ ...result, firstName: order.nombre.trim() }));
-      location.assign("/carrera-familiar-solidaria/gracias/");
+      location.assign("/carrera-solidaria/gracias/");
     } catch {
       const status = document.getElementById("race-saved");
       status.textContent = "Reserva recibida. Referencia: " + result.reference + ". Importe: " + euros.format(result.total_cents / 100) + ".";

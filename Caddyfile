@@ -8,6 +8,18 @@ www.sanpablodelacruz.com {
 
     reverse_proxy /api/carrera/reservas 127.0.0.1:8091
 
+    @oldRace path /carrera-familiar-solidaria /carrera-familiar-solidaria/ /carrera-familiar-solidaria/informacion /carrera-familiar-solidaria/informacion/
+    route @oldRace {
+        rewrite * /carrera-solidaria/
+        redir {uri} permanent
+    }
+
+    @oldRaceThanks path /carrera-familiar-solidaria/gracias /carrera-familiar-solidaria/gracias/
+    route @oldRaceThanks {
+        rewrite * /carrera-solidaria/gracias/
+        redir {uri} permanent
+    }
+
     # Security headers
     header {
         X-Content-Type-Options nosniff
@@ -16,7 +28,7 @@ www.sanpablodelacruz.com {
         Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; font-src 'self';"
     }
 
-    @googleFonts path /enlaces /enlaces/ /enlaces/index.html /carrera-familiar-solidaria /carrera-familiar-solidaria/*
+    @googleFonts path /enlaces /enlaces/ /enlaces/index.html /carrera-solidaria /carrera-solidaria/*
     header @googleFonts >Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; script-src 'self'; font-src 'self' https://fonts.gstatic.com;"
 
     # Custom error page
