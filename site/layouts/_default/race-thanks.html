@@ -184,7 +184,7 @@ footer .f-pat .f-row img.f-dal,footer .f-pat .f-row img.f-mar,footer .f-pat .f-r
         <p>Elige la forma que te resulte más cómoda:</p>
         <div class="opciones">
           <div class="op"><small>Bizum</small><b>Código {{ hugo.Data.carrera.bizum }}</b><span>En tu app de Bizum, opción «Donar».</span><button class="copiar" type="button" data-copiar="{{ hugo.Data.carrera.bizum }}">Copiar código</button></div>
-          <div class="op"><small>Transferencia</small><b>{{ hugo.Data.carrera.iban }}</b><span>{{ hugo.Data.carrera.banco }}</span><button class="copiar" type="button" data-copiar="{{ hugo.Data.carrera.iban }}">Copiar IBAN</button></div>
+          <div class="op"><small>Transferencia</small><b>{{ hugo.Data.carrera.iban }}</b><span>{{ hugo.Data.carrera.banco }}</span><span>Titular · {{ hugo.Data.carrera.titular }}</span><button class="copiar" type="button" data-copiar="{{ hugo.Data.carrera.iban }}">Copiar IBAN</button></div>
           <div class="op"><small>En la parroquia</small><b>Avenida de los Madroños, n.º 40</b><span><strong>Horario de recogida de dorsales:</strong><br>Lunes, miércoles y viernes: 11:00–13:00 h<br>Lunes y miércoles: 17:00–19:00 h<br>Sábados y domingos: 10:00–21:00 h</span></div>
         </div>
         <div class="concepto">Indica en el concepto: <b id="concepto">Carrera + nombre y apellidos</b><button class="copiar" type="button" id="copiarConcepto">Copiar</button></div>
