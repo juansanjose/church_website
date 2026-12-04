@@ -1,12 +1,15 @@
 const CABECERAS = [
   "Referencia", "Fecha de reserva", "Nombre", "Apellidos", "Email",
-  "Adultos", "Niños", "Menores de 3 años", "Dorsal 0 (€)", "Total (€)", "Estado", "Correo en Gmail",
+  "Adultos", "Jóvenes (15 a 25 años)", "Niños", "Peques (0 a 3 años en la tarifa actual)",
+  "Cantidad de Dorsales 0", "Dorsal 0 (€)", "Total (€)", "Estado", "Correo en Gmail",
+  "Estado importado de Gmail", "Enviar confirmación de pago", "Confirmación de pago enviada",
 ];
-const COLUMNA_ESTADO = 11;
-const COLUMNA_ENLACE = 12;
-const COLUMNA_GMAIL = 13;
-const COLUMNA_TARIFAS_NUEVAS = 14;
-const CABECERAS_TARIFAS_NUEVAS = ["Jóvenes (15 a 25 años)", "Cantidad de Dorsales 0"];
+const COLUMNA_JOVENES = 7;
+const COLUMNA_CANTIDAD_DORSAL_0 = 10;
+const COLUMNA_IMPORTES = 11;
+const COLUMNA_ESTADO = 13;
+const COLUMNA_ENLACE = 14;
+const COLUMNA_GMAIL = 15;
 const CORREO_PARROQUIA = "sanpablodelacruz.madrid@gmail.com";
 const COLUMNA_ENVIAR_PAGO = 16;
 const COLUMNA_PAGO_ENVIADO = 17;
@@ -50,8 +53,8 @@ function confirmarPago(selection) {
     const row = selection.getRow();
     const sent = sheet.getRange(row, COLUMNA_PAGO_ENVIADO);
     if (!sent.isBlank() || selection.getValue() !== true) return;
-    const [reference, , , , rawEmail, adults, children, infants, , total, status, , , young] =
-      sheet.getRange(row, 1, 1, COLUMNA_TARIFAS_NUEVAS).getValues()[0];
+    const [reference, , first, last, rawEmail, adults, young, children, infants, zero, donation, total, status] =
+      sheet.getRange(row, 1, 1, COLUMNA_ESTADO).getValues()[0];
     const email = String(rawEmail).replace(/^'(?=[=+@-])/, "");
     if (!/^CARRERA-\d{4,}$/.test(reference) ||
         !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email) ||
@@ -65,14 +68,21 @@ function confirmarPago(selection) {
     const id = `pago.${reference.toLowerCase()}@sanpablodelacruz.com`;
     const existing = Gmail.Users.Messages.list("me", { q: "in:sent rfc822msgid:" + id, maxResults: 1 });
     if (!existing.messages?.length) {
-      const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(total);
-      const donationOnly = ![adults, young, children, infants].some(Number);
+      const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+      const name = [first, last].filter(Boolean).join(" ");
+      const tickets = [["Adultos", adults], ["Jóvenes", young], ["Niños", children], ["Peques", infants]]
+        .filter(([, count]) => Number(count) > 0)
+        .map(([label, count]) => `${label}: ${count}`);
+      const donationOnly = !tickets.length;
+      if (Number(donation) > 0) tickets.push(`Dorsal 0: ${zero ? zero + " · " : ""}${money.format(donation)}`);
       const body = [
-        "Hola,",
+        name ? `Hola, ${name}:` : "Hola:",
         "",
         donationOnly ? "Hemos recibido tu donativo para la Carrera Familiar Solidaria." :
           "Hemos recibido el pago de tu reserva para la Carrera Familiar Solidaria.",
-        `Reserva ${reference} · ${money}`,
+        `Reserva ${reference}`,
+        ...tickets,
+        `Importe recibido: ${money.format(total)}`,
         "",
         donationOnly ? "Gracias por colaborar con Cáritas parroquial." :
           "Puedes recoger tus dorsales en la secretaría de la parroquia. Consulta los horarios en la web.",
@@ -108,6 +118,32 @@ function sincronizarGmail() {
   sincronizarReservas(true);
 }
 
+function prepararColumnas(sheet) {
+  const range = sheet.getRange(1, 1, 1, CABECERAS.length);
+  if (!sheet.getLastRow()) {
+    range.setValues([CABECERAS]);
+  } else {
+    const headings = range.getValues()[0];
+    const infants = headings.indexOf("Menores de 3 años");
+    if (infants >= 0) headings[infants] = CABECERAS[8];
+    if (new Set(headings).size !== CABECERAS.length || CABECERAS.some((name) => !headings.includes(name))) {
+      throw new Error("Las cabeceras de Reservas no coinciden con la estructura esperada.");
+    }
+    for (const column of [COLUMNA_JOVENES, COLUMNA_CANTIDAD_DORSAL_0]) {
+      const source = headings.indexOf(CABECERAS[column - 1]);
+      if (source + 1 === column) continue;
+      if (source < column - 1) throw new Error("Revisa el orden de las columnas de dorsales.");
+      sheet.moveColumns(sheet.getRange(1, source + 1), column);
+      headings.splice(column - 1, 0, ...headings.splice(source, 1));
+    }
+    if (headings.some((name, index) => name !== CABECERAS[index])) {
+      throw new Error("Revisa el orden de las cabeceras de Reservas.");
+    }
+    if (infants >= 0) sheet.getRange(1, 9).setValue(CABECERAS[8]);
+  }
+  if (!sheet.isColumnHiddenByUser(COLUMNA_GMAIL)) sheet.hideColumns(COLUMNA_GMAIL);
+}
+
 function sincronizarReservas(soloSiHayCambios = false) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
@@ -126,41 +162,14 @@ function sincronizarReservas(soloSiHayCambios = false) {
 
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = spreadsheet.getSheetByName("Reservas") || spreadsheet.insertSheet("Reservas");
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(CABECERAS);
-      sheet.setFrozenRows(1);
-      sheet.getRange("A1:L1").setFontWeight("bold");
-    }
-    const gmailHeader = sheet.getRange(1, COLUMNA_GMAIL);
-    if (gmailHeader.isBlank()) {
-      gmailHeader.setValue("Estado importado de Gmail");
-      sheet.hideColumns(COLUMNA_GMAIL);
-    } else if (gmailHeader.getValue() !== "Estado importado de Gmail") {
-      throw new Error("La columna M de Reservas está ocupada.");
-    }
-    const newHeaders = sheet.getRange(1, COLUMNA_TARIFAS_NUEVAS, 1, CABECERAS_TARIFAS_NUEVAS.length);
-    if (newHeaders.isBlank()) {
-      newHeaders.setValues([CABECERAS_TARIFAS_NUEVAS]).setFontWeight("bold");
-    } else if (newHeaders.getValues()[0].some((value, index) => value !== CABECERAS_TARIFAS_NUEVAS[index])) {
-      throw new Error("Las columnas N y O de Reservas están ocupadas.");
-    }
-    const lastColumn = COLUMNA_TARIFAS_NUEVAS + CABECERAS_TARIFAS_NUEVAS.length - 1;
-    const emailHeaders = sheet.getRange(1, COLUMNA_ENVIAR_PAGO, 1, 2);
-    const expected = ["Enviar confirmación de pago", "Confirmación de pago enviada"];
-    if (emailHeaders.isBlank()) {
-      emailHeaders.setValues([expected]).setFontWeight("bold");
-    } else if (emailHeaders.getValues()[0].some((value, index) => value !== expected[index])) {
-      throw new Error("Las columnas P y Q de Reservas están ocupadas.");
-    }
-    const infantsHeader = sheet.getRange("H1");
-    if (infantsHeader.getValue() === "Menores de 3 años") infantsHeader.setValue("Peques (0 a 3 años en la tarifa actual)");
+    prepararColumnas(sheet);
     const existing = new Map();
     const lastRow = sheet.getLastRow();
     if (lastRow > 1) {
-      sheet.getRange(2, 1, lastRow - 1, lastColumn).getValues().forEach((values, index) => {
+      sheet.getRange(2, 1, lastRow - 1, COLUMNA_GMAIL).getValues().forEach((values, index) => {
         existing.set(values[0], {
           row: index + 2, status: values[COLUMNA_ESTADO - 1], gmailStatus: values[COLUMNA_GMAIL - 1],
-          newQuantities: values.slice(COLUMNA_TARIFAS_NUEVAS - 1),
+          young: values[COLUMNA_JOVENES - 1], zero: values[COLUMNA_CANTIDAD_DORSAL_0 - 1],
         });
       });
     }
@@ -186,16 +195,14 @@ function sincronizarReservas(soloSiHayCambios = false) {
           const previous = existing.get(reservation[0]);
           const status = estadoReserva(messageLabels, labels, reservation[8], previous?.gmailStatus);
           const [reference, first, last, email, adults, children, infants, donation, total, young, zero] = reservation;
-          const newQuantities = [young, zero];
           if (previous) {
             if (previous.row) {
               const next = estadoSincronizado(previous.status, status, previous.gmailStatus);
               ajustarEtiqueta(id, messageLabels, statusLabels, next);
               if (previous.status !== next) sheet.getRange(previous.row, COLUMNA_ESTADO).setValue(next);
               if (previous.gmailStatus !== next) sheet.getRange(previous.row, COLUMNA_GMAIL).setValue(next);
-              if (newQuantities.some((value, index) => value !== previous.newQuantities[index])) {
-                sheet.getRange(previous.row, COLUMNA_TARIFAS_NUEVAS, 1, newQuantities.length).setValues([newQuantities]);
-              }
+              if (young !== previous.young) sheet.getRange(previous.row, COLUMNA_JOVENES).setValue(young);
+              if (zero !== previous.zero) sheet.getRange(previous.row, COLUMNA_CANTIDAD_DORSAL_0).setValue(zero);
               existing.set(reservation[0], {});
             }
             continue;
@@ -203,8 +210,8 @@ function sincronizarReservas(soloSiHayCambios = false) {
           ajustarEtiqueta(id, messageLabels, statusLabels, status);
           imported.push([
             reference, new Date(Number(message.internalDate)), first, last, email,
-            adults, children, infants, donation, total, status,
-            "https://mail.google.com/mail/u/0/#all/" + id, status, ...newQuantities,
+            adults, young, children, infants, zero, donation, total, status,
+            "https://mail.google.com/mail/u/0/#all/" + id, status,
           ]);
           existing.set(reference, {});
         }
@@ -213,9 +220,9 @@ function sincronizarReservas(soloSiHayCambios = false) {
     } while (pageToken);
     if (imported.length) {
       const firstRow = sheet.getLastRow() + 1;
-      sheet.getRange(firstRow, 1, imported.length, lastColumn).setValues(imported);
+      sheet.getRange(firstRow, 1, imported.length, COLUMNA_GMAIL).setValues(imported);
       sheet.getRange(firstRow, 2, imported.length, 1).setNumberFormat("dd/MM/yyyy HH:mm");
-      sheet.getRange(firstRow, 9, imported.length, 2).setNumberFormat('0.00 "€"');
+      sheet.getRange(firstRow, COLUMNA_IMPORTES, imported.length, 2).setNumberFormat('0.00 "€"');
     }
     const reservationCount = sheet.getLastRow() - 1;
     if (reservationCount > 0) {
@@ -245,6 +252,13 @@ function ajustarColumnas(sheet, reservationCount, lastColumn) {
     });
   }
   const visible = sheet.getRange(1, 1, reservationCount + 1, lastColumn);
+  const [banding] = visible.getBandings();
+  if (!banding || (banding.getRange().getRow() === 1 && banding.getRange().getColumn() === 1)) {
+    const table = banding ? banding.setRange(visible) : visible.applyRowBanding();
+    table.setHeaderRowColor("#2e4a37").setFirstRowColor("#ffffff").setSecondRowColor("#edf3ee");
+  }
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, lastColumn).setFontWeight("bold").setFontColor("#ffffff").setBackground("#2e4a37");
   visible.setWrap(false);
   SpreadsheetApp.flush();
   sheet.autoResizeColumns(1, lastColumn);

@@ -84,11 +84,11 @@ test("immediately syncs edits to reservation status cells", () => {
       getLastColumn: () => end,
     },
   });
-  edit("Reservas", 1, 11, 11);
-  edit("Otra hoja", 4, 11, 11);
-  edit("Reservas", 4, 2, 10);
-  edit("Reservas", 2, 11, 11);
-  edit("Reservas", 4, 10, 12);
+  edit("Reservas", 1, 13, 13);
+  edit("Otra hoja", 4, 13, 13);
+  edit("Reservas", 4, 2, 12);
+  edit("Reservas", 2, 13, 13);
+  edit("Reservas", 4, 12, 14);
   context.sincronizarGmail();
   assert.deepEqual(calls, [[], [], [true]]);
 });
@@ -105,7 +105,7 @@ test("sends a payment confirmation only after payment and records it once", () =
   };
   const sheet = {
     getRange: (_, column) => column === 17 ? dateCell : {
-      getValues: () => [["CARRERA-0123", "", "", "", "test@example.invalid", 1, 0, 0, 0, 15, status, "", "", 0]],
+      getValues: () => [["CARRERA-0123", "", "María", "García López", "test@example.invalid", 1, 2, 1, 0, 1, 15, 55, status]],
     },
   };
   const selection = {
@@ -138,5 +138,35 @@ test("sends a payment confirmation only after payment and records it once", () =
   context.confirmarPago(selection);
   assert.equal(sent.length, 1);
   assert.match(sent[0], /To: test@example\.invalid\r\nSubject: Pago confirmado - CARRERA-0123/);
+  const body = Buffer.from(sent[0].split("\r\n\r\n")[1], "base64").toString();
+  assert.match(body, /Hola, María García López:/);
+  assert.match(body, /Adultos: 1\r\nJóvenes: 2\r\nNiños: 1/);
+  assert.match(body, /Dorsal 0: 1 · 15,00\s€\r\nImporte recibido: 55,00\s€/);
   assert.ok(recorded);
+});
+
+test("moves whole ticket columns once and preserves the existing status and sent date", () => {
+  const context = vm.createContext({});
+  vm.runInContext(script, context);
+  const headers = [
+    "Referencia", "Fecha de reserva", "Nombre", "Apellidos", "Email", "Adultos", "Niños",
+    "Peques (0 a 3 años en la tarifa actual)", "Dorsal 0 (€)", "Total (€)", "Estado",
+    "Correo en Gmail", "Estado importado de Gmail", "Jóvenes (15 a 25 años)", "Cantidad de Dorsales 0",
+    "Enviar confirmación de pago", "Confirmación de pago enviada",
+  ];
+  const data = ["CARRERA-0123", "", "", "", "", 1, 2, 3, 15, 90, "Pagado", "Abrir correo", "Pagado", 4, 1, true, "04/12/2026"];
+  const moves = [];
+  const sheet = {
+    getLastRow: () => 2,
+    getRange: (_, col) => ({ col, getValues: () => [headers.slice()] }),
+    moveColumns: ({ col }, destination) => {
+      moves.push([col, destination]);
+      for (const row of [headers, data]) row.splice(destination - 1, 0, ...row.splice(col - 1, 1));
+    },
+    isColumnHiddenByUser: (col) => col === 15,
+  };
+  context.prepararColumnas(sheet);
+  context.prepararColumnas(sheet);
+  assert.deepEqual(moves, [[14, 7], [15, 10]]);
+  assert.deepEqual(data.slice(5), [1, 4, 2, 3, 1, 15, 90, "Pagado", "Abrir correo", "Pagado", true, "04/12/2026"]);
 });
