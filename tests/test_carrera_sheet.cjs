@@ -75,6 +75,7 @@ test("immediately syncs edits to reservation status cells", () => {
   vm.runInContext(script, context);
   const calls = [];
   context.sincronizarReservas = (...args) => calls.push(args);
+  context.procesarConfirmacionesPago = () => {};
   const edit = (name, row, start, end) => context.alCambiarEstado({
     range: {
       getSheet: () => ({ getName: () => name }),
@@ -95,28 +96,51 @@ test("immediately syncs edits to reservation status cells", () => {
 
 test("sends a payment confirmation only after payment and records it once", () => {
   let checked = true;
-  let status = "Pendiente de pago";
+  let status = "Pagado";
+  let answer = "NO";
   let recorded;
   const sent = [];
+  const pending = new Map();
+  const values = () => ["CARRERA-0123", "", "María", "García López", "test@example.invalid", 1, 2, 1, 0, 1, 15, 55, status];
   const dateCell = {
     isBlank: () => !recorded,
     setValue: (value) => { recorded = value; return dateCell; },
     setNumberFormat() {},
   };
   const sheet = {
-    getRange: (_, column) => column === 17 ? dateCell : {
-      getValues: () => [["CARRERA-0123", "", "María", "García López", "test@example.invalid", 1, 2, 1, 0, 1, 15, 55, status]],
+    getName: () => "Reservas",
+    getRange: (_, column) => {
+      if (column === 17) return dateCell;
+      if (column === 16) return selection;
+      return { getValues: () => [values()] };
     },
   };
   const selection = {
     getSheet: () => sheet,
     getRow: () => 2,
+    getNumRows: () => 1,
     getValue: () => checked,
+    check: () => { checked = true; return selection; },
     uncheck: () => { checked = false; return selection; },
     setNote() {},
     clearNote() {},
   };
   const context = vm.createContext({
+    SpreadsheetApp: {
+      getActiveSpreadsheet: () => ({ getActiveRange: () => selection, toast() {} }),
+      getUi: () => ({
+        ButtonSet: { YES_NO: "YES_NO" }, Button: { YES: "YES" },
+        alert: (_, message) => {
+          assert.match(message, /María García López\ntest@example\.invalid/);
+          return answer;
+        },
+      }),
+    },
+    PropertiesService: { getScriptProperties: () => ({
+      getProperty: (key) => pending.get(key),
+      setProperty: (key, value) => pending.set(key, value),
+      deleteProperty: (key) => pending.delete(key),
+    }) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
     Gmail: { Users: {
       getProfile: () => ({ emailAddress: "sanpablodelacruz.madrid@gmail.com" }),
@@ -129,13 +153,19 @@ test("sends a payment confirmation only after payment and records it once", () =
     },
   });
   vm.runInContext(script, context);
-  context.confirmarPago(selection);
-  assert.equal(checked, false);
+  context.solicitarConfirmacionPago();
+  assert.equal(pending.size, 0);
+  answer = "YES";
+  context.solicitarConfirmacionPago();
+  const [key, reviewed] = [...pending][0];
+  status = "Pendiente de pago";
+  context.confirmarPago(selection, key, reviewed);
+  assert.equal(pending.size, 0);
   assert.equal(sent.length, 0);
   status = "Pagado";
-  checked = true;
-  context.confirmarPago(selection);
-  context.confirmarPago(selection);
+  context.solicitarConfirmacionPago();
+  context.confirmarPago(selection, key, reviewed);
+  context.confirmarPago(selection, key, reviewed);
   assert.equal(sent.length, 1);
   assert.match(sent[0], /To: test@example\.invalid\r\nSubject: Pago confirmado - CARRERA-0123/);
   const body = Buffer.from(sent[0].split("\r\n\r\n")[1], "base64").toString();

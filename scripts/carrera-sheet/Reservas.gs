@@ -15,10 +15,12 @@ const COLUMNA_ENVIAR_PAGO = 16;
 const COLUMNA_PAGO_ENVIADO = 17;
 const ESTADOS = ["Pendiente de pago", "Pagado", "Listo para recoger", "Dorsales entregados"];
 const HISTORIAL_GMAIL = "ULTIMO_HISTORIAL_GMAIL";
+const CORREO_PENDIENTE = "PAGO_PENDIENTE:";
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Carrera")
     .addItem("Sincronizar ahora", "sincronizarReservas")
+    .addItem("Confirmar envío de pago", "solicitarConfirmacionPago")
     .addToUi();
 }
 
@@ -39,29 +41,99 @@ function alCambiarEstado(event) {
   }
   if (range.getRow() >= 2 && range.getColumn() === COLUMNA_ENVIAR_PAGO &&
       range.getLastRow() === range.getRow() && range.getLastColumn() === range.getColumn() &&
-      (event.value === "TRUE" || event.value === true)) confirmarPago(range);
+      (event.value === "TRUE" || event.value === true)) {
+    range.getSheet().getParent().toast("Revisa la fila y usa Carrera → Confirmar envío de pago.");
+  }
 }
 
-function confirmarPago(selection) {
+function datosPago(values) {
+  const [reference, , first, last, rawEmail, adults, young, children, infants, zero, donation, total, status] = values;
+  const email = String(rawEmail).replace(/^'(?=[=+@-])/, "");
+  if (!/^CARRERA-\d{4,}$/.test(reference) ||
+      !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email) ||
+      !Number.isFinite(total) || total <= 0 || !ESTADOS.slice(1).includes(status)) return null;
+  return { reference, name: [first, last].filter(Boolean).join(" "), email, adults, young, children, infants, zero, donation, total };
+}
+
+function solicitarConfirmacionPago() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const ui = SpreadsheetApp.getUi();
+  const selected = spreadsheet.getActiveRange();
+  if (!selected || selected.getSheet().getName() !== "Reservas" || selected.getRow() < 2 || selected.getNumRows() !== 1) {
+    ui.alert("Selecciona una sola fila de Reservas.");
+    return;
+  }
+  const sheet = selected.getSheet();
+  const row = selected.getRow();
+  const values = () => sheet.getRange(row, 1, 1, COLUMNA_ESTADO).getValues()[0];
+  const payment = datosPago(values());
+  if (!payment || !sheet.getRange(row, COLUMNA_PAGO_ENVIADO).isBlank()) {
+    ui.alert("Selecciona una reserva con pago comprobado, correo válido y confirmación pendiente.");
+    return;
+  }
+  const amount = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(payment.total);
+  const response = ui.alert(
+    "Confirmar envío de pago",
+    `${payment.reference}\n${payment.name}\n${payment.email}\nImporte recibido: ${amount}\n\n¿Enviar el correo?`,
+    ui.ButtonSet.YES_NO,
+  );
+  if (response !== ui.Button.YES) return;
+  const reviewed = JSON.stringify(payment);
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) {
-    selection.uncheck().setNote("La hoja está sincronizando. Marca la casilla de nuevo.");
+    spreadsheet.toast("La hoja está sincronizando. Vuelve a intentarlo.");
     return;
   }
   try {
+    if (JSON.stringify(datosPago(values())) !== reviewed || !sheet.getRange(row, COLUMNA_PAGO_ENVIADO).isBlank()) {
+      spreadsheet.toast("La reserva cambió. Revísala antes de confirmar el envío.");
+      return;
+    }
+    sheet.getRange(row, COLUMNA_ENVIAR_PAGO).check().setNote("Envío confirmado. Pendiente de Gmail.");
+    PropertiesService.getScriptProperties().setProperty(CORREO_PENDIENTE + payment.reference, reviewed);
+    spreadsheet.toast("Envío confirmado. Gmail lo procesará en la próxima sincronización.");
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function procesarConfirmacionesPago() {
+  const properties = PropertiesService.getScriptProperties();
+  const pending = Object.entries(properties.getProperties()).filter(([key]) => key.startsWith(CORREO_PENDIENTE));
+  if (!pending.length) return;
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Reservas");
+  if (!sheet || sheet.getLastRow() < 2) return;
+  const references = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues().flat();
+  for (const [key, payment] of pending) {
+    const index = references.indexOf(key.slice(CORREO_PENDIENTE.length));
+    if (index < 0) {
+      properties.deleteProperty(key);
+      continue;
+    }
+    try {
+      confirmarPago(sheet.getRange(index + 2, COLUMNA_ENVIAR_PAGO), key, payment);
+    } catch (error) {
+      console.error("Error al enviar una confirmación de pago.", error.name);
+    }
+  }
+}
+
+function confirmarPago(selection, key, reviewed) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  const properties = PropertiesService.getScriptProperties();
+  try {
+    if (properties.getProperty(key) !== reviewed) return;
     const sheet = selection.getSheet();
     const row = selection.getRow();
     const sent = sheet.getRange(row, COLUMNA_PAGO_ENVIADO);
     if (!sent.isBlank() || selection.getValue() !== true) return;
-    const [reference, , first, last, rawEmail, adults, young, children, infants, zero, donation, total, status] =
-      sheet.getRange(row, 1, 1, COLUMNA_ESTADO).getValues()[0];
-    const email = String(rawEmail).replace(/^'(?=[=+@-])/, "");
-    if (!/^CARRERA-\d{4,}$/.test(reference) ||
-        !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email) ||
-        !Number.isFinite(total) || total <= 0 || !ESTADOS.slice(1).includes(status)) {
-      selection.uncheck().setNote("Comprueba el correo y marca la reserva como Pagado antes de enviar.");
+    const payment = datosPago(sheet.getRange(row, 1, 1, COLUMNA_ESTADO).getValues()[0]);
+    if (!payment || JSON.stringify(payment) !== reviewed) {
+      selection.setNote("La reserva cambió. Revísala y confirma el envío de nuevo desde el menú Carrera.");
       return;
     }
+    const { reference, name, email, adults, young, children, infants, zero, donation, total } = payment;
     if (Gmail.Users.getProfile("me").emailAddress.toLowerCase() !== CORREO_PARROQUIA) {
       throw new Error("El envío debe realizarse desde el correo de la parroquia.");
     }
@@ -69,7 +141,6 @@ function confirmarPago(selection) {
     const existing = Gmail.Users.Messages.list("me", { q: "in:sent rfc822msgid:" + id, maxResults: 1 });
     if (!existing.messages?.length) {
       const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
-      const name = [first, last].filter(Boolean).join(" ");
       const tickets = [["Adultos", adults], ["Jóvenes", young], ["Niños", children], ["Peques", infants]]
         .filter(([, count]) => Number(count) > 0)
         .map(([label, count]) => `${label}: ${count}`);
@@ -110,11 +181,13 @@ function confirmarPago(selection) {
     selection.uncheck().setNote("No se pudo registrar el envío. Revisa Enviados antes de volver a marcar.");
     throw error;
   } finally {
+    if (properties.getProperty(key) === reviewed) properties.deleteProperty(key);
     lock.releaseLock();
   }
 }
 
 function sincronizarGmail() {
+  procesarConfirmacionesPago();
   sincronizarReservas(true);
 }
 
@@ -259,16 +332,27 @@ function ajustarColumnas(sheet, reservationCount, lastColumn) {
   }
   sheet.setFrozenRows(1);
   sheet.getRange(1, 1, 1, lastColumn).setFontWeight("bold").setFontColor("#ffffff").setBackground("#2e4a37");
-  visible.setWrap(false);
-  SpreadsheetApp.flush();
-  sheet.autoResizeColumns(1, lastColumn);
-  for (let column = 1; column <= lastColumn; column++) {
-    if (column === COLUMNA_GMAIL) continue;
-    sheet.setColumnWidth(column, Math.min(sheet.getColumnWidth(column) + 12, 420));
-  }
-  visible.setWrap(true);
-  SpreadsheetApp.flush();
-  sheet.autoResizeRows(1, reservationCount + 1);
+  visible.setWrap(true).setHorizontalAlignment("center").setVerticalAlignment("middle");
+}
+
+function configurarVistaReservas() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Reservas");
+  sheet.getRange(1, 1, sheet.getLastRow(), CABECERAS.length).setHorizontalAlignment("center").setVerticalAlignment("middle");
+  const status = sheet.getRange("M2:M");
+  const colors = [
+    ["Pendiente de pago", "#fce8c3", "#633b00"],
+    ["Listo para recoger", "#d8eee5", "#14533a"],
+  ];
+  const matches = new Set(colors.map(([label]) => label));
+  const existing = sheet.getConditionalFormatRules().filter((rule) => {
+    const condition = rule.getBooleanCondition();
+    if (!condition || condition.getCriteriaType() !== SpreadsheetApp.BooleanCriteria.TEXT_EQUAL_TO ||
+        !matches.has(condition.getCriteriaValues()[0])) return true;
+    return !rule.getRanges().every((range) => range.getColumn() === COLUMNA_ESTADO && range.getNumColumns() === 1);
+  });
+  const rules = colors.map(([label, background, foreground]) => SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo(label).setBackground(background).setFontColor(foreground).setBold(true).setRanges([status]).build());
+  sheet.setConditionalFormatRules([...rules, ...existing]);
 }
 
 function cuerpoTexto(part) {
