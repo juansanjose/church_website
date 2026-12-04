@@ -1,8 +1,11 @@
 import importlib.util
+import sqlite3
 import unittest
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+from unittest.mock import MagicMock, patch
 
 source = Path(__file__).resolve().parents[1] / "scripts" / "race-reservations.py"
 spec = importlib.util.spec_from_file_location("race_reservations", source)
@@ -81,3 +84,20 @@ class ReservationsTest(unittest.TestCase):
         for field in ("jovenes", "dorsal_cero"):
             with self.subTest(field=field), self.assertRaises(race.InvalidOrder):
                 race.parse_order({**self.form, field: "100"})
+
+    def test_open_donation_and_one_receipt_per_new_reservation(self):
+        order = race.parse_order({**self.form, "adultos": "0", "ninos": "0", "donation_cents": 2300})
+        _, reservation = race.save_order(self.database, order)
+        self.assertEqual(reservation["total_cents"], 2300)
+        self.assertIsNone(reservation["dorsales_cero"])
+        with closing(sqlite3.connect(self.database)) as connection, patch.object(race.smtplib, "SMTP_SSL") as smtp:
+            connection.row_factory = sqlite3.Row
+            mail = MagicMock()
+            smtp.return_value.__enter__.return_value = mail
+            settings = {"host": "localhost", "port": 465, "user": "user", "password": "pass", "sender": race.PARISH_EMAIL}
+            self.assertTrue(race.deliver_pending(connection, settings, None, receipt=True))
+            self.assertFalse(race.deliver_pending(connection, settings, None, receipt=True))
+            message = mail.send_message.call_args.args[0]
+            self.assertEqual(str(message["To"]), self.form["email"])
+            self.assertIn("Dorsal 0: 23,00 €", message.get_content())
+            self.assertIn("El pago está pendiente", message.get_content())

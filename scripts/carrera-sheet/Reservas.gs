@@ -7,6 +7,9 @@ const COLUMNA_ENLACE = 12;
 const COLUMNA_GMAIL = 13;
 const COLUMNA_TARIFAS_NUEVAS = 14;
 const CABECERAS_TARIFAS_NUEVAS = ["Jóvenes (15 a 25 años)", "Cantidad de Dorsales 0"];
+const CORREO_PARROQUIA = "sanpablodelacruz.madrid@gmail.com";
+const COLUMNA_ENVIAR_PAGO = 16;
+const COLUMNA_PAGO_ENVIADO = 17;
 const ESTADOS = ["Pendiente de pago", "Pagado", "Listo para recoger", "Dorsales entregados"];
 const HISTORIAL_GMAIL = "ULTIMO_HISTORIAL_GMAIL";
 
@@ -27,9 +30,77 @@ function instalarSincronizacion() {
 
 function alCambiarEstado(event) {
   const range = event.range;
-  if (range.getSheet().getName() === "Reservas" && range.getLastRow() >= 2 &&
-      range.getColumn() <= COLUMNA_ESTADO && range.getLastColumn() >= COLUMNA_ESTADO) {
+  if (range.getSheet().getName() !== "Reservas" || range.getLastRow() < 2) return;
+  if (range.getColumn() <= COLUMNA_ESTADO && range.getLastColumn() >= COLUMNA_ESTADO) {
     sincronizarReservas();
+  }
+  if (range.getRow() >= 2 && range.getColumn() === COLUMNA_ENVIAR_PAGO &&
+      range.getLastRow() === range.getRow() && range.getLastColumn() === range.getColumn() &&
+      (event.value === "TRUE" || event.value === true)) confirmarPago(range);
+}
+
+function confirmarPago(selection) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    selection.uncheck().setNote("La hoja está sincronizando. Marca la casilla de nuevo.");
+    return;
+  }
+  try {
+    const sheet = selection.getSheet();
+    const row = selection.getRow();
+    const sent = sheet.getRange(row, COLUMNA_PAGO_ENVIADO);
+    if (!sent.isBlank() || selection.getValue() !== true) return;
+    const [reference, , , , rawEmail, adults, children, infants, , total, status, , , young] =
+      sheet.getRange(row, 1, 1, COLUMNA_TARIFAS_NUEVAS).getValues()[0];
+    const email = String(rawEmail).replace(/^'(?=[=+@-])/, "");
+    if (!/^CARRERA-\d{4,}$/.test(reference) ||
+        !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email) ||
+        !Number.isFinite(total) || total <= 0 || !ESTADOS.slice(1).includes(status)) {
+      selection.uncheck().setNote("Comprueba el correo y marca la reserva como Pagado antes de enviar.");
+      return;
+    }
+    if (Gmail.Users.getProfile("me").emailAddress.toLowerCase() !== CORREO_PARROQUIA) {
+      throw new Error("El envío debe realizarse desde el correo de la parroquia.");
+    }
+    const id = `pago.${reference.toLowerCase()}@sanpablodelacruz.com`;
+    const existing = Gmail.Users.Messages.list("me", { q: "in:sent rfc822msgid:" + id, maxResults: 1 });
+    if (!existing.messages?.length) {
+      const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(total);
+      const donationOnly = ![adults, young, children, infants].some(Number);
+      const body = [
+        "Hola,",
+        "",
+        donationOnly ? "Hemos recibido tu donativo para la Carrera Familiar Solidaria." :
+          "Hemos recibido el pago de tu reserva para la Carrera Familiar Solidaria.",
+        `Reserva ${reference} · ${money}`,
+        "",
+        donationOnly ? "Gracias por colaborar con Cáritas parroquial." :
+          "Puedes recoger tus dorsales en la secretaría de la parroquia. Consulta los horarios en la web.",
+        "https://www.sanpablodelacruz.com/carrera-solidaria/",
+        "",
+        "Parroquia San Pablo de la Cruz",
+      ].join("\r\n");
+      const encodedBody = Utilities.base64Encode(body, Utilities.Charset.UTF_8).match(/.{1,76}/g).join("\r\n");
+      const mime = [
+        "From: " + CORREO_PARROQUIA,
+        "To: " + email,
+        "Subject: Pago confirmado - " + reference,
+        "Message-ID: <" + id + ">",
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8",
+        "Content-Transfer-Encoding: base64",
+        "",
+        encodedBody,
+      ].join("\r\n");
+      Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(mime) }, "me");
+    }
+    sent.setValue(new Date()).setNumberFormat("dd/MM/yyyy HH:mm");
+    selection.clearNote();
+  } catch (error) {
+    selection.uncheck().setNote("No se pudo registrar el envío. Revisa Enviados antes de volver a marcar.");
+    throw error;
+  } finally {
+    lock.releaseLock();
   }
 }
 
@@ -48,7 +119,7 @@ function sincronizarReservas(soloSiHayCambios = false) {
       throw new Error("Configura REMITENTE_RESERVAS con la dirección del remitente SMTP.");
     }
     const profile = Gmail.Users.getProfile("me");
-    if (profile.emailAddress.toLowerCase() !== "sanpablodelacruz.madrid@gmail.com") {
+    if (profile.emailAddress.toLowerCase() !== CORREO_PARROQUIA) {
       throw new Error("Ejecuta el proyecto desde la cuenta de Gmail de la parroquia.");
     }
     const historyId = String(profile.historyId || "");
@@ -74,6 +145,13 @@ function sincronizarReservas(soloSiHayCambios = false) {
       throw new Error("Las columnas N y O de Reservas están ocupadas.");
     }
     const lastColumn = COLUMNA_TARIFAS_NUEVAS + CABECERAS_TARIFAS_NUEVAS.length - 1;
+    const emailHeaders = sheet.getRange(1, COLUMNA_ENVIAR_PAGO, 1, 2);
+    const expected = ["Enviar confirmación de pago", "Confirmación de pago enviada"];
+    if (emailHeaders.isBlank()) {
+      emailHeaders.setValues([expected]).setFontWeight("bold");
+    } else if (emailHeaders.getValues()[0].some((value, index) => value !== expected[index])) {
+      throw new Error("Las columnas P y Q de Reservas están ocupadas.");
+    }
     const infantsHeader = sheet.getRange("H1");
     if (infantsHeader.getValue() === "Menores de 3 años") infantsHeader.setValue("Peques (0 a 3 años en la tarifa actual)");
     const existing = new Map();
@@ -143,8 +221,13 @@ function sincronizarReservas(soloSiHayCambios = false) {
     if (reservationCount > 0) {
       const rule = SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(false).build();
       sheet.getRange(2, COLUMNA_ESTADO, reservationCount, 1).setDataValidation(rule);
+      const checkbox = SpreadsheetApp.newDataValidation().requireCheckbox().setAllowInvalid(false).build();
+      const emailControls = sheet.getRange(2, COLUMNA_ENVIAR_PAGO, reservationCount, 1);
+      emailControls.setDataValidation(checkbox);
+      const blankControls = emailControls.getValues().flatMap(([value], index) => value === "" ? ["P" + (index + 2)] : []);
+      if (blankControls.length) sheet.getRangeList(blankControls).setValue(false);
     }
-    ajustarColumnas(sheet, reservationCount, lastColumn);
+    ajustarColumnas(sheet, reservationCount, COLUMNA_PAGO_ENVIADO);
     if (historyId) properties.setProperty(HISTORIAL_GMAIL, historyId);
   } finally {
     lock.releaseLock();

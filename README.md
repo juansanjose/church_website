@@ -80,6 +80,11 @@ delivery state in `/var/lib/church-race/reservations.sqlite3`. Back up that data
 backup command and apply the parish's data retention schedule. Parish staff track payments and
 pickups in Gmail.
 
+New reservations also receive an automatic receipt through the configured parish SMTP account.
+The separate Dorsal 0 form accepts a donation chosen by the participant and uses the same
+reservation service and confirmation page. After checking a payment, staff can send a payment
+confirmation from the parish Gmail account using the checkbox in the reservation sheet.
+
 The form uses the supplied prices and ages: adults 26 and older €15, ages 15–25 €10,
 ages 4–14 €5, and ages 0–3 free. Each optional Dorsal 0 adds €15 and can be reserved
 on its own or alongside participant bibs. Payment details

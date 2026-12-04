@@ -1,0 +1,289 @@
+ y el <script> tal cual.
+  - El formulario envía: tipo=dorsal0, nombre, email, importe, fecha.
+  - Conexión: pega en D0_URL_HOJA (en el <script>, abajo) la misma
+    URL de Google Apps Script que usa el formulario de reservas
+    (hoja «Carrera Familiar Solidaria — Reservas»), o una nueva.
+    El campo «tipo» permite distinguir estas filas.
+    Si D0_URL_HOJA está vacía, el formulario funciona igual en
+    pantalla pero no guarda nada (modo prueba).
+  - Tras enviar se muestran los datos de pago (Bizum y transferencia)
+    con el concepto ya preparado con el nombre de la persona.
+  - Fuentes: Cormorant Garamond + Manrope (Google Fonts), las mismas
+    de la web. Si ya están cargadas, puedes quitar el <link>.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Sección Dorsal 0 ---------- */
+  #dorsal0{
+    --donation-verde:#2E4A37;
+    --donation-texto:#4A4F48;
+    --donation-malva:#A8577A;
+    --donation-oro1:#EBD27A;
+    --donation-oro2:#B8923A;
+    --donation-crema:#FCF7EA;
+    --donation-borde:#EBDDE0;
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--donation-texto);
+    padding:40px 20px;
+    box-sizing:border-box;
+  }
+  #dorsal0 *,#dorsal0 *::before,#dorsal0 *::after{box-sizing:border-box}
+
+  .donation-card{
+    max-width:1180px;margin:0 auto;
+    border:1px solid var(--donation-borde);
+    border-radius:36px;
+    background:
+      radial-gradient(900px 500px at 0% 0%, #F8E6E8 0%, transparent 60%),
+      radial-gradient(900px 600px at 100% 100%, #F8EDD3 0%, transparent 60%),
+      #FDFBF6;
+    padding:64px 56px;
+    display:grid;
+    grid-template-columns:minmax(220px,300px) 1fr;
+    gap:56px;
+    align-items:center;
+  }
+
+  /* Dorsal dibujado */
+  .donation-bib{
+    background:#fff;
+    border:1px solid #E9D9A6;
+    border-radius:22px;
+    padding:28px 22px 26px;
+    text-align:center;
+    transform:rotate(-3.5deg);
+    box-shadow:0 30px 50px -28px rgba(168,87,122,.45);
+    position:relative;
+  }
+  .donation-bib::before,.donation-bib::after{
+    content:"";position:absolute;top:18px;width:12px;height:12px;border-radius:50%;
+    border:1.5px dashed #D9C27A;
+  }
+  .donation-bib::before{left:18px}
+  .donation-bib::after{right:18px}
+  .donation-bib-label{
+    font-size:12px;font-weight:700;letter-spacing:.22em;
+    color:#6E835F;text-transform:uppercase;
+  }
+  .donation-bib-num{
+    font-family:'Manrope',sans-serif;font-weight:800;
+    font-size:112px;line-height:1;color:var(--donation-malva);
+    margin:10px 0 8px;
+  }
+  .donation-bib-foot{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:22px;color:var(--donation-verde);
+  }
+
+  /* Texto */
+  .donation-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#fff;border:1px solid #EFE3E5;border-radius:999px;
+    padding:9px 18px 9px 10px;
+    font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--donation-verde);
+  }
+  .donation-pill i{
+    width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle,#C9A24A 0 4px,#F3E7C7 5px);
+  }
+  .donation-title{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(52px,7vw,84px);line-height:1;color:var(--donation-verde);
+    margin:18px 0 14px;
+  }
+  .donation-title span{font-family:'Manrope',sans-serif;font-weight:800;color:var(--donation-malva);font-size:.78em}
+  .donation-lead{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+    font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:#3E4A3F;
+    margin:0 0 16px;max-width:640px;
+  }
+  .donation-body{font-size:16.5px;line-height:1.7;margin:0 0 28px;max-width:640px}
+
+  /* Formulario */
+  .donation-form{
+    background:rgba(255,255,255,.75);
+    border:1px solid #EFE6D6;border-radius:24px;
+    padding:26px;max-width:640px;
+  }
+  .donation-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .donation-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .donation-field label,.donation-legend{
+    font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--donation-verde);
+  }
+  .donation-field input{
+    font:inherit;font-size:16px;color:var(--donation-verde);
+    padding:13px 16px;border-radius:14px;border:1px solid #E4D9C3;background:#fff;
+    outline:none;transition:border-color .2s, box-shadow .2s;
+  }
+  .donation-field input:focus{border-color:var(--donation-oro2);box-shadow:0 0 0 4px rgba(201,162,74,.18)}
+  .donation-field input[aria-invalid="true"]{border-color:#C0565F}
+
+  .donation-amounts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+  .donation-amounts input{position:absolute;opacity:0;pointer-events:none}
+  .donation-amounts label{
+    cursor:pointer;user-select:none;
+    padding:10px 18px;border-radius:999px;border:1px solid #E4D9C3;background:#fff;
+    font-weight:700;color:var(--donation-verde);font-size:15px;transition:all .15s;
+  }
+  .donation-amounts input:checked + label{
+    background:var(--donation-verde);border-color:var(--donation-verde);color:#fff;
+  }
+  .donation-amounts input:focus-visible + label{box-shadow:0 0 0 4px rgba(201,162,74,.3)}
+  .donation-other{display:none;max-width:200px}
+  .donation-other.is-on{display:flex}
+
+  .donation-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;margin:4px 0 20px}
+  .donation-check input{margin-top:3px;accent-color:var(--donation-verde);width:16px;height:16px}
+  .donation-check a{color:var(--donation-verde)}
+
+  .donation-btn{
+    display:inline-flex;align-items:center;gap:16px;
+    border:0;cursor:pointer;
+    font:inherit;font-size:19px;font-weight:800;color:#1F3326;
+    padding:12px 12px 12px 30px;border-radius:999px;
+    background:linear-gradient(135deg,var(--donation-oro1),var(--donation-oro2));
+    box-shadow:0 14px 28px -14px rgba(150,115,40,.7), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .donation-btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(150,115,40,.8), inset 0 1px 0 rgba(255,255,255,.5)}
+  .donation-btn:active{transform:translateY(0) scale(.98)}
+  .donation-btn[disabled]{opacity:.6;cursor:wait}
+  .donation-btn b{
+    width:44px;height:44px;border-radius:50%;background:#22382A;color:#F3E2A6;
+    display:grid;place-items:center;font-size:18px;
+  }
+  .donation-error{color:#B04A53;font-size:14px;margin:-6px 0 14px;display:none}
+  .donation-error.is-on{display:block}
+
+
+  .donation-amounts label{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .donation-btn{white-space:nowrap}
+
+  /* ---------- PC grande ---------- */
+  @media (min-width:1400px){
+    .donation-card{max-width:1240px;padding:72px 72px;gap:72px;grid-template-columns:320px 1fr}
+  }
+
+  /* ---------- Tablet horizontal / portátil pequeño ---------- */
+  @media (max-width:1100px){
+    .donation-card{grid-template-columns:230px 1fr;gap:40px;padding:52px 40px}
+    .donation-bib-num{font-size:96px}
+  }
+
+  /* ---------- Tablet vertical ---------- */
+  @media (max-width:860px){
+    #dorsal0{padding:32px 20px}
+    .donation-card{grid-template-columns:1fr;padding:44px 36px;gap:32px;border-radius:30px}
+    .donation-bib{max-width:250px;margin:0 auto}
+    .donation-lead,.donation-body,.donation-form{max-width:none}
+    .donation-text{text-align:left}
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width:600px){
+    #dorsal0{padding:20px 12px}
+    .donation-card{padding:36px 20px;gap:28px;border-radius:26px}
+    .donation-bib{max-width:230px;padding:24px 18px 22px}
+    .donation-bib-num{font-size:88px}
+    .donation-bib-label{font-size:11px;letter-spacing:.18em;padding:0 14px}
+    .donation-pill{font-size:12px;letter-spacing:.14em}
+    .donation-body{font-size:15.5px}
+    .donation-row{grid-template-columns:1fr;gap:0}
+    .donation-form{padding:20px 16px;border-radius:20px}
+    .donation-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .donation-amounts label{padding:10px 6px;font-size:15px}
+    .donation-amounts label[for="donation-aotro"]{grid-column:span 2}
+    .donation-other{max-width:none}
+    .donation-btn{width:100%;justify-content:space-between;font-size:17px;padding-left:24px;gap:12px}
+    .donation-btn b{width:42px;height:42px}
+  }
+
+  /* Móvil muy estrecho */
+  @media (max-width:360px){
+    .donation-amounts{grid-template-columns:repeat(2,1fr)}
+    .donation-amounts label[for="donation-aotro"]{grid-column:span 2}
+    .donation-btn{font-size:16px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    #dorsal0 *{transition:none!important;scroll-behavior:auto!important}
+  }
+
+  /* =========== VERSIÓN COMPACTA (sección baja) =========== */
+  #dorsal0{padding:28px 20px}
+  .donation-card{
+    max-width:1180px;padding:32px 36px;border-radius:28px;
+    grid-template-columns:130px minmax(0,1fr) minmax(0,1.15fr);
+    gap:32px;align-items:center;
+  }
+  .donation-bib{padding:16px 10px 14px;border-radius:16px}
+  .donation-bib::before,.donation-bib::after{top:10px;width:8px;height:8px}
+  .donation-bib::before{left:10px}.donation-bib::after{right:10px}
+  .donation-bib-label{font-size:8.5px;letter-spacing:.16em;padding:0 10px}
+  .donation-bib-num{font-size:62px;margin:6px 0 4px}
+  .donation-bib-foot{font-size:15px}
+  .donation-pill{font-size:11px;padding:6px 14px 6px 8px;gap:8px}
+  .donation-pill i{width:14px;height:14px;background:radial-gradient(circle,#C9A24A 0 3px,#F3E7C7 4px)}
+  .donation-title{font-size:46px;margin:10px 0 8px}
+  .donation-lead{font-size:19px;line-height:1.3;margin:0 0 8px}
+  .donation-body{font-size:14px;line-height:1.55;margin:0}
+  .donation-form{padding:18px;border-radius:18px;max-width:none}
+  .donation-row{gap:10px}
+  .donation-field{gap:4px;margin-bottom:10px}
+  .donation-field label,.donation-legend{font-size:10.5px}
+  .donation-field input{padding:10px 13px;border-radius:11px;font-size:16px}
+  .donation-amounts{gap:6px;margin:6px 0 10px}
+  .donation-amounts label{min-height:36px;padding:6px 13px;font-size:14px}
+  .donation-other{max-width:160px}
+  .donation-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .donation-check{margin:0;font-size:12.5px}
+  .donation-btn{font-size:15.5px;padding:7px 7px 7px 20px;gap:12px}
+  .donation-btn b{width:34px;height:34px;font-size:15px}
+  .donation-error{margin:0 0 10px}
+
+
+  @media (max-width:1100px){
+    .donation-card{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:28px;gap:28px}
+    .donation-bib{display:none}
+  }
+  @media (max-width:760px){
+    #dorsal0{padding:20px 12px}
+    .donation-card{grid-template-columns:1fr;padding:26px 18px;gap:18px;border-radius:22px}
+    .donation-title{font-size:40px;margin:8px 0 6px}
+    .donation-lead{font-size:18px}
+    .donation-body{font-size:13.5px}
+    .donation-form{padding:14px}
+    .donation-row{grid-template-columns:1fr;gap:0}
+    .donation-amounts{display:flex;flex-wrap:wrap}
+    .donation-amounts label{padding:6px 12px}
+    .donation-amounts label[for="donation-aotro"]{grid-column:auto}
+    .donation-foot{flex-direction:column;align-items:stretch}
+    .donation-btn{width:100%;justify-content:space-between}
+  }
+  /* Botón amarillo pastel (mismo estilo que «Quiero mis dorsales») */
+  .donation-btn{
+    background:linear-gradient(180deg,#FCF0BC 0%,#F3DD86 100%);
+    color:#22382A;
+    border:1.5px solid #FFF8DC;
+    box-shadow:0 4px 0 #E3C770, 0 14px 24px -14px rgba(180,150,60,.55), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .donation-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 #E3C770, 0 18px 26px -14px rgba(180,150,60,.6), inset 0 1px 0 rgba(255,255,255,.7)}
+  .donation-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #E3C770, 0 8px 14px -10px rgba(180,150,60,.5), inset 0 1px 0 rgba(255,255,255,.7)}
+  .donation-btn b{background:#FDF7E1;color:#22382A}
+  /* Detalles en amarillo pastel (estética de la nueva web) */
+  #dorsal0{--donation-oro1:#FCF0BC;--donation-oro2:#E8CC6A}
+  .donation-pill i{background:radial-gradient(circle,#E8CC6A 0 3px,#FCF0BC 4px)}
+  .donation-bib{border-color:#F3DD86}
+  .donation-bib::before,.donation-bib::after{border-color:#EED477}
+  .donation-field input:focus{border-color:#E8CC6A;box-shadow:0 0 0 4px rgba(243,221,134,.35)}
+  .donation-amounts input:focus-visible + label{box-shadow:0 0 0 4px rgba(243,221,134,.5)}
+
+  #dorsal0{padding-inline:0}
+  #dorsal0 .donation-card{max-width:none}
+  #dorsal0 .donation-error:not([hidden]){display:block}
+  #dorsal0 [hidden]{display:none!important}
+  #dorsal0 button:disabled{cursor:default;opacity:.65}

@@ -57,7 +57,7 @@ def parse_order(data):
         if any(ord(char) < 32 or ord(char) == 127 or 0xD800 <= ord(char) <= 0xDFFF for char in value):
             raise InvalidOrder("Revisa los datos de contacto.")
         order[field] = value.strip()
-    if not re.fullmatch(r"[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+", order["email"]):
+    if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", order["email"]):
         raise InvalidOrder("Introduce un correo electrónico válido.")
     try:
         order["request_id"] = str(UUID(data["request_id"]))
@@ -108,7 +108,9 @@ def initialize(database):
                 total_cents INTEGER NOT NULL,
                 created_at INTEGER NOT NULL,
                 email_sent INTEGER,
-                next_attempt INTEGER NOT NULL DEFAULT 0
+                next_attempt INTEGER NOT NULL DEFAULT 0,
+                receipt_sent INTEGER,
+                receipt_next_attempt INTEGER
             )
         """)
         columns = {column[1] for column in connection.execute("PRAGMA table_info(reservations)")}
@@ -118,6 +120,10 @@ def initialize(database):
             connection.execute("ALTER TABLE reservations ADD COLUMN jovenes INTEGER NOT NULL DEFAULT 0")
         if "dorsales_cero" not in columns:
             connection.execute("ALTER TABLE reservations ADD COLUMN dorsales_cero INTEGER")
+        if "receipt_sent" not in columns:
+            connection.execute("ALTER TABLE reservations ADD COLUMN receipt_sent INTEGER")
+        if "receipt_next_attempt" not in columns:
+            connection.execute("ALTER TABLE reservations ADD COLUMN receipt_next_attempt INTEGER")
 
 
 def save_order(database, order):
@@ -139,8 +145,8 @@ def save_order(database, order):
             return 429, {"error": BUSY}
         inserted = connection.execute("""
             INSERT INTO reservations
-                (request_id, nombre, apellidos, email, adultos, jovenes, ninos, menores, donation_cents, dorsales_cero, total_cents, created_at)
-            VALUES (:request_id, :nombre, :apellidos, :email, :adultos, :jovenes, :ninos, :menores, :donation_cents, :dorsales_cero, :total_cents, :created_at)
+                (request_id, nombre, apellidos, email, adultos, jovenes, ninos, menores, donation_cents, dorsales_cero, total_cents, created_at, receipt_next_attempt)
+            VALUES (:request_id, :nombre, :apellidos, :email, :adultos, :jovenes, :ninos, :menores, :donation_cents, :dorsales_cero, :total_cents, :created_at, 0)
         """, {**order, "created_at": now})
         return 201, connection.execute(
             "SELECT * FROM reservations WHERE id = ?", (inserted.lastrowid,)
@@ -191,6 +197,61 @@ def make_message(order, sender):
     return message
 
 
+def make_receipt(order, sender):
+    message = EmailMessage()
+    message["From"] = sender
+    message["To"] = order["email"]
+    message["Reply-To"] = PARISH_EMAIL
+    message["Subject"] = f"Reserva recibida · {reference(order)}"
+    message["Message-ID"] = f"<{order['request_id']}.recibo.carrera@sanpablodelacruz.com>"
+    lines = [f"Hola, {order['nombre']}:",
+             "", "Hemos recibido tu reserva para la Carrera Familiar Solidaria.", ""]
+    lines.extend(f"{label if field != 'menores' else 'Peques'}: {order[field]}"
+                 for field, label, _ in CATEGORIES if order[field])
+    if order["donation_cents"]:
+        lines.append(f"Dorsal 0: {amount(order['donation_cents'])}")
+    lines.extend(("", f"Total: {amount(order['total_cents'])}"))
+    if order["total_cents"]:
+        lines.extend((
+            "El pago está pendiente.",
+            f"Concepto para Bizum o transferencia: {payment_concept(order)}",
+            "Consulta los datos de Bizum y transferencia en el enlace de la carrera.",
+            "También puedes pagar en la secretaría de la parroquia.",
+        ))
+    else:
+        lines.append("No tienes que hacer ningún pago.")
+    lines.extend(("", "https://www.sanpablodelacruz.com/carrera-solidaria/",
+                  "", "Parroquia San Pablo de la Cruz"))
+    message.set_content("\n".join(lines))
+    return message
+
+
+def deliver_pending(connection, smtp, security, *, receipt):
+    sent = "receipt_sent" if receipt else "email_sent"
+    next_attempt = "receipt_next_attempt" if receipt else "next_attempt"
+    order = connection.execute(f"""
+        SELECT * FROM reservations
+        WHERE {sent} IS NULL AND {next_attempt} <= ? ORDER BY id LIMIT 1
+    """, (int(time()),)).fetchone()
+    if not order:
+        return False
+    build_message = make_receipt if receipt else make_message
+    try:
+        with smtplib.SMTP_SSL(smtp["host"], smtp["port"], timeout=15, context=security) as mail:
+            mail.login(smtp["user"], smtp["password"])
+            mail.send_message(build_message(order, smtp["sender"]))
+            connection.execute(f"UPDATE reservations SET {sent} = ? WHERE id = ?",
+                               (int(time()), order["id"]))
+            connection.commit()
+    except (OSError, smtplib.SMTPException, ValueError) as failure:
+        logging.warning("Could not deliver race %s (%s). Retrying in 10 minutes.",
+                        "receipt" if receipt else "notification", type(failure).__name__)
+        with connection:
+            connection.execute(f"UPDATE reservations SET {next_attempt} = ? WHERE id = ?",
+                               (int(time()) + 600, order["id"]))
+    return True
+
+
 def send_notifications(database, smtp, signal):
     security = ssl.create_default_context()
     while True:
@@ -198,28 +259,10 @@ def send_notifications(database, smtp, signal):
         try:
             with closing(sqlite3.connect(database)) as connection, connection:
                 connection.row_factory = sqlite3.Row
-                order = connection.execute("""
-                    SELECT * FROM reservations
-                    WHERE email_sent IS NULL AND next_attempt <= ? ORDER BY id LIMIT 1
-                """, (int(time()),)).fetchone()
-                if order:
-                    with smtplib.SMTP_SSL(smtp["host"], smtp["port"], timeout=15, context=security) as mail:
-                        mail.login(smtp["user"], smtp["password"])
-                        mail.send_message(make_message(order, smtp["sender"]))
-                        connection.execute(
-                            "UPDATE reservations SET email_sent = ? WHERE id = ?",
-                            (int(time()), order["id"]),
-                        )
-                        connection.commit()
+                notified = deliver_pending(connection, smtp, security, receipt=False)
+                receipted = deliver_pending(connection, smtp, security, receipt=True)
+                if notified or receipted:
                     continue
-        except (OSError, smtplib.SMTPException) as failure:
-            logging.warning("Could not deliver race notification (%s). Retrying in 10 minutes.",
-                            type(failure).__name__)
-            with closing(sqlite3.connect(database)) as connection, connection:
-                connection.execute(
-                    "UPDATE reservations SET next_attempt = ? WHERE email_sent IS NULL",
-                    (int(time()) + 600,),
-                )
         except sqlite3.Error:
             logging.exception("Could not check pending race notifications")
         signal.wait(timeout=60)
@@ -277,6 +320,7 @@ class ReservationHandler(BaseHTTPRequestHandler):
         self.reply(status, {
             "reference": reference(saved),
             "payment_concept": payment_concept(saved),
+            "firstName": saved["nombre"],
             "total_cents": saved["total_cents"],
             "dorsal_cero": saved["donation_cents"] > 0 and not any(saved[field] for field, _, _ in CATEGORIES),
         })

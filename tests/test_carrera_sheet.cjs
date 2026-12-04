@@ -78,6 +78,7 @@ test("immediately syncs edits to reservation status cells", () => {
   const edit = (name, row, start, end) => context.alCambiarEstado({
     range: {
       getSheet: () => ({ getName: () => name }),
+      getRow: () => row,
       getLastRow: () => row,
       getColumn: () => start,
       getLastColumn: () => end,
@@ -90,4 +91,52 @@ test("immediately syncs edits to reservation status cells", () => {
   edit("Reservas", 4, 10, 12);
   context.sincronizarGmail();
   assert.deepEqual(calls, [[], [], [true]]);
+});
+
+test("sends a payment confirmation only after payment and records it once", () => {
+  let checked = true;
+  let status = "Pendiente de pago";
+  let recorded;
+  const sent = [];
+  const dateCell = {
+    isBlank: () => !recorded,
+    setValue: (value) => { recorded = value; return dateCell; },
+    setNumberFormat() {},
+  };
+  const sheet = {
+    getRange: (_, column) => column === 17 ? dateCell : {
+      getValues: () => [["CARRERA-0123", "", "", "", "test@example.invalid", 1, 0, 0, 0, 15, status, "", "", 0]],
+    },
+  };
+  const selection = {
+    getSheet: () => sheet,
+    getRow: () => 2,
+    getValue: () => checked,
+    uncheck: () => { checked = false; return selection; },
+    setNote() {},
+    clearNote() {},
+  };
+  const context = vm.createContext({
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    Gmail: { Users: {
+      getProfile: () => ({ emailAddress: "sanpablodelacruz.madrid@gmail.com" }),
+      Messages: { list: () => ({}), send: ({ raw }) => sent.push(Buffer.from(raw, "base64url").toString()) },
+    } },
+    Utilities: {
+      Charset: { UTF_8: "UTF-8" },
+      base64Encode: (value) => Buffer.from(value).toString("base64"),
+      base64EncodeWebSafe: (value) => Buffer.from(value).toString("base64url"),
+    },
+  });
+  vm.runInContext(script, context);
+  context.confirmarPago(selection);
+  assert.equal(checked, false);
+  assert.equal(sent.length, 0);
+  status = "Pagado";
+  checked = true;
+  context.confirmarPago(selection);
+  context.confirmarPago(selection);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0], /To: test@example\.invalid\r\nSubject: Pago confirmado - CARRERA-0123/);
+  assert.ok(recorded);
 });

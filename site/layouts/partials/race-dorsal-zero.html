@@ -1,0 +1,60 @@
+<section id="dorsal0" aria-labelledby="donation-title">
+  <div class="wrap">
+    <div class="donation-card">
+
+      <div class="donation-bib" aria-hidden="true">
+        <div class="donation-bib-label">Dorsal solidario</div>
+        <div class="donation-bib-num">0</div>
+        <div class="donation-bib-foot">Cáritas parroquial</div>
+      </div>
+
+      <div class="donation-text">
+        <span class="donation-pill"><i></i>¿NO PUEDES VENIR?</span>
+        <h2 class="donation-title" id="donation-title">Dorsal <span>0</span></h2>
+        <p class="donation-lead">Para quienes no pueden participar pero quieren contribuir igualmente con su donativo para ayudar.</p>
+        <p class="donation-body">La aportación es libre y, como el resto de dorsales, se entrega íntegramente a Cáritas parroquial. Aunque no estés el día 13, también formarás parte de esta carrera.</p>
+      </div>
+
+      <div class="donation-action">
+
+        <form class="donation-form" id="donation-form" aria-label="Reserva de Dorsal 0" action="/api/carrera/reservas" method="post">
+          <div class="donation-row">
+            <div class="donation-field">
+              <label for="donation-nombre">Nombre y apellidos</label>
+              <input id="donation-nombre" name="nombre" type="text" autocomplete="name" maxlength="181" required>
+            </div>
+            <div class="donation-field">
+              <label for="donation-email">Email</label>
+              <input id="donation-email" name="email" maxlength="254" type="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <span class="donation-legend" id="donation-legend">Tu aportación</span>
+          <div class="donation-amounts" role="radiogroup" aria-labelledby="donation-legend">
+            <input type="radio" name="importe_op" id="donation-a5" value="5"><label for="donation-a5">5 €</label>
+            <input type="radio" name="importe_op" id="donation-a10" value="10"><label for="donation-a10">10 €</label>
+            <input type="radio" name="importe_op" id="donation-a15" value="15" checked><label for="donation-a15">15 €</label>
+            <input type="radio" name="importe_op" id="donation-a25" value="25"><label for="donation-a25">25 €</label>
+            <input type="radio" name="importe_op" id="donation-aotro" value="otro"><label for="donation-aotro">Otra cantidad</label>
+          </div>
+          <div class="donation-field donation-other" id="donation-other">
+            <label for="donation-otro">Importe (€)</label>
+            <input id="donation-otro" name="importe_otro" type="number" min="1" max="9999" step="1" disabled inputmode="numeric" placeholder="Ej. 20">
+          </div>
+
+          <p class="donation-error" id="donation-error" role="alert" hidden></p>
+          <div hidden><label for="donation-website">Sitio web</label><input id="donation-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="donation-foot">
+          <label class="donation-check">
+            <input type="checkbox" id="donation-priv" name="privacy" value="yes" required>
+            <span>He leído y acepto la <a href="https://www.sanpablodelacruz.com/politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span>
+          </label>
+
+          <button class="donation-btn" type="submit" id="donation-submit" disabled><span id="donation-submit-label">Quiero un Dorsal 0</span> <b aria-hidden="true">↗</b></button>
+          </div>
+        </form>
+        <p id="donation-saved" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
