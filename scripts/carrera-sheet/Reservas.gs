@@ -368,19 +368,26 @@ function configurarVistaReservas() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Reservas");
   sheet.getRange(1, 1, sheet.getLastRow(), CABECERAS.length).setHorizontalAlignment("center").setVerticalAlignment("middle");
   const status = sheet.getRange("M2:M");
+  const checked = "=$P2=TRUE";
   const colors = [
     ["Pendiente de pago", "#fce8c3", "#633b00"],
+    ["Pagado", "#dce9fb", "#174578"],
     ["Listo para recoger", "#d8eee5", "#14533a"],
   ];
   const matches = new Set(colors.map(([label]) => label));
   const existing = sheet.getConditionalFormatRules().filter((rule) => {
     const condition = rule.getBooleanCondition();
-    if (!condition || condition.getCriteriaType() !== SpreadsheetApp.BooleanCriteria.TEXT_EQUAL_TO ||
-        !matches.has(condition.getCriteriaValues()[0])) return true;
-    return !rule.getRanges().every((range) => range.getColumn() === COLUMNA_ESTADO && range.getNumColumns() === 1);
+    if (!condition) return true;
+    const type = condition.getCriteriaType();
+    const [value] = condition.getCriteriaValues();
+    const column = type === SpreadsheetApp.BooleanCriteria.TEXT_EQUAL_TO && matches.has(value) ? COLUMNA_ESTADO :
+      type === SpreadsheetApp.BooleanCriteria.CUSTOM_FORMULA && value === checked ? COLUMNA_ENVIAR_PAGO : null;
+    return !column || !rule.getRanges().every((range) => range.getColumn() === column && range.getNumColumns() === 1);
   });
   const rules = colors.map(([label, background, foreground]) => SpreadsheetApp.newConditionalFormatRule()
     .whenTextEqualTo(label).setBackground(background).setFontColor(foreground).setBold(true).setRanges([status]).build());
+  rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(checked)
+    .setBackground("#d8eee5").setFontColor("#14533a").setRanges([sheet.getRange("P2:P")]).build());
   sheet.setConditionalFormatRules([...rules, ...existing]);
 }
 
