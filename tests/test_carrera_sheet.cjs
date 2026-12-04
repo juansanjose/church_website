@@ -118,7 +118,9 @@ test("sends a payment confirmation only after payment and records it once", () =
   const selection = {
     getSheet: () => sheet,
     getRow: () => 2,
+    getColumn: () => 16,
     getNumRows: () => 1,
+    getNumColumns: () => 1,
     getValue: () => checked,
     check: () => { checked = true; return selection; },
     uncheck: () => { checked = false; return selection; },
@@ -153,10 +155,12 @@ test("sends a payment confirmation only after payment and records it once", () =
     },
   });
   vm.runInContext(script, context);
-  context.solicitarConfirmacionPago();
+  context.onEdit({ range: selection, value: "TRUE" });
+  assert.equal(checked, false);
   assert.equal(pending.size, 0);
   answer = "YES";
-  context.solicitarConfirmacionPago();
+  checked = true;
+  context.onEdit({ range: selection, value: "TRUE" });
   const [key, reviewed] = [...pending][0];
   status = "Pendiente de pago";
   context.confirmarPago(selection, key, reviewed);

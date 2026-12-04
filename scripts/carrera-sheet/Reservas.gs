@@ -39,10 +39,18 @@ function alCambiarEstado(event) {
   if (range.getColumn() <= COLUMNA_ESTADO && range.getLastColumn() >= COLUMNA_ESTADO) {
     sincronizarReservas();
   }
-  if (range.getRow() >= 2 && range.getColumn() === COLUMNA_ENVIAR_PAGO &&
-      range.getLastRow() === range.getRow() && range.getLastColumn() === range.getColumn() &&
-      (event.value === "TRUE" || event.value === true)) {
-    range.getSheet().getParent().toast("Revisa la fila y usa Carrera → Confirmar envío de pago.");
+}
+
+function onEdit(event) {
+  const range = event.range;
+  if (range.getSheet().getName() !== "Reservas" || range.getRow() < 2 ||
+      range.getColumn() !== COLUMNA_ENVIAR_PAGO || range.getNumRows() !== 1 ||
+      range.getNumColumns() !== 1 || (event.value !== "TRUE" && event.value !== true)) return;
+  try {
+    pedirConfirmacionPago(range, true);
+  } catch (error) {
+    event.source.toast("Si no aparece la confirmación, usa Carrera → Confirmar envío de pago.");
+    console.error("No se pudo abrir la confirmación desde la casilla.", error.name);
   }
 }
 
@@ -56,19 +64,32 @@ function datosPago(values) {
 }
 
 function solicitarConfirmacionPago() {
+  pedirConfirmacionPago(SpreadsheetApp.getActiveSpreadsheet().getActiveRange(), false);
+}
+
+function pedirConfirmacionPago(selected, fromCheckbox) {
   const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
   const ui = SpreadsheetApp.getUi();
-  const selected = spreadsheet.getActiveRange();
   if (!selected || selected.getSheet().getName() !== "Reservas" || selected.getRow() < 2 || selected.getNumRows() !== 1) {
     ui.alert("Selecciona una sola fila de Reservas.");
     return;
   }
   const sheet = selected.getSheet();
   const row = selected.getRow();
+  const checkbox = sheet.getRange(row, COLUMNA_ENVIAR_PAGO);
+  const sent = sheet.getRange(row, COLUMNA_PAGO_ENVIADO);
   const values = () => sheet.getRange(row, 1, 1, COLUMNA_ESTADO).getValues()[0];
+  if (fromCheckbox && checkbox.getValue() !== true) return;
   const payment = datosPago(values());
-  if (!payment || !sheet.getRange(row, COLUMNA_PAGO_ENVIADO).isBlank()) {
+  if (!payment || !sent.isBlank()) {
+    if (fromCheckbox && sent.isBlank()) checkbox.uncheck();
     ui.alert("Selecciona una reserva con pago comprobado, correo válido y confirmación pendiente.");
+    return;
+  }
+  const properties = PropertiesService.getScriptProperties();
+  const key = CORREO_PENDIENTE + payment.reference;
+  if (properties.getProperty(key)) {
+    spreadsheet.toast("Esta confirmación ya está pendiente de Gmail.");
     return;
   }
   const amount = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(payment.total);
@@ -77,7 +98,8 @@ function solicitarConfirmacionPago() {
     `${payment.reference}\n${payment.name}\n${payment.email}\nImporte recibido: ${amount}\n\n¿Enviar el correo?`,
     ui.ButtonSet.YES_NO,
   );
-  if (response !== ui.Button.YES) return;
+  const confirmed = response === ui.Button.YES;
+  if (!confirmed && !fromCheckbox) return;
   const reviewed = JSON.stringify(payment);
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) {
@@ -85,12 +107,19 @@ function solicitarConfirmacionPago() {
     return;
   }
   try {
-    if (JSON.stringify(datosPago(values())) !== reviewed || !sheet.getRange(row, COLUMNA_PAGO_ENVIADO).isBlank()) {
+    if (properties.getProperty(key) || !sent.isBlank()) return;
+    if (JSON.stringify(datosPago(values())) !== reviewed) {
       spreadsheet.toast("La reserva cambió. Revísala antes de confirmar el envío.");
       return;
     }
-    sheet.getRange(row, COLUMNA_ENVIAR_PAGO).check().setNote("Envío confirmado. Pendiente de Gmail.");
-    PropertiesService.getScriptProperties().setProperty(CORREO_PENDIENTE + payment.reference, reviewed);
+    if (!confirmed) {
+      checkbox.uncheck();
+      checkbox.clearNote();
+      return;
+    }
+    if (fromCheckbox && checkbox.getValue() !== true) return;
+    checkbox.check().setNote("Envío confirmado. Pendiente de Gmail.");
+    properties.setProperty(key, reviewed);
     spreadsheet.toast("Envío confirmado. Gmail lo procesará en la próxima sincronización.");
   } finally {
     lock.releaseLock();
