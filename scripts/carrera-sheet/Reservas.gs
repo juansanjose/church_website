@@ -222,7 +222,6 @@ function sincronizarReservas(soloSiHayCambios = false) {
       const firstRow = sheet.getLastRow() + 1;
       sheet.getRange(firstRow, 1, imported.length, COLUMNA_GMAIL).setValues(imported);
       sheet.getRange(firstRow, 2, imported.length, 1).setNumberFormat("dd/MM/yyyy HH:mm");
-      sheet.getRange(firstRow, COLUMNA_IMPORTES, imported.length, 2).setNumberFormat('0.00 "€"');
     }
     const reservationCount = sheet.getLastRow() - 1;
     if (reservationCount > 0) {
@@ -243,6 +242,7 @@ function sincronizarReservas(soloSiHayCambios = false) {
 
 function ajustarColumnas(sheet, reservationCount, lastColumn) {
   if (reservationCount > 0) {
+    sheet.getRange(2, COLUMNA_IMPORTES, reservationCount, 2).setNumberFormat("0.00");
     const links = sheet.getRange(2, COLUMNA_ENLACE, reservationCount, 1).getValues();
     links.forEach(([url], index) => {
       if (typeof url === "string" && url.startsWith("https://mail.google.com/mail/u/0/#all/")) {
