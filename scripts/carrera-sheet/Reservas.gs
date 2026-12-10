@@ -332,6 +332,7 @@ function sincronizarReservas(soloSiHayCambios = false) {
       pageToken = result.nextPageToken;
     } while (pageToken);
     if (imported.length) {
+      imported.sort(([left], [right]) => left.localeCompare(right, "es", { numeric: true }));
       const firstRow = sheet.getLastRow() + 1;
       sheet.getRange(firstRow, 1, imported.length, COLUMNA_GMAIL).setValues(imported);
       sheet.getRange(firstRow, 2, imported.length, 1).setNumberFormat("dd/MM/yyyy HH:mm");

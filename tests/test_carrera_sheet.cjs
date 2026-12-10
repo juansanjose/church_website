@@ -70,7 +70,7 @@ test("Gmail updates touch only competing reservation labels", () => {
   assert.equal(JSON.stringify(changes), JSON.stringify([[{ addLabelIds: ["paid"], removeLabelIds: ["pending"] }, "me", "thread"]]));
 });
 
-test("reads metadata for imported reservations and full content for new ones", () => {
+test("reads metadata for imported reservations and appends new ones in reference order", () => {
   const reads = [];
   const writes = [];
   const updates = [];
@@ -82,7 +82,7 @@ test("reads metadata for imported reservations and full content for new ones", (
   const sheet = {
     getLastRow: () => 2 + writes.length,
     getRange: (row, column) => ({
-      getValues: () => column === 16 ? [[false], [false]] : [previous],
+      getValues: () => column === 16 ? [[false], [false], [false]] : [previous],
       setValue: value => updates.push([row, column, value]),
       setValues: values => writes.push(...values),
       setNumberFormat() {},
@@ -98,12 +98,12 @@ test("reads metadata for imported reservations and full content for new ones", (
       getProfile: () => ({ emailAddress: "sanpablodelacruz.madrid@gmail.com" }),
       Labels: { list: () => ({ labels: [{ id: "pending", name: "Pendiente de pago" }, { id: "paid", name: "Pagado" }] }) },
       Messages: {
-        list: () => ({ messages: [{ id: "1", threadId: "abc1" }, { id: "2", threadId: "abc2" }] }),
+        list: () => ({ messages: [{ id: "1", threadId: "abc1" }, { id: "3", threadId: "abc3" }, { id: "2", threadId: "abc2" }] }),
         get: (_, id, { format }) => {
           reads.push([id, format]);
           return { internalDate: "0", labelIds: [id === "1" ? "paid" : "pending"], payload: { headers: [
             { name: "From", value: "test@example.invalid" }, { name: "Subject", value: `[Carrera] CARRERA-000${id} | Prueba` },
-          ], body: { data: format === "full" ? body : "" } } };
+          ], body: { data: format === "full" ? body.replace("CARRERA-0002", `CARRERA-000${id}`) : "" } } };
         },
       },
     } },
@@ -113,10 +113,9 @@ test("reads metadata for imported reservations and full content for new ones", (
   context.ajustarColumnas = () => {};
   context.cuerpoTexto = payload => payload.body.data;
   context.sincronizarReservas();
-  assert.deepEqual(reads, [["1", "metadata"], ["2", "full"]]);
+  assert.deepEqual(reads, [["1", "metadata"], ["3", "full"], ["2", "full"]]);
   assert.deepEqual(updates, [[2, 13, "Pagado"], [2, 15, "Pagado"]]);
-  assert.equal(writes.length, 1);
-  assert.equal(writes[0][0], "CARRERA-0002");
+  assert.deepEqual(writes.map(row => row[0]), ["CARRERA-0002", "CARRERA-0003"]);
   assert.equal(writes[0][10], 12);
   assert.match(writes[0][13], /#all\/abc2$/);
 });
