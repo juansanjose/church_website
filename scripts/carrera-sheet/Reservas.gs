@@ -266,12 +266,20 @@ function sincronizarReservas(soloSiHayCambios = false) {
     const sheet = spreadsheet.getSheetByName("Reservas") || spreadsheet.insertSheet("Reservas");
     prepararColumnas(sheet);
     const existing = new Map();
+    const importedThreads = new Set();
     const lastRow = sheet.getLastRow();
     if (lastRow > 1) {
       sheet.getRange(2, 1, lastRow - 1, COLUMNA_GMAIL).getValues().forEach((values, index) => {
+        const threadId = /^https:\/\/mail\.google\.com\/mail\/u\/0\/#all\/([\da-f]+)$/i.exec(values[COLUMNA_ENLACE - 1])?.[1];
+        const young = values[COLUMNA_JOVENES - 1];
+        const zero = values[COLUMNA_CANTIDAD_DORSAL_0 - 1];
+        const total = values[COLUMNA_IMPORTES];
+        if (threadId && Number.isFinite(total) && young !== "" && (zero !== "" || !values[COLUMNA_IMPORTES - 1])) {
+          importedThreads.add(threadId);
+        }
         existing.set(values[0], {
           row: index + 2, status: values[COLUMNA_ESTADO - 1], gmailStatus: values[COLUMNA_GMAIL - 1],
-          young: values[COLUMNA_JOVENES - 1], zero: values[COLUMNA_CANTIDAD_DORSAL_0 - 1],
+          threadId, young, zero, total,
         });
       });
     }
@@ -281,42 +289,45 @@ function sincronizarReservas(soloSiHayCambios = false) {
     const statusLabels = new Map([...labels].filter(([, name]) => ESTADOS.includes(name)).map(([id, name]) => [name, id]));
     let pageToken;
     const imported = [];
+    const q = "from:" + sender + " subject:CARRERA {to:" + CORREO_PARROQUIA + " to:sanpablodelacruz@gmail.com}";
     do {
-      const result = Gmail.Users.Threads.list("me", { q: "from:" + sender + " subject:CARRERA", maxResults: 100, pageToken });
-      for (const { id } of result.threads || []) {
-        const thread = Gmail.Users.Threads.get("me", id, { format: "full" });
-        for (const message of thread.messages || []) {
-          const header = (name) => (message.payload.headers || []).find((h) => h.name.toLowerCase() === name)?.value || "";
-          const from = header("from").trim().match(/<([^<>]+)>$|^([^<>\s]+)$/);
-          const subject = header("subject");
-          if ((from?.[1] || from?.[2] || "").toLowerCase() !== sender || !/^\[Carrera\] CARRERA-\d{4,} \|/.test(subject)) continue;
-          const body = cuerpoTexto(message.payload);
-          const reservation = leerReserva(body);
-          if (!reservation || !subject.startsWith("[Carrera] " + reservation[0] + " |")) continue;
-          const messageLabels = message.labelIds || [];
-          const previous = existing.get(reservation[0]);
-          const status = estadoReserva(messageLabels, labels, reservation[8], previous?.gmailStatus);
-          const [reference, first, last, email, adults, children, infants, donation, total, young, zero] = reservation;
-          if (previous) {
-            if (previous.row) {
-              const next = estadoSincronizado(previous.status, status, previous.gmailStatus);
-              ajustarEtiqueta(id, messageLabels, statusLabels, next);
-              if (previous.status !== next) sheet.getRange(previous.row, COLUMNA_ESTADO).setValue(next);
-              if (previous.gmailStatus !== next) sheet.getRange(previous.row, COLUMNA_GMAIL).setValue(next);
-              if (young !== previous.young) sheet.getRange(previous.row, COLUMNA_JOVENES).setValue(young);
-              if (zero !== previous.zero) sheet.getRange(previous.row, COLUMNA_CANTIDAD_DORSAL_0).setValue(zero);
-              existing.set(reservation[0], {});
-            }
-            continue;
-          }
-          ajustarEtiqueta(id, messageLabels, statusLabels, status);
+      const result = Gmail.Users.Messages.list("me", { q, maxResults: 100, pageToken });
+      for (const { id, threadId } of result.messages || []) {
+        const metadataOnly = importedThreads.has(threadId);
+        const message = Gmail.Users.Messages.get("me", id, metadataOnly
+          ? { format: "metadata", metadataHeaders: ["From", "Subject"] }
+          : { format: "full" });
+        const header = (name) => (message.payload.headers || []).find((h) => h.name.toLowerCase() === name)?.value || "";
+        const from = header("from").trim().match(/<([^<>]+)>$|^([^<>\s]+)$/);
+        const reference = /^\[Carrera\] (CARRERA-\d{4,}) \|/.exec(header("subject"))?.[1];
+        if ((from?.[1] || from?.[2] || "").toLowerCase() !== sender || !reference) continue;
+        const previous = existing.get(reference);
+        if (previous && !previous.row) continue;
+        let reservation;
+        if (!metadataOnly || previous?.threadId !== threadId) {
+          const payload = metadataOnly ? Gmail.Users.Messages.get("me", id, { format: "full" }).payload : message.payload;
+          reservation = leerReserva(cuerpoTexto(payload));
+          if (reservation?.[0] !== reference) continue;
+        }
+        const messageLabels = message.labelIds || [];
+        const status = estadoReserva(messageLabels, labels, reservation?.[8] ?? previous.total, previous?.gmailStatus);
+        if (previous) {
+          const next = estadoSincronizado(previous.status, status, previous.gmailStatus);
+          ajustarEtiqueta(threadId, messageLabels, statusLabels, next);
+          if (previous.status !== next) sheet.getRange(previous.row, COLUMNA_ESTADO).setValue(next);
+          if (previous.gmailStatus !== next) sheet.getRange(previous.row, COLUMNA_GMAIL).setValue(next);
+          if (reservation && reservation[9] !== previous.young) sheet.getRange(previous.row, COLUMNA_JOVENES).setValue(reservation[9]);
+          if (reservation && reservation[10] !== previous.zero) sheet.getRange(previous.row, COLUMNA_CANTIDAD_DORSAL_0).setValue(reservation[10]);
+        } else {
+          const [, first, last, email, adults, children, infants, donation, total, young, zero] = reservation;
+          ajustarEtiqueta(threadId, messageLabels, statusLabels, status);
           imported.push([
             reference, new Date(Number(message.internalDate)), first, last, email,
             adults, young, children, infants, zero, donation, total, status,
-            "https://mail.google.com/mail/u/0/#all/" + id, status,
+            "https://mail.google.com/mail/u/0/#all/" + threadId, status,
           ]);
-          existing.set(reference, {});
         }
+        existing.set(reference, {});
       }
       pageToken = result.nextPageToken;
     } while (pageToken);

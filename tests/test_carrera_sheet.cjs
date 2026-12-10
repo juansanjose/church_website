@@ -70,6 +70,57 @@ test("Gmail updates touch only competing reservation labels", () => {
   assert.equal(JSON.stringify(changes), JSON.stringify([[{ addLabelIds: ["paid"], removeLabelIds: ["pending"] }, "me", "thread"]]));
 });
 
+test("reads metadata for imported reservations and full content for new ones", () => {
+  const reads = [];
+  const writes = [];
+  const updates = [];
+  const previous = ["CARRERA-0001", "", "", "", "", 1, 0, 0, 0, "", 0, 15, "Pendiente de pago",
+    "https://mail.google.com/mail/u/0/#all/abc1", "Pendiente de pago"];
+  const body = ["Referencia de la reserva: CARRERA-0002", "Nombre: Prueba", "Email de contacto: prueba@example.invalid",
+    "Adultos: 0 × 15,00 €", "Niños: 0 × 5,00 €", "Peques (0 a 3 años): 0 × 0,00 €", "Dorsal 0: 12,00 €",
+    "Importe a comprobar: 12,00 €"].join("\n");
+  const sheet = {
+    getLastRow: () => 2 + writes.length,
+    getRange: (row, column) => ({
+      getValues: () => column === 16 ? [[false], [false]] : [previous],
+      setValue: value => updates.push([row, column, value]),
+      setValues: values => writes.push(...values),
+      setNumberFormat() {},
+      setDataValidation() {},
+    }),
+  };
+  const rule = { requireValueInList: () => rule, requireCheckbox: () => rule, setAllowInvalid: () => rule, build: () => rule };
+  const context = vm.createContext({
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: () => "test@example.invalid", setProperty() {} }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }), newDataValidation: () => rule },
+    Gmail: { Users: {
+      getProfile: () => ({ emailAddress: "sanpablodelacruz.madrid@gmail.com" }),
+      Labels: { list: () => ({ labels: [{ id: "pending", name: "Pendiente de pago" }, { id: "paid", name: "Pagado" }] }) },
+      Messages: {
+        list: () => ({ messages: [{ id: "1", threadId: "abc1" }, { id: "2", threadId: "abc2" }] }),
+        get: (_, id, { format }) => {
+          reads.push([id, format]);
+          return { internalDate: "0", labelIds: [id === "1" ? "paid" : "pending"], payload: { headers: [
+            { name: "From", value: "test@example.invalid" }, { name: "Subject", value: `[Carrera] CARRERA-000${id} | Prueba` },
+          ], body: { data: format === "full" ? body : "" } } };
+        },
+      },
+    } },
+  });
+  vm.runInContext(script, context);
+  context.prepararColumnas = () => {};
+  context.ajustarColumnas = () => {};
+  context.cuerpoTexto = payload => payload.body.data;
+  context.sincronizarReservas();
+  assert.deepEqual(reads, [["1", "metadata"], ["2", "full"]]);
+  assert.deepEqual(updates, [[2, 13, "Pagado"], [2, 15, "Pagado"]]);
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0][0], "CARRERA-0002");
+  assert.equal(writes[0][10], 12);
+  assert.match(writes[0][13], /#all\/abc2$/);
+});
+
 test("immediately syncs edits to reservation status cells", () => {
   const context = vm.createContext({});
   vm.runInContext(script, context);
