@@ -1,0 +1,89 @@
+/* ========================================
+   01-base.css — Design Tokens & Reset
+   ======================================== */
+
+/* Variables */
+:root {
+  /* Brand palette */
+  --black: #1a1a1a;
+  --forest: #2e4a37;
+  --olive: #7a8f6a;
+  --sage: #b4c3a7;
+  --sand: #f2e9d8;
+  --gold: #d4af37;
+
+  /* Semantic aliases used across the theme */
+  --green: var(--forest);
+  --green-dark: var(--forest);
+  --green-light: var(--olive);
+  --bg: #ffffff;
+  --bg-warm: var(--sand);
+  --text: var(--black);
+  --text-light: var(--forest);
+  --text-muted: var(--olive);
+  --border: var(--sage);
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Open Sans", Arial, sans-serif;
+  --radius: 10px;
+  --radius-pill: 100px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --max-content: 720px;
+  --max-container: 1100px;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--olive);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: var(--black);
+  background: var(--gold);
+}

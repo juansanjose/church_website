@@ -7,26 +7,27 @@
 <meta name="description" content="Web e Instagram de la Parroquia San Pablo de la Cruz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="theme-color" content="#fbf7ef">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/carrera-base.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  :root{ --bosque:#2E4A37; --olivo:#7A8F6A; --salvia:#B4C3A7; --dorado:#D4AF37; --fondo:#FDFBF6; }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     min-height:100vh;
-    background:var(--green-wash);color:var(--bosque);
+    background:
+      radial-gradient(circle at 50% 70px, rgba(212,175,55,.22) 0, rgba(212,175,55,.08) 140px, transparent 300px),
+      linear-gradient(180deg,#FFFDF8 0%,var(--fondo) 55%,#F6EFE2 100%);color:var(--bosque);
     font-family:'Manrope',system-ui,sans-serif;
     display:flex;justify-content:center;padding:32px 24px 28px;
   }
   .wrap{width:100%;max-width:400px;text-align:center}
   .logo{width:100%;max-width:190px;height:auto;display:block;margin:0 auto}
-  .handle{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--suave);text-decoration:none;letter-spacing:.02em}
-  .lema{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.35;margin-top:16px}
+  .handle{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--olivo);text-decoration:none;letter-spacing:.02em}
+  .lema{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.15rem;line-height:1.35;margin-top:16px}
   .cruz{width:12px;height:12px;display:block;margin:14px auto 20px}
 
   .botones{display:flex;flex-direction:column;gap:12px}
   .btn{
-    display:flex;align-items:center;gap:16px;text-align:left;padding:14px 16px;border-radius:28px;text-decoration:none;
+    display:flex;align-items:center;gap:16px;text-align:left;padding:14px 16px;border-radius:14px;text-decoration:none;
     border:1px solid rgba(180,195,167,.7);background:rgba(255,255,255,.75);
     box-shadow:0 4px 18px rgba(212,175,55,.10);color:var(--bosque);
     transition:background .2s ease,border-color .2s ease;
@@ -41,18 +42,17 @@
     border:1px solid currentColor;line-height:1;
   }
   .fecha svg{width:20px;height:20px}
-  .web .fecha{border-color:transparent;background:var(--bosque);color:var(--dorado)}
+  .web .fecha{border-color:var(--salvia);background:#fff;color:var(--dorado)}
   .titulo{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.22rem;line-height:1.2}
-  .detalle{display:block;margin-top:4px;font-size:.78rem;color:var(--suave)}
+  .detalle{display:block;margin-top:4px;font-size:.78rem;color:var(--olivo)}
   .btn{position:relative;overflow:hidden}
   .btn::after{ /* brillo suave */
     content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%);
   }
-  .btn.web{background:var(--green-paper);border-color:var(--salvia)}
-  .btn.web:hover{background:#fff}
+  .btn.web{background:linear-gradient(135deg,#FFFFFF 0%,#F4EEE2 100%)}
 
-  footer{margin-top:24px;font-size:.72rem;color:var(--suave);letter-spacing:.02em}
+  footer{margin-top:24px;font-size:.72rem;color:var(--olivo);letter-spacing:.02em}
   /* Tablet y ordenador: contenido centrado en la pantalla */
   @media (min-width:768px) and (min-height:700px){ body{align-items:center} }
 

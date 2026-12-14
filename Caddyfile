@@ -22,8 +22,11 @@ www.sanpablodelacruz.com {
         X-Content-Type-Options nosniff
         X-Frame-Options DENY
         Referrer-Policy strict-origin-when-cross-origin
-        Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; script-src 'self'; font-src 'self' https://fonts.gstatic.com;"
+        Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; font-src 'self';"
     }
+
+    @googleFonts path /enlaces /enlaces/ /enlaces/index.html /carrera-solidaria /carrera-solidaria/*
+    header @googleFonts >Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; script-src 'self'; font-src 'self' https://fonts.gstatic.com;"
 
     # Custom error page
     handle_errors {

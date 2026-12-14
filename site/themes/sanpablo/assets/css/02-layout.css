@@ -10,28 +10,18 @@
 
 /* Header */
 .site-header {
+  background: white;
+  border-bottom: 1px solid var(--border);
   position: sticky;
-  top: 8px;
+  top: 0;
   z-index: 50;
-  width: min(var(--max-container), calc(100% - 24px));
-  margin: 8px auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, .85);
-  backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: var(--race-nav-shadow);
-}
-
-.site-header.is-scrolled {
-  box-shadow: var(--shadow-md);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 60px;
-  gap: 12px;
+  height: 72px;
 }
 
 .site-brand {
@@ -43,7 +33,7 @@
 
 .site-brand__logo {
   display: block;
-  width: 126px;
+  width: 150px;
   height: auto;
 }
 
@@ -55,16 +45,15 @@
 
 /* Mobile nav toggle */
 .nav-toggle {
-  background: var(--bg-warm);
+  background: none;
   border: none;
-  border-radius: 50%;
   cursor: pointer;
   padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   justify-content: center;
   align-items: center;
 }
@@ -93,16 +82,12 @@
 .main-nav {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%;
   left: 0;
   right: 0;
   background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
-  max-height: calc(100dvh - 92px);
-  overflow: auto;
-  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
 }
 
 .main-nav.is-open {
@@ -129,8 +114,8 @@
 }
 
 .nav-item--donate .nav-link {
-  background: var(--bosque);
-  color: var(--crema);
+  background: var(--gold);
+  color: var(--green-dark);
   border: none;
   border-radius: var(--radius-pill);
   padding: 10px 18px;
@@ -146,10 +131,10 @@
 
 @media (min-width: 1024px) {
   .header-inner {
-    min-height: 66px;
+    height: 84px;
   }
   .site-brand__logo {
-    width: 148px;
+    width: 180px;
   }
   .nav-toggle {
     display: none;
@@ -159,20 +144,15 @@
     position: static;
     border: none;
     padding: 0;
-    background: transparent;
-    box-shadow: none;
-    overflow: visible;
   }
   .nav-list {
     display: flex;
-    gap: 2px;
-    align-items: center;
+    gap: 8px;
   }
   .nav-link {
-    padding: 9px 12px;
+    padding: 8px 16px;
     border: none;
-    border-radius: var(--radius-pill);
-    font-size: .9rem;
+    border-radius: 6px;
   }
   .nav-link:hover,
   .nav-item--active .nav-link {
@@ -187,9 +167,9 @@
 
 /* Footer */
 .site-footer {
-  background: var(--forest-wash);
-  color: #dbe8d6;
-  padding: 44px 0 30px;
+  background: var(--green-dark);
+  color: rgba(255,255,255,0.8);
+  padding: 32px 0 24px;
   margin-top: auto;
 }
 
@@ -208,10 +188,9 @@
 }
 
 .footer-title {
-  color: var(--crema);
-  font-family: var(--font-heading);
+  color: white;
   font-weight: 600;
-  font-size: 1.65rem;
+  font-size: 1.1rem;
   margin-bottom: 8px;
 }
 
@@ -222,17 +201,18 @@
 }
 
 .footer-address a {
-  color: inherit;
+  color: rgba(255,255,255,0.8);
   text-decoration: none;
 }
 
 .footer-address a:hover {
-  color: var(--crema);
+  color: var(--gold);
 }
 
 .footer-contact {
   display: inline-block;
   padding: 10px 24px;
+  background: white;
   color: var(--green-dark);
   border-radius: var(--radius-pill);
   font-weight: 600;
@@ -241,7 +221,7 @@
 }
 
 .footer-contact:hover {
-  background: var(--cream);
+  background: var(--gold);
   color: var(--green-dark);
 }
 
@@ -249,17 +229,17 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: inherit;
+  color: rgba(255,255,255,0.5);
   margin-bottom: 8px;
 }
 
 .footer-social a {
-  color: var(--crema);
+  color: white;
   text-decoration: none;
 }
 
 .footer-social a:hover {
-  color: var(--salvia);
+  color: var(--gold);
 }
 
 .footer-legal {
@@ -283,15 +263,14 @@
 }
 
 .footer-legal a:hover {
-  color: var(--crema);
+  color: var(--gold);
 }
 
 /* Skip link */
 .skip-link {
   position: absolute;
-  top: 0;
+  top: -40px;
   left: 0;
-  transform: translateY(-100%);
   background: var(--green);
   color: white;
   padding: 8px 16px;
@@ -300,5 +279,5 @@
 }
 
 .skip-link:focus {
-  transform: none;
+  top: 0;
 }

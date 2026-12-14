@@ -7,12 +7,22 @@
   display: inline-block;
   padding: 10px 24px;
   border-radius: var(--radius-pill);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
   cursor: pointer;
   border: none;
   transition: background 0.2s, color 0.2s;
+}
+
+.btn--primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn--primary:hover {
+  background: var(--green-dark);
+  color: white;
 }
 
 .btn--secondary {
@@ -27,32 +37,30 @@
 
 /* Page header */
 .page-header {
-  background: var(--green-wash);
-  color: var(--bosque);
-  padding: clamp(30px, 4vw, 64px) 0;
-  margin-bottom: clamp(22px, 4vw, 48px);
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: white;
+  padding: 40px 0 32px;
+  margin-bottom: 40px;
 }
 
 .page-title {
   font-family: var(--font-heading);
-  font-size: clamp(2.6rem, 7vw, 5.3rem);
-  font-weight: 600;
-  line-height: .98;
-  letter-spacing: -.025em;
-  max-width: 22ch;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .page-subtitle {
   font-size: 1.1rem;
-  margin-top: 16px;
-  color: var(--suave);
+  margin-top: 8px;
+  opacity: 0.85;
 }
 
 /* Page content wrapper */
 .page-content {
   max-width: var(--max-content);
   margin: 0 auto;
-  padding: 0 0 56px;
+  padding: 0 20px 48px;
 }
 
 /* Entry cards (used in list pages) */
@@ -76,7 +84,7 @@
   flex-direction: column;
   height: 100%;
   padding: 24px;
-  background: var(--bg);
+  background: white;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: inherit;
@@ -97,9 +105,7 @@
 
 .entry-title {
   font-family: var(--font-heading);
-  font-size: 1.65rem;
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: 1.2rem;
   color: var(--green-dark);
   margin-bottom: 8px;
 }
@@ -138,9 +144,4 @@
 .page-meta {
   color: var(--text-muted);
   font-size: 0.9rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn, .entry-link { transition: none; }
-  .entry-link:hover { transform: none; }
 }
