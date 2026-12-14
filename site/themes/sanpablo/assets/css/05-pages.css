@@ -6,64 +6,41 @@
    Homepage
    ======================================== */
 
-.home-hero {
-  background: var(--dark-gradient);
-  color: var(--cream);
-  border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
-  padding-block: clamp(36px, 6vw, 76px);
-}
 
-.home-hero__grid {
+.home-grid {
   display: grid;
-  gap: clamp(32px, 6vw, 82px);
-  align-items: center;
+  gap: 20px;
+  background: var(--race-wash);
+  border-radius: var(--radius);
+  padding-block: 24px;
 }
 
-@media (min-width: 760px) {
-  .home-hero__grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+@media (min-width: 900px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "photos times";
+    gap: 24px;
+    padding-block: 36px 24px;
   }
-}
 
-.home-hero__title {
-  font-size: clamp(3.55rem, 9.2vw, 8rem);
-  font-weight: 600;
-  line-height: .87;
-  letter-spacing: -.025em;
-}
+  .home-grid .home-times {
+    grid-area: times;
+  }
 
-.home-hero__title span {
-  display: table;
-  margin-bottom: 20px;
-  padding: 8px 14px;
-  border: 1px solid rgba(251, 247, 239, .35);
-  border-radius: var(--radius-pill);
-  font: 800 .73rem/1.35 var(--font-body);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.home-hero__title em {
-  display: block;
-  color: var(--gold);
-}
-
-.home-hero__address {
-  margin: 22px 0 24px;
-  color: #d9e2d2;
+  .home-grid .home-slideshow {
+    grid-area: photos;
+    height: auto;
+    min-height: 390px;
+  }
 }
 
 .home-slideshow {
   position: relative;
-  min-height: 0;
-  width: 100%;
-  max-width: 440px;
-  height: clamp(260px, 46vw, 470px);
-  justify-self: center;
+  height: clamp(220px, 58vw, 360px);
   overflow: hidden;
   border-radius: 48% 48% var(--radius) var(--radius) / 37% 37% var(--radius) var(--radius);
-  background: var(--green);
-  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .6);
+  background: var(--bg-warm);
+  box-shadow: var(--race-photo-shadow);
 }
 
 .home-slide {
@@ -89,23 +66,15 @@
 
 .home-times {
   min-width: 0;
-  padding: clamp(16px, 3vw, 36px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: white;
-  box-shadow: var(--shadow-sm);
-}
-
-.home-schedule-section {
-  max-width: 920px;
-  padding-block: clamp(30px, 5vw, 64px) 28px;
+  align-self: center;
+  padding: clamp(0px, 4vw - 20px, 36px);
 }
 
 .home-times__title {
   font-family: var(--font-heading);
-  font-size: clamp(2.15rem, 5vw, 3.6rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.65rem);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: .98;
   margin-bottom: 10px;
   color: var(--green-dark);
 }
@@ -127,7 +96,8 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-small);
-  background: var(--bg-warm);
+  background: var(--bg);
+  box-shadow: 0 1px 0 rgba(46,74,55,.03);
 }
 
 .home-schedule__row {
@@ -152,7 +122,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 4px 12px;
+  gap: 4px clamp(6px, 1.6vw, 12px);
   margin: 0;
   color: var(--text-light);
   font-size: 1rem;
@@ -186,20 +156,20 @@
 }
 
 .home-times__button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   margin-top: 20px;
   padding: 12px 28px;
-  background: var(--gold);
-  color: var(--green-dark);
   border-radius: var(--radius-pill);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 0.9rem;
   text-decoration: none;
 }
 
 .home-times__button:hover {
-  background: var(--green-dark);
-  color: white;
+  box-shadow: var(--race-cta-hover);
+  color: var(--cta-txt);
 }
 
 /* Welcome section */
@@ -227,7 +197,7 @@
 
 /* Quick links */
 .home-quick-links {
-  padding: 0 0 clamp(42px, 7vw, 74px);
+  padding: clamp(24px, 5vw, 42px) 0 clamp(42px, 7vw, 74px);
 }
 
 .quick-links-grid {

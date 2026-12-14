@@ -17,8 +17,9 @@
   margin: 8px auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, .96);
-  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: var(--race-nav-shadow);
 }
 
 .site-header.is-scrolled {
@@ -128,7 +129,6 @@
 }
 
 .nav-item--donate .nav-link {
-  background: linear-gradient(135deg, #f8e6a4, var(--gold));
   color: var(--green-dark);
   border: none;
   border-radius: var(--radius-pill);
@@ -186,9 +186,8 @@
 
 /* Footer */
 .site-footer {
-  background: var(--dark-gradient);
-  color: rgba(255,255,255,0.8);
-  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--race-ribbon);
+  color: var(--suave);
   padding: 44px 0 30px;
   margin-top: auto;
 }
@@ -208,7 +207,7 @@
 }
 
 .footer-title {
-  color: var(--cream);
+  color: var(--bosque);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1.65rem;
@@ -222,18 +221,17 @@
 }
 
 .footer-address a {
-  color: rgba(255,255,255,0.8);
+  color: var(--bosque);
   text-decoration: none;
 }
 
 .footer-address a:hover {
-  color: var(--gold);
+  color: var(--bosque2);
 }
 
 .footer-contact {
   display: inline-block;
   padding: 10px 24px;
-  background: var(--gold);
   color: var(--green-dark);
   border-radius: var(--radius-pill);
   font-weight: 600;
@@ -250,17 +248,17 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--sage);
+  color: var(--suave);
   margin-bottom: 8px;
 }
 
 .footer-social a {
-  color: white;
+  color: var(--bosque);
   text-decoration: none;
 }
 
 .footer-social a:hover {
-  color: var(--gold);
+  color: var(--bosque2);
 }
 
 .footer-legal {
@@ -284,7 +282,7 @@
 }
 
 .footer-legal a:hover {
-  color: var(--gold);
+  color: var(--bosque2);
 }
 
 /* Skip link */

@@ -1,23 +1,7 @@
 {{ define "main" }}
-<section class="home-hero" aria-labelledby="home-title">
-  <div class="container home-hero__grid">
-    <div>
-      <h1 id="home-title" class="home-hero__title"><span>Parroquia</span> San Pablo <em>de la Cruz</em></h1>
-      <p class="home-hero__address">Avenida de los Madroños, 40 · Madrid</p>
-      <a class="btn btn--primary" href="#horarios-de-misas">Ver horarios de misa <span aria-hidden="true">↘</span></a>
-    </div>
-    <div class="home-slideshow" aria-label="Imágenes de la parroquia">
-      <img class="home-slide is-active" src="/images/home/church-exterior.jpeg" width="1067" height="1600" alt="Exterior de la Parroquia San Pablo de la Cruz" fetchpriority="high" decoding="async">
-      <img class="home-slide" src="/images/home/church-slide-2.jpeg" width="1067" height="1600" alt="" loading="lazy" decoding="async">
-      <img class="home-slide" src="/images/home/church-slide-3.jpeg" width="1067" height="1600" alt="" loading="lazy" decoding="async">
-      <img class="home-slide" src="/images/home/church-slide-4.jpeg" width="1067" height="1600" alt="" loading="lazy" decoding="async">
-    </div>
-  </div>
-</section>
-
-<section id="horarios-de-misas" class="container home-schedule-section" aria-labelledby="times-title">
+<section class="container home-grid" aria-labelledby="times-title">
   <div class="home-times">
-    <h2 id="times-title" class="home-times__title">Horarios de Misas</h2>
+    <h1 id="times-title" class="home-times__title">Horarios de Misas</h1>
     <div class="home-schedule-period" data-schedule-before>
       <p class="home-times__season">Julio y agosto</p>
       <dl class="home-schedule">
@@ -53,6 +37,13 @@
       </dl>
     </div>
     <a class="home-times__button" href="/celebraciones/horarios/">Ver Horarios Completos</a>
+  </div>
+
+  <div class="home-slideshow" aria-label="Imágenes de la parroquia">
+    <img class="home-slide is-active" src="/images/home/church-exterior.jpeg" width="1067" height="1600" alt="Exterior de la Parroquia San Pablo de la Cruz" fetchpriority="high" decoding="async">
+    <img class="home-slide" src="/images/home/church-slide-2.jpeg" width="1067" height="1600" alt="" loading="lazy" decoding="async">
+    <img class="home-slide" src="/images/home/church-slide-3.jpeg" width="1067" height="1600" alt="" loading="lazy" decoding="async">
+    <img class="home-slide" src="/images/home/church-slide-4.jpeg" width="1067" height="1600" alt="" loading="lazy" decoding="async">
   </div>
 </section>
 

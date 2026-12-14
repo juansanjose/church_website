@@ -1,0 +1,130 @@
+/* Shared visual foundation extracted from the Carrera Familiar Solidaria. */
+:root {
+  --bosque: #2e4a37;
+  --bosque2: #22382a;
+  --olivo: #7a8f6a;
+  --salvia: #b4c3a7;
+  --arena: #f2e9d8;
+  --dorado: #edd27a;
+  --crema: #fbf7ef;
+  --texto: #22302a;
+  --suave: #56645b;
+  --r: 28px;
+  --cta-a: #fcf0bc;
+  --cta-b: #f3dd86;
+  --cta-txt: var(--bosque2);
+  --race-cta: linear-gradient(180deg, var(--cta-a), var(--cta-b));
+  --race-cta-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -4px 0 rgba(176,140,30,.18), 0 12px 24px -14px rgba(176,140,30,.6);
+  --race-cta-hover: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -4px 0 rgba(176,140,30,.18), 0 16px 28px -14px rgba(176,140,30,.65);
+  --race-cta-pressed: inset 0 3px 8px rgba(150,115,20,.25);
+  --race-nav-shadow: 0 10px 30px -18px rgba(34,56,42,.5);
+  --race-photo-shadow: 0 40px 90px -40px rgba(233,185,73,.65);
+  --race-wash: radial-gradient(ellipse at 78% 18%, rgba(247,224,150,.30), transparent 42%),
+    radial-gradient(ellipse at 95% 60%, rgba(232,150,140,.16), transparent 40%),
+    radial-gradient(ellipse at 5% 95%, rgba(180,195,167,.30), transparent 45%),
+    linear-gradient(180deg, #fffdf7, #fff8ea);
+  --race-ribbon: linear-gradient(90deg, #fbefcb, #fff7e3 50%, #fbefcb);
+
+  --black: var(--texto);
+  --forest: var(--bosque);
+  --forest-dark: var(--bosque2);
+  --olive: var(--olivo);
+  --sage: var(--salvia);
+  --sand: var(--arena);
+  --gold: var(--dorado);
+  --cream: var(--crema);
+  --green: var(--bosque);
+  --green-dark: var(--bosque2);
+  --green-light: var(--olivo);
+  --bg: #fff;
+  --bg-warm: #f8f3e7;
+  --text: var(--texto);
+  --text-light: #394b40;
+  --text-muted: var(--suave);
+  --border: #ecefe8;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: Manrope, system-ui, sans-serif;
+  --radius: var(--r);
+  --radius-small: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: var(--race-nav-shadow);
+  --shadow-md: 0 24px 40px -28px rgba(34,56,42,.5);
+  --max-content: 760px;
+  --max-container: 1200px;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html:has(.site-header) {
+  scroll-padding-top: 96px;
+}
+
+body:is(.home-view, .inner-view) {
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--green-dark);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: var(--black);
+  background: var(--gold);
+}
+
+:is(.btn--primary, .home-times__button, .nav-item--donate .nav-link, .footer-contact) {
+  background: var(--race-cta);
+  box-shadow: var(--race-cta-shadow);
+  color: var(--cta-txt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

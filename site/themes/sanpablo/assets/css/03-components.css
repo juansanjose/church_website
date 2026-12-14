@@ -15,16 +15,6 @@
   transition: background 0.2s, color 0.2s;
 }
 
-.btn--primary {
-  background: linear-gradient(135deg, #f8e6a4, var(--gold));
-  color: var(--green-dark);
-}
-
-.btn--primary:hover {
-  background: #faeaae;
-  color: var(--green-dark);
-}
-
 .btn--secondary {
   background: white;
   color: var(--green-dark);
@@ -37,9 +27,8 @@
 
 /* Page header */
 .page-header {
-  background: var(--dark-gradient);
-  color: var(--cream);
-  border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  background: var(--race-wash);
+  color: var(--bosque);
   padding: clamp(42px, 7vw, 86px) 0;
   margin-bottom: clamp(32px, 6vw, 66px);
 }
@@ -56,7 +45,7 @@
 .page-subtitle {
   font-size: 1.1rem;
   margin-top: 16px;
-  color: #d9e2d2;
+  color: var(--suave);
 }
 
 /* Page content wrapper */
@@ -87,7 +76,7 @@
   flex-direction: column;
   height: 100%;
   padding: 24px;
-  background: white;
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: inherit;

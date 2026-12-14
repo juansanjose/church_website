@@ -33,6 +33,7 @@
   font-family: var(--font-heading);
   font-size: clamp(1.7rem, 4vw, 2.4rem);
   font-weight: 600;
+  line-height: 1.15;
   color: var(--green-dark);
   margin-top: 2rem;
   padding-bottom: 8px;
@@ -43,6 +44,7 @@
   font-family: var(--font-heading);
   font-size: clamp(1.4rem, 3vw, 1.85rem);
   font-weight: 600;
+  line-height: 1.15;
   color: var(--green);
   margin-top: 1.5rem;
 }
