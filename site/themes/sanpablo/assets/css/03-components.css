@@ -7,7 +7,7 @@
   display: inline-block;
   padding: 10px 24px;
   border-radius: var(--radius-pill);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 0.9rem;
   text-decoration: none;
   cursor: pointer;
@@ -16,13 +16,13 @@
 }
 
 .btn--primary {
-  background: var(--green);
-  color: white;
+  background: linear-gradient(135deg, #f8e6a4, var(--gold));
+  color: var(--green-dark);
 }
 
 .btn--primary:hover {
-  background: var(--green-dark);
-  color: white;
+  background: #faeaae;
+  color: var(--green-dark);
 }
 
 .btn--secondary {
@@ -37,30 +37,33 @@
 
 /* Page header */
 .page-header {
-  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
-  color: white;
-  padding: 40px 0 32px;
-  margin-bottom: 40px;
+  background: var(--dark-gradient);
+  color: var(--cream);
+  border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  padding: clamp(42px, 7vw, 86px) 0;
+  margin-bottom: clamp(32px, 6vw, 66px);
 }
 
 .page-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: clamp(2.6rem, 7vw, 5.3rem);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.025em;
+  max-width: 22ch;
 }
 
 .page-subtitle {
   font-size: 1.1rem;
-  margin-top: 8px;
-  opacity: 0.85;
+  margin-top: 16px;
+  color: #d9e2d2;
 }
 
 /* Page content wrapper */
 .page-content {
   max-width: var(--max-content);
   margin: 0 auto;
-  padding: 0 20px 48px;
+  padding: 0 0 56px;
 }
 
 /* Entry cards (used in list pages) */
@@ -105,7 +108,9 @@
 
 .entry-title {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--green-dark);
   margin-bottom: 8px;
 }
@@ -144,4 +149,9 @@
 .page-meta {
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .entry-link { transition: none; }
+  .entry-link:hover { transform: none; }
 }

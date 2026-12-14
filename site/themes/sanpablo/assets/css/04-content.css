@@ -23,7 +23,7 @@
 .content h1 {
   font-family: var(--font-heading);
   font-size: 2rem;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--green-dark);
   line-height: 1.2;
   margin-top: 2rem;
@@ -31,8 +31,8 @@
 
 .content h2 {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 600;
   color: var(--green-dark);
   margin-top: 2rem;
   padding-bottom: 8px;
@@ -41,8 +41,8 @@
 
 .content h3 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 600;
   color: var(--green);
   margin-top: 1.5rem;
 }
@@ -84,7 +84,7 @@
 
 /* Images — full width by default */
 .content img {
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   margin: 1.5rem 0;
   width: 100%;
   max-height: 500px;
