@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parroquia San Pablo de la Cruz · Enlaces</title>
-<meta name="description" content="Enlaces de la Parroquia San Pablo de la Cruz: Adoración, Carrera familiar solidaria y web.">
+<meta name="description" content="Web e Instagram de la Parroquia San Pablo de la Cruz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
@@ -41,11 +41,7 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     border:1px solid currentColor;line-height:1;
   }
-  .fecha .dia{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.65rem}
-  .fecha .mes{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;margin-top:3px}
   .fecha svg{width:20px;height:20px}
-  .principal .fecha{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
-  .carrera .fecha{border-color:rgba(46,74,55,.35);background:rgba(255,255,255,.45)}
   .web .fecha{border-color:var(--salvia);background:#fff;color:var(--dorado)}
   .titulo{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.22rem;line-height:1.2}
   .detalle{display:block;margin-top:4px;font-size:.78rem;color:var(--olivo)}
@@ -54,22 +50,6 @@
     content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%);
   }
-  .btn.principal{
-    background:linear-gradient(135deg,#2E4A37 0%,#4A6B4E 100%);
-    border-color:transparent;color:#fff;box-shadow:0 6px 22px rgba(46,74,55,.25);
-  }
-  .btn.principal::after{background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 55%)}
-  .btn.principal .detalle{color:#D8E2CF}
-  .btn.principal:hover{background:linear-gradient(135deg,#26402F 0%,#41613F 100%)}
-
-  .btn.carrera{
-    background:linear-gradient(135deg,#C9A030 0%,#E2C467 55%,#EED89A 100%);
-    border-color:transparent;color:var(--bosque);
-    box-shadow:0 8px 26px rgba(212,175,55,.38);
-  }
-  .btn.carrera .detalle{color:#3E5A44}
-  .btn.carrera:hover{background:linear-gradient(135deg,#BF962A 0%,#DDBD5C 55%,#EAD28E 100%)}
-
   .btn.web{background:linear-gradient(135deg,#FFFFFF 0%,#F4EEE2 100%)}
 
   footer{margin-top:24px;font-size:.72rem;color:var(--olivo);letter-spacing:.02em}
@@ -86,7 +66,6 @@
     .botones{gap:10px}
     .btn{padding:11px 12px;gap:12px}
     .fecha{flex-basis:48px;height:48px}
-    .fecha .dia{font-size:1.35rem}
     .titulo{font-size:1.08rem}
     .detalle{font-size:.72rem}
     footer{margin-top:16px}
@@ -105,23 +84,6 @@
   <svg class="cruz" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><rect x="10.8" y="2" width="2.4" height="20"/><rect x="5.5" y="7" width="13" height="2.4"/></svg>
 
   <nav class="botones" aria-label="Enlaces de la parroquia">
-    <!-- 1 · ADORACIÓN -->
-    <a class="btn principal" href="https://forms.gle/ErwdX3mQrwRThhAj9" target="_blank" rel="noopener">
-      <span class="fecha"><span class="dia">4</span><span class="mes">Dic</span></span>
-      <span class="texto">
-        <span class="titulo">Apúntate a la Adoración</span>
-        <span class="detalle">Viernes · de 9:15 a 20:00 h</span>
-      </span>
-    </a>
-    <!-- 2 · CARRERA SOLIDARIA -->
-    <a class="btn carrera" href="https://www.sanpablodelacruz.com/carrera-solidaria/" target="_blank" rel="noopener">
-      <span class="fecha"><span class="dia">13</span><span class="mes">Dic</span></span>
-      <span class="texto">
-        <span class="titulo">Carrera familiar solidaria</span>
-        <span class="detalle">Domingo de la Alegría · para Cáritas</span>
-      </span>
-    </a>
-    <!-- 3 · WEB -->
     <a class="btn web" href="https://www.sanpablodelacruz.com/" target="_blank" rel="noopener">
       <span class="fecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#D4AF37"><rect x="10.8" y="2" width="2.4" height="20"/><rect x="5.5" y="7" width="13" height="2.4"/></svg></span>
       <span class="texto">
