@@ -89,7 +89,7 @@ custom_css: |
     font-weight: 400;
     line-height: 1.6;
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1120px) {
     .page--pastoral-de-la-salud .pastoral-source-grid {
       grid-template-columns: minmax(190px, 0.85fr) minmax(0, 1.15fr);
       gap: 2rem;

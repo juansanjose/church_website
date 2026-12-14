@@ -15,7 +15,7 @@ header nav a:hover{background:#F3F6F0}
 header nav a[aria-current="page"]{background:var(--bosque);color:#fff}
 .hero {
   padding: clamp(42px, 7vw, 86px) 0;
-  background: var(--race-wash);
+  background: var(--green-wash);
   border-radius: 0 0 28px 28px;
 }
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bosque);background:#fff;border:1px solid #E3E8DE;padding:7px 14px;border-radius:999px}

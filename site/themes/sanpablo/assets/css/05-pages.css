@@ -6,21 +6,27 @@
    Homepage
    ======================================== */
 
+.home-view .main-content {
+  flex: 0 0 auto;
+}
+
+.home-view .site-footer {
+  flex: 1;
+}
 
 .home-grid {
   display: grid;
-  gap: 20px;
-  background: var(--race-wash);
-  border-radius: var(--radius);
-  padding-block: 24px;
+  gap: clamp(24px, 4vw, 68px);
+  max-width: none;
+  padding: clamp(26px, 3.2vw, 64px) max(clamp(16px, 5vw, 96px), calc((100% - 1680px) / 2));
+  background: var(--forest-wash);
 }
 
 @media (min-width: 900px) {
   .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
     grid-template-areas: "photos times";
-    gap: 24px;
-    padding-block: 36px 24px;
+    align-items: center;
   }
 
   .home-grid .home-times {
@@ -29,18 +35,19 @@
 
   .home-grid .home-slideshow {
     grid-area: photos;
-    height: auto;
-    min-height: 390px;
+    max-width: clamp(350px, 65svh, 660px);
+    justify-self: end;
   }
 }
 
 .home-slideshow {
   position: relative;
-  height: clamp(220px, 58vw, 360px);
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  justify-self: center;
   overflow: hidden;
-  border-radius: 48% 48% var(--radius) var(--radius) / 37% 37% var(--radius) var(--radius);
-  background: var(--bg-warm);
-  box-shadow: var(--race-photo-shadow);
+  background: var(--green-paper);
 }
 
 .home-slide {
@@ -66,22 +73,23 @@
 
 .home-times {
   min-width: 0;
-  align-self: center;
-  padding: clamp(0px, 4vw - 20px, 36px);
+  width: 100%;
+  max-width: 860px;
+  justify-self: center;
 }
 
 .home-times__title {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5.5vw, 4.65rem);
+  font-size: clamp(2.5rem, 2rem + 2.8vw, 6.4rem);
   font-weight: 600;
   line-height: .98;
   margin-bottom: 10px;
-  color: var(--green-dark);
+  color: var(--crema);
 }
 
 .home-times__season {
   margin-bottom: 16px;
-  color: var(--green);
+  color: #dbe8d6;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -94,9 +102,9 @@
 
 .home-schedule {
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--green-paper-border);
   border-radius: var(--radius-small);
-  background: var(--bg);
+  background: var(--green-paper);
   box-shadow: 0 1px 0 rgba(46,74,55,.03);
 }
 
@@ -114,7 +122,7 @@
 
 .home-schedule dt {
   color: var(--green);
-  font-size: 0.875rem;
+  font-size: clamp(.85rem, .78rem + .24vw, 1.08rem);
   font-weight: 700;
 }
 
@@ -125,7 +133,7 @@
   gap: 4px clamp(6px, 1.6vw, 12px);
   margin: 0;
   color: var(--text-light);
-  font-size: 1rem;
+  font-size: clamp(.95rem, .88rem + .28vw, 1.2rem);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
@@ -197,7 +205,12 @@
 
 /* Quick links */
 .home-quick-links {
-  padding: clamp(24px, 5vw, 42px) 0 clamp(42px, 7vw, 74px);
+  background: var(--green-wash);
+  padding: clamp(20px, 3vw, 36px) 0;
+}
+
+.home-quick-links > .container {
+  max-width: 1680px;
 }
 
 .quick-links-grid {
@@ -224,7 +237,7 @@
   align-items: flex-start;
   padding: 32px 24px;
   background: white;
-  border: 1px solid var(--border);
+  border: 1px solid var(--green-paper-border);
   border-radius: var(--radius);
   text-decoration: none;
   color: inherit;
@@ -243,7 +256,7 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-small);
-  background: var(--sand);
+  background: var(--green-paper);
   font-size: 1.4rem;
   margin-bottom: 12px;
 }
