@@ -2,7 +2,7 @@
 title: "Noticias"
 slug: "noticias-de-la-parroquia-2"
 date: "2026-05-23T23:56:45"
-lastmod: "2026-11-27T12:25:00+01:00"
+lastmod: "2026-12-14T15:26:00+01:00"
 url: "/noticias-de-la-parroquia-2/"
 description: "Últimas noticias, eventos y actividades de la Parroquia San Pablo de la Cruz."
 custom_css: |
@@ -36,6 +36,14 @@ custom_css: |
 ---
 
 ## Próximos Eventos
+
+### Comienzan las celebraciones por el 30.º aniversario de la consagración del templo
+
+El **domingo 20 de diciembre, a las 13:00 h**, celebraremos una misa con el cardenal **Antonio María Rouco Varela**, que consagró nuestro templo en 1997. El cardenal bendecirá la imagen de **Nuestra Madre**, que nos recibirá a la entrada de la parroquia.
+
+[Lee la invitación a la misa y la bendición](/noticias-de-la-parroquia-2/aniversario-consagracion-templo/)
+
+---
 
 ### Carrera Familiar Solidaria
 
